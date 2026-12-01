@@ -1,0 +1,7 @@
+root = true
+
+[*.{kt,kts}]
+end_of_line = lf
+ktlint_code_style = ktlint_official
+# Compose UI functions use PascalCase in Kotlin.
+ktlint_function_naming_ignore_when_annotated_with = Composable
