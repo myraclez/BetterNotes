@@ -19,8 +19,8 @@ What changed and when is in `docs/log/`: one file per change, so pull requests d
 - **What works (verified by tests):** notebook storage and page logs, crash-tail recovery, undo/redo model,
   eraser and lasso hit testing, selection kept on the page, thumbnail cache files, settings, PDF import with links
   and outline, search index with typed text and embedded PDF text, library search, notebook search, and the look
-  of library, new notebook dialog, settings, editor toolbar, start animation (screenshots in
-  `app/src/test/screenshots`).
+  of library, new notebook dialog, settings, offline open-source licenses, editor toolbar, and start animation
+  (screenshots in `app/src/test/screenshots`).
 - **On a device (phone, Samsung Galaxy A56, 1080 × 2340, font scale 1.3):** M1-T8 phone pass done on 2026-11-27.
   Cold start 530–800 ms (debug build). Pass: write, stroke eraser, undo/redo, lasso select, move, recolor,
   duplicate, page buttons, pages panel with ink thumbnails (live while writing), force-stop and reopen (all edits
@@ -62,7 +62,7 @@ device are marked `needs device`. What is waiting for a device:
    hits and misses, and compare the best candidates from decision 0015. Use these results before choosing an
    engine for M2-T13b.
 
-Without a device: M0-T3b (ktlint, detekt) is independent, and so is M0-T12 (open-source licenses screen).
+Without a device: M0-T3b (ktlint, detekt) is independent.
 
 ## Known problems / open questions
 
@@ -76,5 +76,3 @@ Without a device: M0-T3b (ktlint, detekt) is independent, and so is M0-T12 (open
 - **Handwriting and OCR:** the maintainer approved optional German and English handwriting model downloads
   requested in Settings. The no-telemetry rule still applies. Decision 0015 rules out ML Kit Digital Ink and
   identifies the next candidate evaluation. Scanned PDF OCR still needs its own engine decision.
-- The release APK does not yet show the licenses of bundled components (PDFium and its libraries): see M0-T12 and
-  `THIRD_PARTY_NOTICES.md`.

@@ -1,9 +1,9 @@
 package me.myraclez.betternotes.settings
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -22,7 +22,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -31,8 +30,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.launch
 import me.myraclez.betternotes.core.model.AppSettings
 import me.myraclez.betternotes.core.model.EraserMode
@@ -64,45 +65,93 @@ enum class SettingsPage(val title: String) {
 
 /** Settings (designs: SettingsAppearance, SettingsWriting, SettingsBackup, SettingsIntegrations, SettingsShortcuts). */
 @Composable
-fun SettingsScreen(settingsRepository: SettingsRepository, settings: AppSettings, versionName: String, onBack: () -> Unit) {
+fun SettingsScreen(
+    settingsRepository: SettingsRepository,
+    settings: AppSettings,
+    versionName: String,
+    licenseDispatcher: CoroutineDispatcher,
+    onBack: () -> Unit,
+) {
     val colors = Bn.colors
     val scope = rememberCoroutineScope()
-    var page by remember { mutableStateOf(SettingsPage.APPEARANCE) }
+    val compact = isCompact()
+    var selectedPage by rememberSaveable { mutableStateOf<SettingsPage?>(null) }
+    val page = selectedPage ?: SettingsPage.APPEARANCE.takeUnless { compact }
+    var licensesOpen by rememberSaveable { mutableStateOf(false) }
+    var license by rememberSaveable { mutableStateOf<LicenseComponent?>(null) }
+    val selectPage: (SettingsPage) -> Unit = {
+        selectedPage = it
+        licensesOpen = false
+        license = null
+    }
+    val goUp: () -> Unit = {
+        when {
+            license != null -> license = null
+            licensesOpen -> licensesOpen = false
+            else -> selectedPage = null
+        }
+    }
+    BackHandler(enabled = licensesOpen || (compact && page != null), onBack = goUp)
     val update: ((AppSettings) -> AppSettings) -> Unit = { change -> scope.launch { settingsRepository.update(change) } }
 
-    if (isCompact()) {
-        CompactSettings(settings, versionName, update, onBack)
-        return
-    }
     Row(Modifier.fillMaxSize().background(colors.bgLibrary)) {
-        Column(
-            Modifier
-                .width(260.dp)
-                .fillMaxHeight()
-                .background(colors.bgSidebar)
-                .padding(horizontal = 12.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            BackLink("Library", onBack)
-            Text("Settings", style = BnType.sidebarTitle, color = colors.text, modifier = Modifier.padding(start = 12.dp, top = 12.dp, bottom = 20.dp))
-            SettingsPage.entries.forEach { entry ->
-                NavRow(iconFor(entry), entry.title, entry == page) { page = entry }
+        if (!compact) {
+            Column(
+                Modifier
+                    .width(260.dp)
+                    .fillMaxHeight()
+                    .background(colors.bgSidebar)
+                    .padding(horizontal = 12.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                BackLink("Library", onBack)
+                Text("Settings", style = BnType.sidebarTitle, color = colors.text, modifier = Modifier.padding(start = 12.dp, top = 12.dp, bottom = 20.dp))
+                SettingsPage.entries.forEach { entry ->
+                    NavRow(iconFor(entry), entry.title, entry == page) { selectPage(entry) }
+                }
             }
         }
-        Column(
-            Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 48.dp, vertical = 40.dp),
-        ) {
-            Column(Modifier.widthIn(max = 720.dp)) {
-                Text(page.title, style = BnType.settingsTitle, color = colors.text, modifier = Modifier.padding(bottom = 28.dp))
-                PageContent(page, settings, versionName, update)
+        val pane = Modifier.weight(1f).fillMaxHeight()
+        if (licensesOpen) {
+            Column(pane.padding(settingsPanePadding(compact))) {
+                LicenseBrowser(
+                    license,
+                    licenseDispatcher,
+                    goUp,
+                    onSelect = { license = it },
+                    modifier = Modifier.widthIn(max = BnSizes.settingsPaneMaxWidth),
+                )
+            }
+        } else {
+            Column(pane.verticalScroll(rememberScrollState()).padding(settingsPanePadding(compact))) {
+                Column(Modifier.widthIn(max = BnSizes.settingsPaneMaxWidth)) {
+                    if (compact) {
+                        if (page == null) BackLink("Library", onBack) else BackLink("Settings", goUp)
+                    }
+                    Text(
+                        page?.title ?: "Settings",
+                        style = BnType.settingsTitle,
+                        color = colors.text,
+                        modifier = if (compact) {
+                            Modifier.padding(start = 8.dp, top = 8.dp, bottom = BnSizes.settingsHeaderSpacing)
+                        } else {
+                            Modifier.padding(bottom = BnSizes.settingsGroupSpacing)
+                        },
+                    )
+                    if (page == null) {
+                        SettingsPage.entries.forEach { entry ->
+                            NavRow(iconFor(entry), entry.title, active = false) { selectPage(entry) }
+                        }
+                    } else {
+                        PageContent(page, settings, versionName, update, onOpenLicenses = { licensesOpen = true })
+                    }
+                }
             }
         }
     }
 }
+
+private fun settingsPanePadding(compact: Boolean) = if (compact) BnSizes.settingsCompactPanePadding else BnSizes.settingsPanePadding
 
 private fun iconFor(page: SettingsPage): ImageVector = when (page) {
     SettingsPage.APPEARANCE -> BnIcons.Palette
@@ -133,7 +182,7 @@ private fun NavRow(icon: ImageVector, label: String, active: Boolean, onClick: (
 }
 
 @Composable
-private fun Gap() = Spacer(Modifier.height(28.dp))
+private fun Gap() = Spacer(Modifier.height(BnSizes.settingsGroupSpacing))
 
 @Composable
 private fun AppearancePage(settings: AppSettings, update: ((AppSettings) -> AppSettings) -> Unit) {
@@ -259,29 +308,34 @@ private fun ShortcutsPage() {
 }
 
 @Composable
-private fun AboutPage(versionName: String) {
+private fun AboutPage(versionName: String, onOpenLicenses: () -> Unit) {
     SettingsGroup {
         SettingsRow("BetterNotes", subtitle = "Version $versionName", first = true) {}
         SettingsRow("Privacy", subtitle = "Local-first. No account, no analytics, no telemetry. Your notes never leave this tablet unless you export or back them up.") {}
+        LicenseRow(stringResource(R.string.open_source_licenses), onClick = onOpenLicenses)
     }
-    Spacer(Modifier.height(BnSizes.settingsRowHeight))
-    Box(Modifier.fillMaxWidth())
 }
 
 @Composable
-private fun PageContent(page: SettingsPage, settings: AppSettings, versionName: String, update: ((AppSettings) -> AppSettings) -> Unit) {
+private fun PageContent(
+    page: SettingsPage,
+    settings: AppSettings,
+    versionName: String,
+    update: ((AppSettings) -> AppSettings) -> Unit,
+    onOpenLicenses: () -> Unit,
+) {
     when (page) {
         SettingsPage.APPEARANCE -> AppearancePage(settings, update)
         SettingsPage.WRITING -> WritingPage(settings, update)
         SettingsPage.BACKUP -> BackupPage()
         SettingsPage.INTEGRATIONS -> IntegrationsPage()
         SettingsPage.SHORTCUTS -> ShortcutsPage()
-        SettingsPage.ABOUT -> AboutPage(versionName)
+        SettingsPage.ABOUT -> AboutPage(versionName, onOpenLicenses)
     }
 }
 
 @Composable
-private fun BackLink(label: String, onClick: () -> Unit) {
+internal fun BackLink(label: String, onClick: () -> Unit) {
     val colors = Bn.colors
     Row(
         Modifier
@@ -293,31 +347,5 @@ private fun BackLink(label: String, onClick: () -> Unit) {
     ) {
         BnIcon(BnIcons.ChevronLeft, colors.link, size = 16.dp)
         Text(label, style = BnType.row, color = colors.link)
-    }
-}
-
-/** Phones: the section list first, then one page with a back link (docs/decisions/0004). */
-@Composable
-private fun CompactSettings(settings: AppSettings, versionName: String, update: ((AppSettings) -> AppSettings) -> Unit, onBack: () -> Unit) {
-    val colors = Bn.colors
-    var page by rememberSaveable { mutableStateOf<SettingsPage?>(null) }
-    androidx.activity.compose.BackHandler(enabled = page != null) { page = null }
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(colors.bgLibrary)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-    ) {
-        val current = page
-        if (current == null) {
-            BackLink("Library", onBack)
-            Text("Settings", style = BnType.settingsTitle, color = colors.text, modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 20.dp))
-            SettingsPage.entries.forEach { entry -> NavRow(iconFor(entry), entry.title, active = false) { page = entry } }
-        } else {
-            BackLink("Settings") { page = null }
-            Text(current.title, style = BnType.settingsTitle, color = colors.text, modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 20.dp))
-            PageContent(current, settings, versionName, update)
-        }
     }
 }

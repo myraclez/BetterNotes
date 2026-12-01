@@ -23,7 +23,7 @@ The owner chose to keep building and measure later (docs/decisions/0002), so M1 
 | M0-T8 | Page log save and load | needs device | Strokes append to `pages/<id>.log` (protobuf, CRC32-framed) through one serial write lane; corrupt-tail recovery unit-tested. Still to do on a tablet: kill the app mid-stroke and check only that stroke is lost. |
 | M0-T9 | Baseline benchmarks | todo | Macrobenchmark module measures cold start and stroke latency; baseline numbers stored; CI fails on > 10% regression. Needs a device. |
 | M0-T11 | Open source release | done | Apache-2.0 `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md` with the PDFium license texts in `third_party/licenses/`, `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue and pull request templates, `CODEOWNERS`, read-only CI token. `docs/STATUS.md` log split into `docs/log/` so pull requests do not collide. Decision 0017. The public repository starts from a fresh history with no personal data. |
-| M0-T12 | Show open-source licenses in the app | todo | Settings → About → "Open source licenses" lists the components of `THIRD_PARTY_NOTICES.md` with their full license texts from `third_party/licenses/`, offline. Needed before any release build is published (Apache-2.0 section 4, PDFium's BSD terms). Screenshot test, tablet and phone. |
+| M0-T12 | Show open-source licenses in the app | done | Settings → About → "Open source licenses" lists the shipped components of `THIRD_PARTY_NOTICES.md` with their full license texts from `third_party/licenses/`, offline. Tablet and phone screenshots cover the list and the text. |
 
 ## M1 · MVP notebook app
 

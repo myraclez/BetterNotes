@@ -46,6 +46,7 @@ class AppContainer(context: Context) {
         onPdfPagesAdded = { background.launch(Dispatchers.IO) { enqueuePdfText(ExistingWorkPolicy.APPEND_OR_REPLACE) } },
     )
     val settings = SettingsRepository(root, Dispatchers.IO)
+    val licenseDispatcher = Dispatchers.IO
 
     /** PDFium loads when the first PDF is opened, not here (decision 0012). */
     val pdf = PdfiumEngine()

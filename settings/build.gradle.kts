@@ -17,6 +17,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
+    sourceSets.named("main") {
+        assets.srcDir(rootProject.file("third_party"))
+    }
 }
 
 dependencies {

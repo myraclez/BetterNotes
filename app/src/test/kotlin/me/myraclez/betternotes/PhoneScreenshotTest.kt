@@ -125,7 +125,7 @@ class PhoneScreenshotTest {
     @Test
     fun settingsList() {
         val (_, settings) = repositories()
-        compose.setContent { BnTheme { SettingsScreen(settings, AppSettings(), "0.1.0", onBack = {}) } }
+        compose.setContent { BnTheme { SettingsScreen(settings, AppSettings(), "0.1.0", Dispatchers.IO, onBack = {}) } }
         compose.onRoot().captureRoboImage("src/test/screenshots/phone-settings.png", roborazziOptions = options)
     }
 
