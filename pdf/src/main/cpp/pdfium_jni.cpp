@@ -9,10 +9,14 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <string>
 #include <vector>
 
 #include "fpdf_doc.h"
+#include "fpdf_edit.h"
+#include "fpdf_ppo.h"
+#include "fpdf_save.h"
 #include "fpdf_text.h"
 #include "fpdfview.h"
 
@@ -21,6 +25,24 @@ namespace {
 FPDF_DOCUMENT toDocument(jlong handle) { return reinterpret_cast<FPDF_DOCUMENT>(static_cast<intptr_t>(handle)); }
 FPDF_PAGE toPage(jlong handle) { return reinterpret_cast<FPDF_PAGE>(static_cast<intptr_t>(handle)); }
 jlong toHandle(void* pointer) { return static_cast<jlong>(reinterpret_cast<intptr_t>(pointer)); }
+
+std::string filePath(JNIEnv* env, jbyteArray path) {
+    // Filesystem paths use UTF-8, while GetStringUTFChars uses modified UTF-8.
+    const jsize length = env->GetArrayLength(path);
+    std::string bytes(length, '\0');
+    env->GetByteArrayRegion(path, 0, length, reinterpret_cast<jbyte*>(bytes.data()));
+    return bytes;
+}
+
+struct FileWriter : FPDF_FILEWRITE {
+    explicit FileWriter(std::FILE* output) : FPDF_FILEWRITE{1, write}, file(output) {}
+
+    static int write(FPDF_FILEWRITE* writer, const void* data, unsigned long size) {
+        return std::fwrite(data, 1, size, static_cast<FileWriter*>(writer)->file) == size;
+    }
+
+    std::FILE* file;
+};
 
 // Error codes beyond FPDF_ERR_*, for failures in this file.
 constexpr jint ERROR_BITMAP = 100;
@@ -107,18 +129,49 @@ JNIEXPORT jint JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeLastE
 }
 
 JNIEXPORT jlong JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeOpen(
-        JNIEnv* env, jobject, jstring path, jstring password) {
-    const char* pathChars = env->GetStringUTFChars(path, nullptr);
+        JNIEnv* env, jobject, jbyteArray path, jstring password) {
+    const std::string pathChars = filePath(env, path);
     const char* passwordChars = password != nullptr ? env->GetStringUTFChars(password, nullptr) : nullptr;
-    FPDF_DOCUMENT document = FPDF_LoadDocument(pathChars, passwordChars);
+    if (password != nullptr && passwordChars == nullptr) return 0;
+    FPDF_DOCUMENT document = FPDF_LoadDocument(pathChars.c_str(), passwordChars);
     lastError = document != nullptr ? FPDF_ERR_SUCCESS : static_cast<jint>(FPDF_GetLastError());
     if (passwordChars != nullptr) env->ReleaseStringUTFChars(password, passwordChars);
-    env->ReleaseStringUTFChars(path, pathChars);
     return toHandle(document);
 }
 
 JNIEXPORT void JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeClose(JNIEnv*, jobject, jlong document) {
     if (document != 0) FPDF_CloseDocument(toDocument(document));
+}
+
+JNIEXPORT jlong JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeCreateDocument(JNIEnv*, jobject) {
+    return toHandle(FPDF_CreateNewDocument());
+}
+
+JNIEXPORT jboolean JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeAddBlankPage(
+        JNIEnv*, jobject, jlong document, jint index, jfloat width, jfloat height) {
+    FPDF_PAGE page = FPDFPage_New(toDocument(document), index, width, height);
+    if (page == nullptr) return false;
+    FPDF_ClosePage(page);
+    return true;
+}
+
+JNIEXPORT jboolean JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeImportPages(
+        JNIEnv* env, jobject, jlong document, jlong source, jintArray indices, jint index) {
+    const jsize length = env->GetArrayLength(indices);
+    std::vector<jint> pages(length);
+    env->GetIntArrayRegion(indices, 0, length, pages.data());
+    return FPDF_ImportPagesByIndex(toDocument(document), toDocument(source), pages.data(), pages.size(), index);
+}
+
+JNIEXPORT jboolean JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeSaveCopy(
+        JNIEnv* env, jobject, jlong document, jbyteArray path) {
+    std::FILE* file = std::fopen(filePath(env, path).c_str(), "wb");
+    if (file == nullptr) return false;
+    FileWriter writer(file);
+    const bool saved = FPDF_SaveAsCopy(toDocument(document), &writer, FPDF_NO_INCREMENTAL);
+    const bool writeSucceeded = !std::ferror(file);
+    const bool closed = std::fclose(file) == 0;
+    return saved && writeSucceeded && closed;
 }
 
 JNIEXPORT jint JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativePageCount(JNIEnv*, jobject, jlong document) {

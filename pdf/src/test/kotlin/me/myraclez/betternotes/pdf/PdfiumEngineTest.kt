@@ -13,7 +13,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import java.io.File
@@ -23,6 +25,8 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35])
 class PdfiumEngineTest {
+    @get:Rule val folder = TemporaryFolder()
+
     private val fake = FakeCalls()
     private val bitmap = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
 
@@ -205,6 +209,63 @@ class PdfiumEngineTest {
         assertEquals(2, fake.closedTextPages)
     }
 
+    @Test
+    fun exportsOriginalGroupsAndBlankPagesInOrder() = runTest {
+        val source = folder.newFile("source.pdf").apply { writeText("original") }
+        val output = folder.newFile("output.pdf").apply { writeText("previous export") }
+        val pages = listOf(
+            PdfExportPages.Original(source, listOf(1, 0, 1)),
+            PdfExportPages.Blank(PdfPageSize(300f, 600f)),
+            PdfExportPages.Original(source, listOf(0)),
+        )
+
+        engine().exportPages(pages, output) { "session password" }
+
+        assertEquals(listOf(0 to listOf(1, 0, 1), 4 to listOf(0)), fake.importedPages)
+        assertEquals(listOf(3 to PdfPageSize(300f, 600f)), fake.blankPages)
+        assertEquals("session password", fake.lastPassword)
+        assertEquals(3, fake.closedDocuments)
+        assertEquals("new PDF", output.readText())
+        assertEquals("original", source.readText())
+        assertEquals(setOf(source, output), folder.root.listFiles()?.toSet())
+    }
+
+    @Test
+    fun aFailedSaveKeepsThePreviousFileAndDiscardsIncompleteOutput() = runTest {
+        val output = folder.newFile("output.pdf").apply { writeText("previous export") }
+        fake.saveSucceeds = false
+
+        val failure = runCatching {
+            engine().exportPages(listOf(PdfExportPages.Blank(PdfPageSize(300f, 600f))), output)
+        }.exceptionOrNull()
+
+        assertEquals(PdfException.Reason.OTHER, (failure as? PdfException)?.reason)
+        assertEquals("previous export", output.readText())
+        assertEquals(setOf(output), folder.root.listFiles()?.toSet())
+        assertEquals(1, fake.closedDocuments)
+    }
+
+    @Test
+    fun refusesToWriteOverAnOriginalOrCopyAnInvalidPage() = runTest {
+        val source = folder.newFile("source.pdf").apply { writeText("original") }
+        val output = File(folder.root, "output.pdf")
+        val engine = engine()
+
+        val sameFile = runCatching {
+            engine.exportPages(listOf(PdfExportPages.Original(source, listOf(0))), File(folder.root, "./source.pdf"))
+        }.exceptionOrNull()
+        val invalidPage = runCatching {
+            engine.exportPages(listOf(PdfExportPages.Original(source, listOf(2))), output)
+        }.exceptionOrNull()
+
+        assertTrue(sameFile is IllegalArgumentException)
+        assertTrue(invalidPage is IllegalArgumentException)
+        assertTrue(fake.importedPages.isEmpty())
+        assertEquals(2, fake.closedDocuments)
+        assertEquals("original", source.readText())
+        assertFalse(output.exists())
+    }
+
     private class FakeCalls : PdfiumCalls {
         var inits = 0
         var openError = 0
@@ -213,6 +274,9 @@ class PdfiumEngineTest {
         val openedPages = ArrayList<Int>()
         val closedPages = ArrayList<Long>()
         var closedDocuments = 0
+        val blankPages = ArrayList<Pair<Int, PdfPageSize>>()
+        val importedPages = ArrayList<Pair<Int, List<Int>>>()
+        var saveSucceeds = true
         var lastRegion = listOf<Float>()
         var links: RawLinks? = null
         var outline: RawOutline? = null
@@ -240,6 +304,23 @@ class PdfiumEngineTest {
 
         override fun close(document: Long) {
             closedDocuments++
+        }
+
+        override fun createDocument() = 8L
+
+        override fun addBlankPage(document: Long, index: Int, width: Float, height: Float): Boolean {
+            blankPages += index to PdfPageSize(width, height)
+            return true
+        }
+
+        override fun importPages(document: Long, source: Long, indices: IntArray, index: Int): Boolean {
+            importedPages += index to indices.toList()
+            return true
+        }
+
+        override fun saveCopy(document: Long, path: String): Boolean {
+            File(path).writeText(if (saveSucceeds) "new PDF" else "incomplete PDF")
+            return saveSucceeds
         }
 
         override fun pageCount(document: Long) = 2

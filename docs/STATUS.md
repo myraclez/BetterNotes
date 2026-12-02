@@ -61,6 +61,8 @@ device are marked `needs device`. What is waiting for a device:
    both languages. Include everyday terms, umlauts and ß. Keep the test notes local, record queries with expected
    hits and misses, and compare the best candidates from decision 0015. Use these results before choosing an
    engine for M2-T13b.
+6. **M2-T17a:** run `./gradlew :pdf:connectedDebugAndroidTest` to verify exported page order, geometry and text
+   with the native PDFium library. The export foundation builds and the host tests pass.
 
 Without a device: M0-T3b (ktlint, detekt) is independent, and so is M0-T12 (open-source licenses screen).
 

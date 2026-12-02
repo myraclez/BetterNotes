@@ -6,11 +6,17 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 import me.myraclez.betternotes.core.model.Bounds
 import me.myraclez.betternotes.core.storage.SearchText
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption.ATOMIC_MOVE
+import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.util.concurrent.Executors
 
 /**
@@ -47,6 +53,83 @@ class PdfiumEngine internal constructor(
         }
         PdfiumDocument(native, handle, sizes)
     }
+
+    /** Writes an unencrypted PDF. [passwordFor] supplies passwords for opening source files. */
+    suspend fun exportPages(
+        pages: List<PdfExportPages>,
+        output: File,
+        passwordFor: (File) -> String? = { null },
+    ): Unit = withContext(pdfThread) {
+        require(pages.isNotEmpty()) { "An export must contain at least one page" }
+        val destination = output.canonicalFile
+        for (original in pages.filterIsInstance<PdfExportPages.Original>()) {
+            require(original.file.canonicalFile != destination) { "An export cannot overwrite its source PDF" }
+        }
+
+        val native = native()
+        val document = native.createDocument()
+        if (document == 0L) throw exportFailure("Cannot create a PDF")
+        try {
+            var index = 0
+            for (selection in pages) {
+                // Let queued tile rendering run between groups of export pages.
+                yield()
+                index += when (selection) {
+                    is PdfExportPages.Original -> appendOriginal(native, document, index, selection, passwordFor)
+                    is PdfExportPages.Blank -> {
+                        val (width, height) = selection.size
+                        require(width.isFinite() && width > 0 && height.isFinite() && height > 0) {
+                            "A blank page needs positive, finite dimensions"
+                        }
+                        if (!native.addBlankPage(document, index, width, height)) {
+                            throw exportFailure("Cannot add blank page ${index + 1}")
+                        }
+                        1
+                    }
+                }
+            }
+            yield()
+            saveExport(native, document, destination)
+        } finally {
+            native.close(document)
+        }
+    }
+
+    private suspend fun saveExport(native: PdfiumCalls, document: Long, destination: File) {
+        // Stage beside the destination so a failed write leaves the previous export intact.
+        val staged = File.createTempFile("pdf-export-", ".tmp", destination.parentFile)
+        try {
+            if (!native.saveCopy(document, staged.absolutePath)) throw exportFailure("Cannot save the exported PDF")
+            currentCoroutineContext().ensureActive()
+            Files.move(staged.toPath(), destination.toPath(), ATOMIC_MOVE, REPLACE_EXISTING)
+        } finally {
+            Files.deleteIfExists(staged.toPath())
+        }
+    }
+
+    private fun appendOriginal(
+        native: PdfiumCalls,
+        document: Long,
+        index: Int,
+        selection: PdfExportPages.Original,
+        passwordFor: (File) -> String?,
+    ): Int {
+        val indices = selection.pageIndices.toIntArray()
+        require(indices.isNotEmpty()) { "Select at least one original page" }
+        val source = openHandle(native, selection.file, passwordFor(selection.file))
+        try {
+            val count = native.pageCount(source)
+            require(indices.all { it in 0 until count }) { "Original page index is outside a PDF of $count pages" }
+            if (!native.importPages(document, source, indices, index)) {
+                throw exportFailure("Cannot copy pages from ${selection.file.name}")
+            }
+            return indices.size
+        } finally {
+            native.close(source)
+        }
+    }
+
+    private fun exportFailure(message: String) = PdfException(PdfException.Reason.OTHER, message)
 
     /** Opens only the document for text extraction. Encrypted PDFs return null, even with an empty password. */
     suspend fun openForText(file: File): PdfTextDocument? {

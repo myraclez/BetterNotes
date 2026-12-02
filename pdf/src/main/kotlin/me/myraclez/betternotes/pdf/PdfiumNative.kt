@@ -8,6 +8,10 @@ internal interface PdfiumCalls {
     fun lastError(): Int
     fun open(path: String, password: String?): Long
     fun close(document: Long)
+    fun createDocument(): Long
+    fun addBlankPage(document: Long, index: Int, width: Float, height: Float): Boolean
+    fun importPages(document: Long, source: Long, indices: IntArray, index: Int): Boolean
+    fun saveCopy(document: Long, path: String): Boolean
     fun pageCount(document: Long): Int
     fun isEncrypted(document: Long): Boolean
     fun pageText(page: Long): String?
@@ -38,8 +42,14 @@ internal object PdfiumNative : PdfiumCalls {
 
     override fun init() = nativeInit()
     override fun lastError() = nativeLastError()
-    override fun open(path: String, password: String?) = nativeOpen(path, password)
+    override fun open(path: String, password: String?) = nativeOpen(path.toByteArray(), password)
     override fun close(document: Long) = nativeClose(document)
+    override fun createDocument() = nativeCreateDocument()
+    override fun addBlankPage(document: Long, index: Int, width: Float, height: Float) =
+        nativeAddBlankPage(document, index, width, height)
+    override fun importPages(document: Long, source: Long, indices: IntArray, index: Int) =
+        nativeImportPages(document, source, indices, index)
+    override fun saveCopy(document: Long, path: String) = nativeSaveCopy(document, path.toByteArray())
     override fun pageCount(document: Long) = nativePageCount(document)
     override fun isEncrypted(document: Long) = nativeIsEncrypted(document)
     override fun pageText(page: Long) = nativePageText(page)
@@ -65,8 +75,12 @@ internal object PdfiumNative : PdfiumCalls {
 
     private external fun nativeInit()
     private external fun nativeLastError(): Int
-    private external fun nativeOpen(path: String, password: String?): Long
+    private external fun nativeOpen(path: ByteArray, password: String?): Long
     private external fun nativeClose(document: Long)
+    private external fun nativeCreateDocument(): Long
+    private external fun nativeAddBlankPage(document: Long, index: Int, width: Float, height: Float): Boolean
+    private external fun nativeImportPages(document: Long, source: Long, indices: IntArray, index: Int): Boolean
+    private external fun nativeSaveCopy(document: Long, path: ByteArray): Boolean
     private external fun nativePageCount(document: Long): Int
     private external fun nativeIsEncrypted(document: Long): Boolean
     private external fun nativePageText(page: Long): String?

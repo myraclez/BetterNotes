@@ -12,6 +12,7 @@ import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.nio.file.Files
 
 /** The real PDFium through the JNI layer (decision 0012). Runs on a device or emulator. */
 @RunWith(AndroidJUnit4::class)
@@ -29,6 +30,44 @@ class PdfiumEngineDeviceTest {
         assertEquals(PdfPageSize(595f, 842f), document.pageSize(0))
         assertEquals(PdfPageSize(400f, 300f), document.pageSize(1))
         document.close()
+    }
+
+    @Test
+    fun exportsOriginalPagesWithTextAndRotationAlongsideBlankPages() = runBlocking {
+        val directory = Files.createTempDirectory(dir.toPath(), "export-📄-").toFile()
+        try {
+            val textBytes = FixturePdfs.withText()
+            val text = File(directory, "text.pdf").apply { writeBytes(textBytes) }
+            val protected = File(directory, "protected.pdf").apply { writeBytes(FixturePdfs.protected("geheim")) }
+            val output = File(directory, "export.pdf")
+            val pages = listOf(
+                PdfExportPages.Original(text, listOf(1, 0, 1)),
+                PdfExportPages.Blank(PdfPageSize(200f, 500f)),
+                PdfExportPages.Original(protected, listOf(0)),
+            )
+
+            engine.exportPages(pages, output) { source -> if (source == protected) "geheim" else null }
+
+            val document = engine.open(output)
+            try {
+                assertEquals(5, document.pageCount)
+                val sizes = listOf(400f to 300f, 300f to 400f, 400f to 300f, 200f to 500f, 595f to 842f)
+                assertEquals(sizes.map { (width, height) -> PdfPageSize(width, height) }, sizes.indices.map(document::pageSize))
+                val tile = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888)
+                document.render(4, tile, FixturePdfs.RED_LEFT, FixturePdfs.RED_TOP, 1f)
+                assertEquals(Color.RED, tile.getPixel(1, 1))
+                tile.recycle()
+            } finally {
+                document.close()
+            }
+            requireNotNull(engine.openForText(output)).use { exported ->
+                val expected = "Übung auf der Straße"
+                assertEquals(listOf(expected, "", expected, "", ""), (0 until exported.pageCount).map { exported.pageText(it).trim() })
+            }
+            assertTrue(textBytes.contentEquals(text.readBytes()))
+        } finally {
+            directory.deleteRecursively()
+        }
     }
 
     @Test
