@@ -53,7 +53,7 @@ device are marked `needs device`. What is waiting for a device:
 3. **M2-T10:** run `./gradlew :pdf:connectedDebugAndroidTest` for the new JNI fixtures. On the reference tablet,
    check that writing and page flips stay within budget while an imported PDF is being indexed. Import a PDF with
    text, restart the app during indexing, and search for a word unique to an imported page. Confirm the hit opens
-   the right page.
+   the right page. M2-T10a covers restart recovery and search hit page IDs in the host suite.
 4. **M2-T12:** run `./gradlew :pdf:connectedDebugAndroidTest`, then open a notebook with typed text and an
    imported PDF. Check next and previous, selection by page, and alignment of highlights during pan and zoom.
    Measure the editor on the reference tablet with search closed and open.
