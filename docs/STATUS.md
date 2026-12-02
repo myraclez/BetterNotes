@@ -10,7 +10,7 @@ What changed and when is in `docs/log/`: one file per change, so pull requests d
   (M2-T10) and notebook search (M2-T12) are implemented and wait for device checks. The handwriting decision
   (M2-T13) is recorded; M2-T13a and M2-T13c compared four recognizers in German and English. The next handwriting
   task is M2-T13d (search recall on real BetterNotes pages). M1 is done in code. M0 and M1 device gates are still
-  pending.
+  pending. The PDF export page assembly code (M2-T17a) is ready for its Android fixture.
 - **Task in progress:** none open in code. Device checks still open: M1-T11 (text), M1-T12 (pictures), M1-T13
   (shapes), M1-T14 (folders), M1-T15 (library index), and M2-T5 to M2-T7, M2-T10 and M2-T12 (see "Next step").
 - **Main branch builds:** yes. `./gradlew check`, `./gradlew :app:verifyRoborazziDebug` and
@@ -61,6 +61,8 @@ device are marked `needs device`. What is waiting for a device:
    both languages. Include everyday terms, umlauts and ß. Keep the test notes local, record queries with expected
    hits and misses, and compare the best candidates from decision 0015. Use these results before choosing an
    engine for M2-T13b.
+6. **M2-T17a:** run `./gradlew :pdf:connectedDebugAndroidTest`. The export fixture reopens a mixed PDF to check
+   page order, sizes, rotation, selectable text and rendered content.
 
 Without a device: M0-T3b (ktlint, detekt) is independent, and so is M0-T12 (open-source licenses screen).
 

@@ -3,6 +3,7 @@ package me.myraclez.betternotes.pdf
 import android.graphics.Bitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -13,16 +14,22 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import java.io.File
+import java.io.OutputStream
 
 /** Engine logic around the JNI calls, with a fake in place of PDFium. The real library is tested on a device. */
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35])
 class PdfiumEngineTest {
+    @get:Rule
+    val folder = TemporaryFolder()
+
     private val fake = FakeCalls()
     private val bitmap = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
 
@@ -205,6 +212,91 @@ class PdfiumEngineTest {
         assertEquals(2, fake.closedTextPages)
     }
 
+    @Test
+    fun exportsInOrderAndBatchesAdjacentCopiesFromTheSameSource() = runTest {
+        val source = folder.newFile("original.pdf")
+        val other = folder.newFile("other.pdf")
+        val output = folder.newFile("output.pdf")
+        output.writeText("old export")
+        val size = PdfPageSize(612f, 792f)
+
+        engine().exportPages(
+            listOf(
+                PdfExportPage.Copy(source, 1),
+                PdfExportPage.Copy(source, 0),
+                PdfExportPage.Blank(size),
+                PdfExportPage.Copy(other, 0),
+                PdfExportPage.Copy(source, 1),
+            ),
+            output,
+        ) { file -> "secret".takeIf { file == other } }
+
+        assertEquals(
+            listOf(
+                "copy 0: [1, 0]",
+                "blank 2: 612.0 × 792.0",
+                "copy 3: [0]",
+                "copy 4: [1]",
+            ),
+            fake.exportedPages,
+        )
+        assertEquals(listOf(null, "secret", null), fake.openedPasswords)
+        assertEquals(4, fake.closedDocuments)
+        assertEquals("new export", output.readText())
+        assertEquals(setOf(source.name, other.name, output.name), folder.root.list()?.toSet())
+    }
+
+    @Test
+    fun anIncompleteExportKeepsTheDestinationAndRemovesTheTemporaryFile() = runTest {
+        val output = folder.newFile("output.pdf")
+        output.writeText("old export")
+        fake.saveSucceeds = false
+        val engine = engine()
+
+        try {
+            engine.exportPages(listOf(PdfExportPage.Blank(PdfPageSize(200f, 300f))), output)
+            fail("Expected the save to fail")
+        } catch (e: PdfException) {
+            assertEquals(PdfException.Reason.OTHER, e.reason)
+        }
+
+        assertEquals(1, fake.closedDocuments)
+        assertEquals("old export", output.readText())
+        assertEquals(listOf(output.name), folder.root.list()?.toList())
+    }
+
+    @Test
+    fun aCancelledExportDoesNotPublishTheSavedFile() = runTest {
+        val output = File(folder.root, "output.pdf")
+        val engine = engine()
+        val exporting = launch {
+            engine.exportPages(listOf(PdfExportPage.Blank(PdfPageSize(200f, 300f))), output)
+        }
+        fake.afterSave = { exporting.cancel() }
+        exporting.join()
+
+        assertTrue(exporting.isCancelled)
+        assertEquals(1, fake.closedDocuments)
+        assertEquals(emptyList<String>(), folder.root.list()?.toList())
+    }
+
+    @Test
+    fun refusesToReplaceAnOriginal() = runTest {
+        val source = folder.newFile("original.pdf")
+        source.writeText("source PDF")
+        val engine = engine()
+
+        try {
+            engine.exportPages(listOf(PdfExportPage.Copy(source, 0)), File(folder.root, "./original.pdf"))
+            fail("Expected the source path to be rejected")
+        } catch (_: IllegalArgumentException) {
+            assertEquals("source PDF", source.readText())
+        }
+
+        assertEquals(1, fake.closedDocuments)
+        assertEquals(listOf(source.name), folder.root.list()?.toList())
+    }
+
     private class FakeCalls : PdfiumCalls {
         var inits = 0
         var openError = 0
@@ -224,6 +316,10 @@ class PdfiumEngineTest {
         var lastRanges = emptyList<Int>()
         var lastRectanglePageSize = emptyList<Float>()
         var closedTextPages = 0
+        val exportedPages = mutableListOf<String>()
+        val openedPasswords = mutableListOf<String?>()
+        var saveSucceeds = true
+        var afterSave: () -> Unit = {}
         private var error = 0
 
         override fun init() {
@@ -234,8 +330,30 @@ class PdfiumEngineTest {
 
         override fun open(path: String, password: String?): Long {
             lastPassword = password
+            openedPasswords.add(password)
             error = openError
             return if (openError != 0) 0L else DOCUMENT_HANDLE
+        }
+
+        override fun createDocument() = EXPORT_HANDLE
+
+        override fun addBlankPage(document: Long, index: Int, width: Float, height: Float): Boolean {
+            check(document == EXPORT_HANDLE)
+            exportedPages.add("blank $index: $width × $height")
+            return true
+        }
+
+        override fun importPages(document: Long, source: Long, indices: IntArray, index: Int): Boolean {
+            check(document == EXPORT_HANDLE && source == DOCUMENT_HANDLE)
+            exportedPages.add("copy $index: ${indices.toList()}")
+            return true
+        }
+
+        override fun saveDocument(document: Long, stream: OutputStream): Boolean {
+            check(document == EXPORT_HANDLE)
+            stream.write("new export".toByteArray())
+            afterSave()
+            return saveSucceeds
         }
 
         override fun close(document: Long) {
@@ -294,6 +412,7 @@ class PdfiumEngineTest {
 
     private companion object {
         const val DOCUMENT_HANDLE = 7L
+        const val EXPORT_HANDLE = 8L
         const val PAGE_HANDLE = 1_000L
     }
 }

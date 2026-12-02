@@ -6,11 +6,17 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 import me.myraclez.betternotes.core.model.Bounds
 import me.myraclez.betternotes.core.storage.SearchText
 import java.io.File
+import java.io.FileOutputStream
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption.ATOMIC_MOVE
+import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.util.concurrent.Executors
 
 /**
@@ -20,7 +26,7 @@ import java.util.concurrent.Executors
 class PdfiumEngine internal constructor(
     private val pdfThread: CoroutineDispatcher,
     private val calls: () -> PdfiumCalls,
-) : PdfEngine {
+) : PdfEngine, PdfPageExporter {
     /** The app's engine: one daemon thread, created on first use. */
     constructor() : this(sharedThread, { PdfiumNative })
 
@@ -29,7 +35,7 @@ class PdfiumEngine internal constructor(
     /** Runs closes on the PDF thread without making callers wait (an editor closes while leaving the screen). */
     private val background = CoroutineScope(pdfThread + SupervisorJob())
 
-    /** Loads and initializes PDFium on the PDF thread the first time a PDF is opened. */
+    /** Loads and initializes PDFium on the PDF thread on first use. */
     private fun native(): PdfiumCalls = native ?: calls().also {
         it.init()
         native = it
@@ -47,6 +53,82 @@ class PdfiumEngine internal constructor(
         }
         PdfiumDocument(native, handle, sizes)
     }
+
+    override suspend fun exportPages(
+        pages: List<PdfExportPage>,
+        destination: File,
+        passwordFor: (File) -> String?,
+    ) {
+        require(pages.isNotEmpty()) { "A PDF export needs at least one page" }
+        withContext(pdfThread) {
+            val target = destination.absoluteFile
+            val targetFile = target.canonicalFile
+            val temp = Files.createTempFile(target.toPath().parent, "betternotes-export-", ".tmp")
+            try {
+                val native = native()
+                val document = native.createDocument()
+                if (document == 0L) throw exportError("Cannot create the export PDF")
+                try {
+                    assemblePages(native, document, pages, targetFile, passwordFor)
+                    ensureActive()
+                    FileOutputStream(temp.toFile()).use { stream ->
+                        if (!native.saveDocument(document, stream)) throw exportError("Cannot save the export PDF")
+                        stream.fd.sync()
+                    }
+                } finally {
+                    native.close(document)
+                }
+                ensureActive()
+                Files.move(temp, target.toPath(), ATOMIC_MOVE, REPLACE_EXISTING)
+            } finally {
+                Files.deleteIfExists(temp)
+            }
+        }
+    }
+
+    private suspend fun assemblePages(
+        native: PdfiumCalls,
+        document: Long,
+        pages: List<PdfExportPage>,
+        target: File,
+        passwordFor: (File) -> String?,
+    ) {
+        var index = 0
+        while (index < pages.size) {
+            yield()
+            when (val page = pages[index]) {
+                is PdfExportPage.Blank -> {
+                    if (!native.addBlankPage(document, index, page.size.width, page.size.height)) {
+                        throw exportError("Cannot add blank page ${index + 1}")
+                    }
+                    index++
+                }
+                is PdfExportPage.Copy -> {
+                    require(page.source.canonicalFile != target) { "The export cannot replace a source PDF" }
+                    // Copy adjacent pages together so PDFium can share fonts and images across the imported pages.
+                    val indices = mutableListOf(page.index)
+                    var end = index + 1
+                    while (end < pages.size) {
+                        val next = pages[end] as? PdfExportPage.Copy ?: break
+                        if (next.source != page.source) break
+                        indices.add(next.index)
+                        end++
+                    }
+                    val source = openHandle(native, page.source, passwordFor(page.source))
+                    try {
+                        if (!native.importPages(document, source, indices.toIntArray(), index)) {
+                            throw exportError("Cannot copy PDF pages from ${page.source.name}")
+                        }
+                    } finally {
+                        native.close(source)
+                    }
+                    index = end
+                }
+            }
+        }
+    }
+
+    private fun exportError(message: String) = PdfException(PdfException.Reason.OTHER, message)
 
     /** Opens only the document for text extraction. Encrypted PDFs return null, even with an empty password. */
     suspend fun openForText(file: File): PdfTextDocument? {
