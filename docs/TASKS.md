@@ -18,7 +18,8 @@ The owner chose to keep building and measure later (docs/decisions/0002), so M1 
 | M0-T4 | Design tokens | done | `design` module holds colors (derived from primary like the designs), sizes, radii, type and all icons; screenshot tests recorded in `app/src/test/screenshots`. |
 | M0-T4b | Bundle the Inter font | todo | Inter (SIL Open Font License) in `design/src/main/res/font`, `BnType.family` uses it, screenshots re-recorded. Needs the owner's OK to add the font file. |
 | M0-T5 | Low-latency canvas | needs device | `ink/InkCanvasView`: androidx.ink `InProgressStrokesView` (front-buffered GL) for the live stroke, motion prediction, unbuffered input. Still to do on a tablet: allocation trace shows no allocations per frame. |
-| M0-T6 | Latency measurement | todo | A repeatable way to measure pen-to-pixel latency on the reference tablet is documented in `docs/decisions/` and the result recorded in `docs/STATUS.md`. |
+| M0-T6a | Document pen-to-pixel measurement | done | Decision 0019 defines the setup, frame scoring, timing uncertainty, and the 20 ms gate for a reference-tablet run. |
+| M0-T6 | Measure pen-to-pixel latency | needs device | Run the protocol from M0-T6a on the reference tablet. Record the setup, result and 20 ms gate outcome in `docs/STATUS.md`. |
 | M0-T7 | Eraser | done | Stroke eraser and precise eraser on the canvas; hit testing unit-tested in `core-model` (`EraserTest`). |
 | M0-T8 | Page log save and load | needs device | Strokes append to `pages/<id>.log` (protobuf, CRC32-framed) through one serial write lane; corrupt-tail recovery unit-tested. Still to do on a tablet: kill the app mid-stroke and check only that stroke is lost. |
 | M0-T9 | Baseline benchmarks | todo | Macrobenchmark module measures cold start and stroke latency; baseline numbers stored; CI fails on > 10% regression. Needs a device. |
