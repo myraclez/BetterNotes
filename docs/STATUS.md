@@ -61,6 +61,8 @@ device are marked `needs device`. What is waiting for a device:
    both languages. Include everyday terms, umlauts and ß. Keep the test notes local, record queries with expected
    hits and misses, and compare the best candidates from decision 0015. Use these results before choosing an
    engine for M2-T13b.
+6. **M2-T15:** run the 1,000-notebook workload from M2-T15a on the reference tablet and record the time to first
+   results against the 150 ms target. The host test now measures the repository query over 11,996 pages.
 
 Without a device: M0-T3b (ktlint, detekt) is independent, and so is M0-T12 (open-source licenses screen).
 
