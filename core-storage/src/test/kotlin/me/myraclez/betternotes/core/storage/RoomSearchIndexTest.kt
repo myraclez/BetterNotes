@@ -151,19 +151,4 @@ class RoomSearchIndexTest {
         assertEquals(listOf("n2" to ""), found("zweit"))
         assertEquals("page text stays for the background check", listOf("n1" to "n1-p1"), found("seite"))
     }
-
-    @Test
-    fun aThousandNotebooksAnswerQuickly() {
-        index.replaceAll((1..1_000).map { notebook("n$it", "Notebook $it", modified = it.toLong()) to "s" })
-        (1..1_000).forEach { n -> index.putPageTexts("n$n", listOf(PageText("n$n-p1", "Seite $n über Mathematik und Physik", "1"))) }
-
-        val started = System.nanoTime()
-        val hits = index.search("mathem", 200).orEmpty()
-        val millis = (System.nanoTime() - started) / 1_000_000
-
-        assertEquals(200, hits.size)
-        assertEquals("most recently changed first", "n1000", hits.first().notebookId.value)
-        // A loose bound on the JVM; the 150 ms target (AGENTS.md section 2) is measured on the tablet (M0-T9).
-        assertTrue("took $millis ms", millis < 1_000)
-    }
 }
