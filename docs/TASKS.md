@@ -94,6 +94,7 @@ Order: A (PDF) first, because search and export both need PDF pages. Tasks marke
 | M2-T18 | Export dialog | todo | Dialog as in `ExportPDF.dc.html`: pages, backgrounds, quality, paper size, file name (title and date), live preview of the first page, Then: Share (share sheet via a FileProvider), Save to folder (system picker) or Print. Opened from toolbar Export, the notebook menu and the page menu. Screenshot `export-pdf.png` (and a phone variant). |
 | M2-T19 | Print, page image, several notebooks | todo | Print through `PrintManager` with the same pipeline; export one page as PNG; library select mode exports several notebooks as one zip. |
 | M2-T20 | Links, outline and editable annotations in export | todo | Export options "Links and outline" and "Annotations: Editable" (ink as standard PDF ink annotations other apps can change). Depends on the engine from M2-T1. |
+| M2-T20b | Preserve bookmarks in partial PDF exports | done | Remap bookmark destinations to output page indices, drop branches with no retained destinations, and keep ancestor headings for retained descendants. PDF writer integration remains in M2-T20. |
 
 **Later in M2, after the gate:** OCR for scanned PDF pages (option "Recognize text in scanned pages" at import,
 evaluate a local OCR engine under the telemetry rule in decision 0015), drag a PDF onto the library or a page, Tape
