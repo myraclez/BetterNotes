@@ -41,6 +41,7 @@ import me.myraclez.betternotes.pdf.PdfEngine
 import me.myraclez.betternotes.pdf.PdfLink
 import me.myraclez.betternotes.pdf.PdfOutlineEntry
 import me.myraclez.betternotes.pdf.PdfPasswords
+import java.io.File
 
 /** Strokes copied with the selection menu. Shared by all open notebooks, like a system clipboard. */
 object InkClipboard {
@@ -151,6 +152,7 @@ class EditorController(
     private val renderDispatcher = renderDispatcher
 
     private val thumbnails = PageThumbnails(notebookId, repository, renderDispatcher, images, pdfs) { pendingWrites.first { it == 0 } }
+    private val pagePngExporter = PagePngExporter(renderDispatcher, images, pdfs)
 
     init {
         // One consumer keeps records in the order they were made.
@@ -715,6 +717,16 @@ class EditorController(
         // Copied here, on the main thread, because the page content is only changed on the main thread.
         val live = content?.takeIf { currentPage?.id == page.id }?.let { PageThumbnails.LivePage(it.strokes.toList(), it.texts.toList(), it.images.toList()) }
         return thumbnails.thumbnail(page, widthPx, live)
+    }
+
+    /** Captures the loaded page on the main thread and writes a shareable PNG on a background lane. */
+    suspend fun exportCurrentPagePng(destination: File) {
+        check(pageLoaded) { "No page is loaded" }
+        val page = checkNotNull(currentPage)
+        finishEraseDrag()
+        finishEdits()
+        val snapshot = checkNotNull(content).snapshot(clock())
+        pagePngExporter.write(page, snapshot, destination)
     }
 
     suspend fun addPageAfterCurrent() {
