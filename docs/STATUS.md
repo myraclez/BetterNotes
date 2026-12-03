@@ -58,9 +58,9 @@ device are marked `needs device`. What is waiting for a device:
    imported PDF. Check next and previous, selection by page, and alignment of highlights during pan and zoom.
    Measure the editor on the reference tablet with search closed and open.
 5. **M2-T13d:** record short purpose-written BetterNotes pages on the reference tablet in German, English and
-   both languages. Include everyday terms, umlauts and ß. Keep the test notes local, record queries with expected
-   hits and misses, and compare the best candidates from decision 0015. Use these results before choosing an
-   engine for M2-T13b.
+   both languages. Include everyday terms, umlauts and ß. Keep the test notes local and use the
+   [page-query evaluator](../tools/handwriting/README.md#search-queries-on-notebook-pages) to compare expected hits
+   and misses across the candidates from decision 0015 before choosing an engine for M2-T13b.
 
 Without a device: M0-T3b (ktlint, detekt) is independent.
 

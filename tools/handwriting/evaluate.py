@@ -121,17 +121,66 @@ def search_words(text):
     return tokens.split()
 
 
-def evaluate_paddle(tier, model_dir, inputs):
+def load_page_queries(path, samples):
+    page_corpora = {}
+    for sample, _ in samples:
+        page_id = sample.get("page_id")
+        if page_id and page_corpora.setdefault(page_id, sample["corpus"]) != sample["corpus"]:
+            raise ValueError(f"Page {page_id!r} belongs to more than one corpus")
+
+    queries = defaultdict(dict)
+    with path.open(encoding="utf-8", newline="") as records:
+        reader = csv.DictReader(records, delimiter="\t")
+        if not {"page_id", "query", "expected"}.issubset(reader.fieldnames or []):
+            raise ValueError("Page query TSV requires page_id, query and expected columns")
+        for row in reader:
+            page_id = row["page_id"]
+            if not page_id or page_id not in page_corpora:
+                raise ValueError(f"Unknown page_id {page_id!r} at query row {reader.line_num}")
+            prefixes = tuple(sorted(set(search_words(row["query"] or ""))))
+            if not prefixes or row["expected"] not in ("hit", "miss"):
+                raise ValueError(f"Query row {reader.line_num} needs a word and an expected value of hit or miss")
+            if prefixes in queries[page_id]:
+                raise ValueError(f"Duplicate query for page {page_id!r} at row {reader.line_num}")
+            queries[page_id][prefixes] = row["expected"] == "hit"
+    if not queries:
+        raise ValueError("At least one page query is required")
+    return {page_id: (page_corpora[page_id], entries) for page_id, entries in queries.items()}
+
+
+def score_page_queries(page_queries, words_by_page):
+    by_corpus = {}
+    for page_id, words in words_by_page.items():
+        corpus, entries = page_queries[page_id]
+        counts = by_corpus.setdefault(corpus, {
+            "pages": 0, "hits": 0, "missed_hits": 0, "false_hits": 0, "correct_misses": 0,
+        })
+        counts["pages"] += 1
+        for prefixes, expected in entries.items():
+            found = all(any(word.startswith(prefix) for word in words) for prefix in prefixes)
+            if expected:
+                counts["hits" if found else "missed_hits"] += 1
+            else:
+                counts["false_hits" if found else "correct_misses"] += 1
+    for counts in by_corpus.values():
+        positive = counts["hits"] + counts["missed_hits"]
+        negative = counts["false_hits"] + counts["correct_misses"]
+        counts["recall"] = counts["hits"] / positive if positive else None
+        counts["false_hit_rate"] = counts["false_hits"] / negative if negative else None
+    return by_corpus
+
+
+def evaluate_paddle(tier, model_dir, inputs, page_queries=None):
     revision, weights_hash, config_hash = MODELS[tier]
     weights = model_dir / tier / "inference.onnx"
     config = model_dir / tier / "inference.yml"
     verify(weights, weights_hash)
     verify(config, config_hash)
     alphabet = [""] + yaml.safe_load(config.read_text(encoding="utf-8"))["PostProcess"]["character_dict"] + [" "]
-    return evaluate(weights, config, revision, alphabet, inputs)
+    return evaluate(weights, config, revision, alphabet, inputs, page_queries=page_queries)
 
 
-def evaluate_german(root, samples):
+def evaluate_german(root, samples, page_queries=None):
     revision, weights_hash, config_hash = GERMAN_MODEL
     weights = root / "de-htr-v2/model.onnx"
     config_path = root / "de-htr-v2/config.json"
@@ -143,10 +192,10 @@ def evaluate_german(root, samples):
     ]
     if not inputs:
         raise ValueError("The German specialist requires German samples")
-    return evaluate(weights, config_path, revision, [""] + list(config["alphabet"]), inputs)
+    return evaluate(weights, config_path, revision, [""] + list(config["alphabet"]), inputs, page_queries=page_queries)
 
 
-def evaluate_inria(root, samples):
+def evaluate_inria(root, samples, page_queries=None):
     revision, weights_hash, config_hash = INRIA_MODEL
     weights = root / "inria-htr/htr-small-fp32.onnx"
     config_path = root / "inria-htr/codec.json"
@@ -157,16 +206,17 @@ def evaluate_inria(root, samples):
     for symbol, index in config["caracteres"].items():
         alphabet[index] = symbol
     inputs = [(sample, inria_image_tensor(path)) for sample, path in samples]
-    return evaluate(weights, config_path, revision, alphabet, inputs, class_axis=1)
+    return evaluate(weights, config_path, revision, alphabet, inputs, class_axis=1, page_queries=page_queries)
 
 
-def evaluate(weights, config, revision, alphabet, inputs, class_axis=-1):
+def evaluate(weights, config, revision, alphabet, inputs, class_axis=-1, page_queries=None):
     options = ort.SessionOptions()
     options.intra_op_num_threads = 1
     session = ort.InferenceSession(str(weights), sess_options=options, providers=["CPUExecutionProvider"])
     input_name = session.get_inputs()[0].name
     session.run(None, {input_name: inputs[0][1]})
     by_corpus = defaultdict(list)
+    words_by_page = defaultdict(set)
     for sample, tensor in inputs:
         started = time.perf_counter()
         logits = session.run(None, {input_name: tensor})[0]
@@ -174,6 +224,9 @@ def evaluate(weights, config, revision, alphabet, inputs, class_axis=-1):
         elapsed = (time.perf_counter() - started) * 1000
         expected = normalize(sample["text"])
         words = search_words(actual)
+        page_id = sample.get("page_id")
+        if page_queries and page_id in page_queries:
+            words_by_page[page_id].update(words)
         # A query is one recorded prefix per distinct reference word of four letters or more.
         prefixes = sorted({word[:4] for word in search_words(expected) if len(word) >= 4})
         by_corpus[sample["corpus"]].append({
@@ -191,19 +244,23 @@ def evaluate(weights, config, revision, alphabet, inputs, class_axis=-1):
         summary[corpus] = {"samples": len(rows), "median_ms": round(statistics.median(row["ms"] for row in rows), 2)}
         for metric in ("characters", "errors", "exact", "prefixes", "found"):
             summary[corpus][metric] = sum(row[metric] for row in rows)
-    return {
+    result = {
         "revision": revision,
         "model_bytes": weights.stat().st_size,
         "metadata_bytes": config.stat().st_size,
         "summary": summary,
         "samples": by_corpus,
     }
+    if page_queries is not None:
+        result["page_search"] = score_page_queries(page_queries, words_by_page)
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="directory containing the model folders")
     parser.add_argument("manifests", nargs="+", type=Path, help="TSV files with id, corpus, image and text columns")
+    parser.add_argument("--page-queries", type=Path, help="TSV of page_id, query and expected (hit or miss)")
     model = parser.add_mutually_exclusive_group()
     model.add_argument("--german-specialist", action="store_true", help="compare DE·HTR v2 on the German samples")
     model.add_argument("--inria-specialist", action="store_true", help="compare Inria's multilingual HTR model")
@@ -216,13 +273,17 @@ def main():
                 samples.append((sample, manifest.parent / sample["image"]))
     if not samples:
         parser.error("at least one sample is required")
+    try:
+        page_queries = load_page_queries(args.page_queries, samples) if args.page_queries else None
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     if args.german_specialist:
-        results = {"de-htr-v2": evaluate_german(args.root, samples)}
+        results = {"de-htr-v2": evaluate_german(args.root, samples, page_queries)}
     elif args.inria_specialist:
-        results = {"inria-htr": evaluate_inria(args.root, samples)}
+        results = {"inria-htr": evaluate_inria(args.root, samples, page_queries)}
     else:
         inputs = [(sample, image_tensor(path)) for sample, path in samples]
-        results = {tier: evaluate_paddle(tier, args.root, inputs) for tier in MODELS}
+        results = {tier: evaluate_paddle(tier, args.root, inputs, page_queries) for tier in MODELS}
     print(json.dumps(results, indent=2))
 
 
