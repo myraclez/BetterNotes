@@ -118,44 +118,57 @@ fun BetterNotesRoot(
                 )
             }
             when {
-                !loaded -> Unit
-                settingsOpen -> SettingsScreen(
-                    container.settings,
-                    settings,
-                    versionName,
-                    container.licenseDispatcher,
-                    onBack = { settingsOpen = false },
-                )
-                // One editor per notebook: switching tabs must never leave the canvas wired to the previous notebook.
-                activeId.isNotEmpty() -> key(activeId) {
-                    EditorScreen(
-                        notebookId = NotebookId(activeId),
-                        repository = container.notebooks,
-                        settingsRepository = container.settings,
-                        pdfEngine = container.pdf,
-                        pdfPasswords = container.pdfPasswords,
-                        settings = settings,
-                        tabStrip = tabStrip,
-                        onNotebookMissing = { close(activeId) },
-                        onInsertPdf = { page -> pdfImport.start(PdfImportTarget.AddTo(NotebookId(activeId), page)) },
-                        openAtPage = jump?.takeIf { it.first.value == activeId }?.second,
-                        onOpenedAtPage = { jump = null },
+                !loaded -> {
+                    Unit
+                }
+
+                settingsOpen -> {
+                    SettingsScreen(
+                        container.settings,
+                        settings,
+                        versionName,
+                        container.licenseDispatcher,
+                        onBack = { settingsOpen = false },
                     )
                 }
-                else -> LibraryScreen(
-                    repository = container.notebooks,
-                    settingsRepository = container.settings,
-                    settings = settings,
-                    covers = container.covers,
-                    onImportPdf = { folder -> pdfImport.start(PdfImportTarget.NewNotebook(folder)) },
-                    tabStrip = tabStrip,
-                    onOpen = open,
-                    onSettings = { settingsOpen = true },
-                    onOpenSearchHit = { id, page ->
-                        jump = id to page
-                        open(id)
-                    },
-                )
+
+                // One editor per notebook: switching tabs must never leave the canvas wired to the previous notebook.
+                activeId.isNotEmpty() -> {
+                    key(activeId) {
+                        EditorScreen(
+                            notebookId = NotebookId(activeId),
+                            repository = container.notebooks,
+                            settingsRepository = container.settings,
+                            pdfEngine = container.pdf,
+                            pdfPasswords = container.pdfPasswords,
+                            settings = settings,
+                            tabStrip = tabStrip,
+                            onNotebookMissing = { close(activeId) },
+                            onInsertPdf = { page ->
+                                pdfImport.start(PdfImportTarget.AddTo(NotebookId(activeId), page))
+                            },
+                            openAtPage = jump?.takeIf { it.first.value == activeId }?.second,
+                            onOpenedAtPage = { jump = null },
+                        )
+                    }
+                }
+
+                else -> {
+                    LibraryScreen(
+                        repository = container.notebooks,
+                        settingsRepository = container.settings,
+                        settings = settings,
+                        covers = container.covers,
+                        onImportPdf = { folder -> pdfImport.start(PdfImportTarget.NewNotebook(folder)) },
+                        tabStrip = tabStrip,
+                        onOpen = open,
+                        onSettings = { settingsOpen = true },
+                        onOpenSearchHit = { id, page ->
+                            jump = id to page
+                            open(id)
+                        },
+                    )
+                }
             }
             PdfImportDialogs(pdfImport)
         }

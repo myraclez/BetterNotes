@@ -13,14 +13,21 @@ private val reservedDeviceName = Regex("""(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[
 
 /** Suggested and submitted filenames for sharing or saving an exported PDF. */
 object PdfExportFilename {
-    fun suggest(notebookTitle: String, exportDate: LocalDate): String {
+    fun suggest(
+        notebookTitle: String,
+        exportDate: LocalDate,
+    ): String {
         val suffix = "_$exportDate$PDF_EXTENSION"
         val title = safeStem(notebookTitle).ifEmpty { "Notebook" }
         val portableTitle = if ('.' in title) protectDeviceName(title) else title
         return fitStem(portableTitle, MAX_FILENAME_BYTES - suffix.length) + suffix
     }
 
-    fun resolve(editedName: String, notebookTitle: String, exportDate: LocalDate): String {
+    fun resolve(
+        editedName: String,
+        notebookTitle: String,
+        exportDate: LocalDate,
+    ): String {
         val stem = safeStem(editedName.trim().replace(pdfSuffix, ""))
         if (stem.isEmpty()) return suggest(notebookTitle, exportDate)
         return fitStem(protectDeviceName(stem), MAX_FILENAME_BYTES - PDF_EXTENSION.length) + PDF_EXTENSION
@@ -32,13 +39,17 @@ object PdfExportFilename {
     private fun protectDeviceName(stem: String): String =
         if (reservedDeviceName.matches(stem.substringBefore('.').trimEnd())) "_$stem" else stem
 
-    private fun fitStem(stem: String, maxBytes: Int): String {
+    private fun fitStem(
+        stem: String,
+        maxBytes: Int,
+    ): String {
         if (stem.toByteArray(Charsets.UTF_8).size <= maxBytes) return stem
 
         // The encoder stops before a code point that would cross the byte limit.
         val input = CharBuffer.wrap(stem)
         val output = ByteBuffer.allocate(maxBytes)
-        Charsets.UTF_8.newEncoder()
+        Charsets.UTF_8
+            .newEncoder()
             .onMalformedInput(CodingErrorAction.REPLACE)
             .encode(input, output, true)
         return stem.substring(0, input.position()).trimEnd { it == '.' || it.isWhitespace() }

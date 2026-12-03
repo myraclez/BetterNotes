@@ -29,7 +29,13 @@ import me.myraclez.betternotes.design.SettingsGroup
 import me.myraclez.betternotes.design.SettingsRow
 import java.io.IOException
 
-private val appComponents = listOf(LicenseComponent.PDFIUM, LicenseComponent.PDFIUM_BINARIES, LicenseComponent.ANDROIDX, LicenseComponent.KOTLIN)
+private val appComponents =
+    listOf(
+        LicenseComponent.PDFIUM,
+        LicenseComponent.PDFIUM_BINARIES,
+        LicenseComponent.ANDROIDX,
+        LicenseComponent.KOTLIN,
+    )
 private val pdfiumComponents = LicenseComponent.entries - appComponents.toSet()
 
 @Composable
@@ -54,12 +60,17 @@ internal fun LicenseBrowser(
             Column(Modifier.verticalScroll(listScroll)) {
                 SettingsGroup(title = stringResource(R.string.license_app_dependencies)) {
                     appComponents.forEachIndexed { index, component ->
-                        val subtitle = when (component) {
-                            LicenseComponent.ANDROIDX -> stringResource(R.string.license_androidx_components)
-                            LicenseComponent.KOTLIN -> stringResource(R.string.license_kotlin_components)
-                            else -> null
-                        }
-                        LicenseRow(stringResource(component.title), first = index == 0, subtitle = subtitle) { onSelect(component) }
+                        val subtitle =
+                            when (component) {
+                                LicenseComponent.ANDROIDX -> stringResource(R.string.license_androidx_components)
+                                LicenseComponent.KOTLIN -> stringResource(R.string.license_kotlin_components)
+                                else -> null
+                            }
+                        LicenseRow(
+                            stringResource(component.title),
+                            first = index == 0,
+                            subtitle = subtitle,
+                        ) { onSelect(component) }
                     }
                 }
                 Spacer(Modifier.height(BnSizes.settingsGroupSpacing))
@@ -76,28 +87,53 @@ internal fun LicenseBrowser(
 }
 
 @Composable
-internal fun LicenseRow(title: String, first: Boolean = false, subtitle: String? = null, onClick: () -> Unit) {
+internal fun LicenseRow(
+    title: String,
+    first: Boolean = false,
+    subtitle: String? = null,
+    onClick: () -> Unit,
+) {
     SettingsRow(title, subtitle = subtitle, first = first, onClick = onClick) {
         BnIcon(BnIcons.ChevronRight, Bn.colors.textMuted)
     }
 }
 
 @Composable
-private fun LicenseText(license: LicenseComponent, dispatcher: CoroutineDispatcher) {
+private fun LicenseText(
+    license: LicenseComponent,
+    dispatcher: CoroutineDispatcher,
+) {
     val assets = LocalContext.current.assets
     val text by produceState<List<String>?>(null, assets, dispatcher) {
-        value = try {
-            license.readText(assets, dispatcher)
-        } catch (_: IOException) {
-            emptyList()
-        }
+        value =
+            try {
+                license.readText(assets, dispatcher)
+            } catch (_: IOException) {
+                emptyList()
+            }
     }
     val blocks = text
     when {
-        blocks == null -> Text(stringResource(R.string.license_loading), style = BnType.body, color = Bn.colors.textMuted)
-        blocks.isEmpty() -> Text(stringResource(R.string.license_unavailable), style = BnType.body, color = Bn.colors.textMuted)
-        else -> LazyColumn(Modifier.fillMaxWidth()) {
-            items(blocks) { block -> Text(block, style = BnType.body, color = Bn.colors.text) }
+        blocks == null -> {
+            Text(
+                stringResource(R.string.license_loading),
+                style = BnType.body,
+                color = Bn.colors.textMuted,
+            )
+        }
+
+        blocks.isEmpty() -> {
+            Text(
+                stringResource(R.string.license_unavailable),
+                style = BnType.body,
+                color = Bn.colors.textMuted,
+            )
+        }
+
+        else -> {
+            LazyColumn(Modifier.fillMaxWidth()) {
+                items(blocks) { block -> Text(block, style = BnType.body, color = Bn.colors.text) }
+            }
         }
     }
 }
