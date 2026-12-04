@@ -1,8 +1,8 @@
-package me.myraclez.betternotes.library
+package me.myraclez.betternotes.core.model
 
 /**
- * Page ranges as people type them in the import dialog: "1–3, 7, 10-12". Pages are counted from 1 here and stored
- * as indexes from 0. Free of Android types so it can be unit-tested.
+ * Page ranges for the PDF import and export dialogs, such as "1–3, 7, 10-12". People count pages from 1.
+ * The notebook model uses indexes from 0.
  */
 object PageRanges {
     private const val EN_DASH = '–'
