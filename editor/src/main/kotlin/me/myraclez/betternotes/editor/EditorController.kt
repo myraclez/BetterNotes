@@ -41,6 +41,7 @@ import me.myraclez.betternotes.pdf.PdfEngine
 import me.myraclez.betternotes.pdf.PdfLink
 import me.myraclez.betternotes.pdf.PdfOutlineEntry
 import me.myraclez.betternotes.pdf.PdfPasswords
+import me.myraclez.betternotes.pdf.findNotebookPdfPage
 import java.io.File
 
 /** Strokes copied with the selection menu. Shared by all open notebooks, like a system clipboard. */
@@ -280,7 +281,7 @@ class EditorController(
         when (val target = link.target) {
             is PdfLink.Target.Page -> {
                 // A page left out at import has nowhere to go; the tap does nothing.
-                val index = PdfNavigation.notebookPage(meta?.pages.orEmpty(), pdf.asset, target.index, from = pageIndex) ?: return
+                val index = findNotebookPdfPage(meta?.pages.orEmpty(), pdf.asset, target.index, from = pageIndex) ?: return
                 scope.launch { goToPage(index) }
             }
             // Never opened directly: the screen asks first (AGENTS.md section 9).
