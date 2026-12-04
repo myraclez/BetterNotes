@@ -19,8 +19,10 @@ What changed and when is in `docs/log/`: one file per change, so pull requests d
 - **What works (verified by tests):** notebook storage and page logs, crash-tail recovery, undo/redo model,
   eraser and lasso hit testing, selection kept on the page, thumbnail cache files, settings, PDF import with links
   and outline, search index with typed text and embedded PDF text, library search, notebook search, and the look
-  of library, new notebook dialog, settings, editor toolbar, start animation (screenshots in
-  `app/src/test/screenshots`).
+  of library, new notebook dialog, settings, offline open-source licenses, editor toolbar, and start animation
+  (screenshots in `app/src/test/screenshots`).
+- **PDF export:** Page selection and layout are implemented (M2-T17c). Writing the PDF and the export dialog
+  are open (M2-T17 and M2-T18).
 - **On a device (phone, Samsung Galaxy A56, 1080 × 2340, font scale 1.3):** M1-T8 phone pass done on 2026-11-27.
   Cold start 530–800 ms (debug build). Pass: write, stroke eraser, undo/redo, lasso select, move, recolor,
   duplicate, page buttons, pages panel with ink thumbnails (live while writing), force-stop and reopen (all edits
@@ -34,7 +36,7 @@ Anyone can pick up an open task in `docs/TASKS.md` (see `CONTRIBUTING.md` for ho
 device are marked `needs device`. What is waiting for a device:
 
 1. On a tablet: rest of **M1-T8** (stylus, zoom, two-finger flip), M0-T5/M0-T8 device checks, M0-T6 latency
-   measurement and M0-T9 benchmarks.
+   measurement ([decision 0019](decisions/0019-pen-to-pixel-measurement.md)) and M0-T9 benchmarks.
 2. **Phone checks** (any Android 10+ phone): M1-T11 (place a text box, type, move it with the round handle,
    Done, Delete, undo, force-stop and reopen) and M1-T12 (More → Insert picture, move, resize from the corner,
    Delete, undo, reopen, duplicate the notebook). M1-T13: with the pen draw a line, rectangle, triangle and circle
@@ -53,18 +55,20 @@ device are marked `needs device`. What is waiting for a device:
 3. **M2-T10:** run `./gradlew :pdf:connectedDebugAndroidTest` for the new JNI fixtures. On the reference tablet,
    check that writing and page flips stay within budget while an imported PDF is being indexed. Import a PDF with
    text, restart the app during indexing, and search for a word unique to an imported page. Confirm the hit opens
-   the right page.
+   the right page. M2-T10a covers restart recovery and search hit page IDs in the host suite.
 4. **M2-T12:** run `./gradlew :pdf:connectedDebugAndroidTest`, then open a notebook with typed text and an
    imported PDF. Check next and previous, selection by page, and alignment of highlights during pan and zoom.
    Measure the editor on the reference tablet with search closed and open.
 5. **M2-T13d:** record short purpose-written BetterNotes pages on the reference tablet in German, English and
-   both languages. Include everyday terms, umlauts and ß. Keep the test notes local, record queries with expected
-   hits and misses, and compare the best candidates from decision 0015. Use these results before choosing an
-   engine for M2-T13b.
-6. **M2-T17a:** run `./gradlew :pdf:connectedDebugAndroidTest`. The export fixture reopens a mixed PDF to check
+   both languages. Include everyday terms, umlauts and ß. Keep the test notes local and use the
+   [page-query evaluator](../tools/handwriting/README.md#search-queries-on-notebook-pages) to compare expected hits
+   and misses across the candidates from decision 0015 before choosing an engine for M2-T13b.
+6. **M2-T15:** run the 1,000-notebook workload from M2-T15a on the reference tablet and record the time to first
+   results against the 150 ms target. The host test now measures the repository query over 11,996 pages.
+7. **M2-T17a:** run `./gradlew :pdf:connectedDebugAndroidTest`. The export fixture reopens a mixed PDF to check
    page order, sizes, rotation, selectable text and rendered content.
 
-Without a device: M0-T3b (ktlint, detekt) is independent, and so is M0-T12 (open-source licenses screen).
+Without a device: M0-T3b (ktlint, detekt) is independent.
 
 ## Known problems / open questions
 
@@ -78,5 +82,3 @@ Without a device: M0-T3b (ktlint, detekt) is independent, and so is M0-T12 (open
 - **Handwriting and OCR:** the maintainer approved optional German and English handwriting model downloads
   requested in Settings. The no-telemetry rule still applies. Decision 0015 rules out ML Kit Digital Ink and
   identifies the next candidate evaluation. Scanned PDF OCR still needs its own engine decision.
-- The release APK does not yet show the licenses of bundled components (PDFium and its libraries): see M0-T12 and
-  `THIRD_PARTY_NOTICES.md`.

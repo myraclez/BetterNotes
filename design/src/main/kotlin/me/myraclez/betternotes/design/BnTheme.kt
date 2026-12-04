@@ -3,6 +3,7 @@ package me.myraclez.betternotes.design
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -40,6 +41,11 @@ object BnSizes {
     val subButtonHeight = 30.dp
     val subButtonRadius = 8.dp
     val settingsRowHeight = 46.dp
+    val settingsPanePadding = PaddingValues(horizontal = 48.dp, vertical = 40.dp)
+    val settingsCompactPanePadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)
+    val settingsPaneMaxWidth = 720.dp
+    val settingsGroupSpacing = 28.dp
+    val settingsHeaderSpacing = 20.dp
     val groupRadius = 12.dp
     val dialogRadius = 14.dp
     val menuHeight = 36.dp

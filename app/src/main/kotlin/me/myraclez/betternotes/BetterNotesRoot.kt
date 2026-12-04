@@ -119,7 +119,13 @@ fun BetterNotesRoot(
             }
             when {
                 !loaded -> Unit
-                settingsOpen -> SettingsScreen(container.settings, settings, versionName, onBack = { settingsOpen = false })
+                settingsOpen -> SettingsScreen(
+                    container.settings,
+                    settings,
+                    versionName,
+                    container.licenseDispatcher,
+                    onBack = { settingsOpen = false },
+                )
                 // One editor per notebook: switching tabs must never leave the canvas wired to the previous notebook.
                 activeId.isNotEmpty() -> key(activeId) {
                     EditorScreen(

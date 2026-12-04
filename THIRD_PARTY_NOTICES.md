@@ -14,8 +14,8 @@ components below. Their licenses stay with them.
 | Kotlin standard library, kotlinx.coroutines, kotlinx.serialization | Apache-2.0 | |
 
 The license texts for PDFium and its bundled libraries are copied unchanged from the pdfium-binaries release into
-`third_party/licenses/`. Showing these licenses inside the app is task M0-T12 in `docs/TASKS.md`; until it is done,
-do not publish a release build without adding them.
+`third_party/licenses/`. The same folder contains the full Apache 2.0 text shared by AndroidX and Kotlin.
+These notices are available offline in the app under **Settings → About → Open source licenses**.
 
 ## Used to build and test, not shipped
 

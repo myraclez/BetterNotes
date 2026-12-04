@@ -229,7 +229,7 @@ class ScreenshotTest {
     fun settingsAppearance() {
         val (_, settings) = repositories()
         compose.setContent {
-            BnTheme { SettingsScreen(settings, AppSettings(), "0.1.0", onBack = {}) }
+            BnTheme { SettingsScreen(settings, AppSettings(), "0.1.0", Dispatchers.IO, onBack = {}) }
         }
         compose.onRoot().captureRoboImage("src/test/screenshots/settings-appearance.png", roborazziOptions = options)
     }

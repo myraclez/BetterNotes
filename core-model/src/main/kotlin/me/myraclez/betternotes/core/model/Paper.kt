@@ -28,6 +28,7 @@ enum class PaperSize(val width: Float, val height: Float, val label: String) {
 
 /** Spacing and margins of the printed patterns, in page units. */
 object PaperGeometry {
+    const val RULE_WIDTH = 0.8f
     const val LINE_SPACING = 22f
     const val TOP_MARGIN = 66f
     const val GRID_SPACING = 18f

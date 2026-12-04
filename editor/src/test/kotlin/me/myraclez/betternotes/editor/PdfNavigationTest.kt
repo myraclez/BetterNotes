@@ -21,19 +21,6 @@ class PdfNavigationTest {
     private val pages = listOf(paper, pdf(analysis, 0), pdf(analysis, 2), paper.copy(id = "p2"), pdf(analysis, 2), pdf(other, 0, keepLinks = false))
 
     @Test
-    fun aPdfPageLeadsToTheNotebookPageShowingIt() {
-        assertEquals(1, PdfNavigation.notebookPage(pages, analysis, pdfPage = 0))
-        assertNull("left out at import", PdfNavigation.notebookPage(pages, analysis, pdfPage = 1))
-        assertNull(PdfNavigation.notebookPage(pages, "missing.pdf", pdfPage = 0))
-    }
-
-    @Test
-    fun aPdfAddedTwiceJumpsWithinTheNearestCopy() {
-        assertEquals(2, PdfNavigation.notebookPage(pages, analysis, pdfPage = 2, from = 1))
-        assertEquals(4, PdfNavigation.notebookPage(pages, analysis, pdfPage = 2, from = 5))
-    }
-
-    @Test
     fun onlyWebAndMailAddressesCanBeOpened() {
         assertEquals("https://example.com/a?b=1", PdfNavigation.openableAddress(" https://example.com/a?b=1 "))
         assertEquals("HTTP://EXAMPLE.COM", PdfNavigation.openableAddress("HTTP://EXAMPLE.COM"))

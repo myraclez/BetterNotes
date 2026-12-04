@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_source_licenses">Open source licenses</string>
+    <string name="license_app_dependencies">App dependencies</string>
+    <string name="license_pdfium_libraries">Libraries bundled with PDFium</string>
+    <string name="license_loading">Loading license…</string>
+    <string name="license_unavailable">Couldn’t open this license.</string>
+    <string name="license_androidx_components">Compose, Activity, Lifecycle, Core, SplashScreen, Room, WorkManager, Ink, Input</string>
+    <string name="license_kotlin_components">Standard library, kotlinx.coroutines, kotlinx.serialization</string>
+
+    <string name="license_pdfium" translatable="false">PDFium</string>
+    <string name="license_pdfium_binaries" translatable="false">pdfium-binaries</string>
+    <string name="license_androidx" translatable="false">AndroidX</string>
+    <string name="license_kotlin" translatable="false">Kotlin</string>
+    <string name="license_abseil" translatable="false">Abseil</string>
+    <string name="license_agg" translatable="false">AGG</string>
+    <string name="license_catapult" translatable="false">Catapult</string>
+    <string name="license_cpu_features" translatable="false">cpu_features</string>
+    <string name="license_dragonbox" translatable="false">Dragonbox</string>
+    <string name="license_fast_float" translatable="false">fast_float</string>
+    <string name="license_freetype" translatable="false">FreeType</string>
+    <string name="license_harfbuzz" translatable="false">HarfBuzz</string>
+    <string name="license_highway" translatable="false">Highway</string>
+    <string name="license_icu" translatable="false">ICU</string>
+    <string name="license_libjpeg_turbo" translatable="false">libjpeg-turbo</string>
+    <string name="license_libpng" translatable="false">libpng</string>
+    <string name="license_libunwind" translatable="false">libunwind</string>
+    <string name="license_little_cms" translatable="false">Little CMS</string>
+    <string name="license_llvm_libc" translatable="false">LLVM libc</string>
+    <string name="license_openjpeg" translatable="false">OpenJPEG</string>
+    <string name="license_simdutf" translatable="false">simdutf</string>
+    <string name="license_zlib" translatable="false">zlib</string>
+</resources>
