@@ -62,3 +62,33 @@ The BRUSH archive had SHA-256 `a4e35bcfc65e3e1218b7c6d7d204f2e7479d1fb73cd4974d7
   whitespace normalization. Search recall uses one four-character prefix per distinct eligible reference word,
   with case, umlaut and ß folding. Results JSON includes the sample IDs and counts. Timings are single-threaded
   desktop inference plus decoding, exclusive of image preparation and the warm-up run.
+
+## Search queries on notebook pages
+
+For M2-T13d, collect purpose-written or consented pages on the reference tablet. Keep the notes, line crops,
+transcriptions and queries local. Make one row per line crop in the evaluation manifest, with the usual `id`,
+`corpus`, `image` and `text` columns and a `page_id` shared by all lines on the same page. Give each page a unique
+ID and use one corpus per page, for example `de-tablet`, `en-tablet` or `mixed-tablet`.
+
+Before running inference, write a UTF-8 TSV with `page_id`, `query` and `expected` columns. Record both expected
+hits and misses for each corpus, including common prefixes, umlauts and ß. A `hit` means every query word prefixes
+a word written on the page. A `miss` means at least one query word is absent. The same query can be a hit on one
+page and a miss on another. Example with tab separators:
+
+```tsv
+page_id	query	expected
+mixed-01	Straß home	hit
+mixed-01	Strecke	miss
+```
+
+```sh
+python -B tools/handwriting/evaluate.py .gradle/handwriting-eval .gradle/handwriting-eval/page-lines.tsv \
+  --page-queries .gradle/handwriting-eval/page-queries.tsv > .gradle/handwriting-eval/page-results.json
+```
+
+The evaluator checks each query against the recognized words across the whole page and uses its existing offline
+Latin search folding. `page_search` reports, per corpus and model, how many pages were scored, hits, missed hits,
+false hits and correct misses. Recall divides hits by expected hits. False-hit rate divides false hits by expected
+misses. A rate is `null` when the corpus has no queries of that type. `--german-specialist` scores only the `de-`
+corpora it processes. Use the same manifests with Paddle and `--inria-specialist` to compare German, English and
+mixed-language pages. Keep the standard line-level metrics for comparison with the earlier experiments.
