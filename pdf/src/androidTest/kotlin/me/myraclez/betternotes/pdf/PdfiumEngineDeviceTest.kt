@@ -5,6 +5,7 @@ import android.graphics.Color
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -38,6 +39,48 @@ class PdfiumEngineDeviceTest {
             assertEquals("", document.pageText(0))
             assertEquals("Übung auf der Straße", document.pageText(1).trim())
         }
+    }
+
+    @Test
+    fun exportsBlankAndImportedPagesWithRotationAndSelectableText() = runBlocking {
+        val originalBytes = FixturePdfs.withText()
+        val original = file("export-original.pdf", originalBytes)
+        val second = file("export-second.pdf", FixturePdfs.twoPages())
+        val output = File(dir, "export-mixed.pdf")
+        engine.exportPages(
+            listOf(
+                PdfExportPage.Copy(original, 1),
+                PdfExportPage.Copy(original, 0),
+                PdfExportPage.Copy(original, 1),
+                PdfExportPage.Blank(PdfPageSize(612f, 792f)),
+                PdfExportPage.Copy(second, 0),
+            ),
+            output,
+        )
+
+        val document = engine.open(output)
+        try {
+            assertEquals(5, document.pageCount)
+            assertEquals(PdfPageSize(400f, 300f), document.pageSize(0))
+            assertEquals(PdfPageSize(612f, 792f), document.pageSize(3))
+            assertEquals(PdfPageSize(595f, 842f), document.pageSize(4))
+            val bitmap = Bitmap.createBitmap(595, 842, Bitmap.Config.ARGB_8888)
+            try {
+                document.render(4, bitmap, left = 0f, top = 0f, scale = 1f)
+                assertEquals(Color.RED, bitmap.getPixel(150, 692))
+            } finally {
+                bitmap.recycle()
+            }
+        } finally {
+            document.close()
+        }
+        requireNotNull(engine.openForText(output)).use { text ->
+            assertEquals("Übung auf der Straße", text.pageText(0).trim())
+            assertEquals("", text.pageText(1))
+            assertEquals("Übung auf der Straße", text.pageText(2).trim())
+            assertEquals("", text.pageText(3))
+        }
+        assertArrayEquals(originalBytes, original.readBytes())
     }
 
     @Test
