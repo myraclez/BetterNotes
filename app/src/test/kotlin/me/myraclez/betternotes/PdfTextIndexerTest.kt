@@ -1,9 +1,13 @@
 package me.myraclez.betternotes
 
+import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -16,7 +20,9 @@ import me.myraclez.betternotes.core.model.PageMeta
 import me.myraclez.betternotes.core.storage.ImportedNotebook
 import me.myraclez.betternotes.core.storage.NotebookRepository
 import me.myraclez.betternotes.core.storage.NotebookStore
+import me.myraclez.betternotes.core.storage.PdfTextKey
 import me.myraclez.betternotes.core.storage.RoomLibraryIndex
+import me.myraclez.betternotes.core.storage.SearchSource
 import me.myraclez.betternotes.pdf.PdfException
 import me.myraclez.betternotes.pdf.PdfTextDocument
 import org.junit.Assert.assertEquals
@@ -38,6 +44,94 @@ class PdfTextIndexerTest {
     fun indexingUsesTheImportedPagesAndPausesBetweenThemDuringInput() = runBlocking(Dispatchers.IO) {
         // Run the virtual dispatcher off Robolectric's main thread so Room's real database can stay enabled.
         checkIndexingDuringInput()
+    }
+
+    @Test
+    fun unfinishedPdfPagesResumeAfterReopeningTheLibrary() = runBlocking(Dispatchers.IO) {
+        checkIndexingAfterRestart()
+    }
+
+    private fun checkIndexingAfterRestart() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val asset = "d".repeat(64) + ".pdf"
+        val notebookId = NotebookId.random()
+        val firstPage = PageMeta.fromPdf(asset, 3, 300f, 400f)
+        val secondPage = PageMeta.fromPdf(asset, 1, 300f, 400f)
+
+        val originalIndex = RoomLibraryIndex(context)
+        try {
+            val repository = NotebookRepository(NotebookStore(temp.root), dispatcher, originalIndex, originalIndex)
+            repository.createImported(ImportedNotebook(notebookId, "PDF", 0, listOf(firstPage, secondPage)))
+            val startedSecondPage = CompletableDeferred<Unit>()
+            var closed = false
+            val indexer = PdfTextIndexer(
+                repository,
+                openPdf = {
+                    object : PdfTextDocument {
+                        override val pageCount = 4
+
+                        override suspend fun pageText(pageIndex: Int): String {
+                            if (pageIndex == 3) return "Archimedes"
+                            assertEquals(1, pageIndex)
+                            startedSecondPage.complete(Unit)
+                            awaitCancellation()
+                        }
+
+                        override fun close() {
+                            closed = true
+                        }
+                    }
+                },
+                awaitIdle = {},
+            )
+
+            val indexing = launch { indexer.run() }
+            startedSecondPage.await()
+            indexing.cancelAndJoin()
+            assertTrue(closed)
+        } finally {
+            originalIndex.close()
+        }
+
+        val reopenedIndex = RoomLibraryIndex(context)
+        try {
+            val repository = NotebookRepository(NotebookStore(temp.root), dispatcher, reopenedIndex, reopenedIndex)
+            repository.load()
+            assertEquals(mapOf(notebookId to setOf(PdfTextKey(asset, 1))), repository.pendingPdfText())
+            assertEquals(firstPage.id, repository.search("archimedes").single().pageId)
+            assertTrue(repository.search("hypotenuse").isEmpty())
+
+            val reads = mutableListOf<Int>()
+            val indexer = PdfTextIndexer(
+                repository,
+                openPdf = {
+                    assertEquals(asset, it.name)
+                    object : PdfTextDocument {
+                        override val pageCount = 4
+
+                        override suspend fun pageText(pageIndex: Int): String {
+                            reads += pageIndex
+                            return "Hypotenuse"
+                        }
+
+                        override fun close() = Unit
+                    }
+                },
+                awaitIdle = {},
+            )
+            indexer.run()
+
+            assertEquals(listOf(1), reads)
+            assertTrue(repository.pendingPdfText().isEmpty())
+            val hit = repository.search("hypotenuse").single()
+            assertEquals(notebookId, hit.notebookId)
+            assertEquals(secondPage.id, hit.pageId)
+            assertEquals(SearchSource.PDF, hit.source)
+            assertEquals(firstPage.id, repository.search("archimedes").single().pageId)
+        } finally {
+            reopenedIndex.close()
+        }
     }
 
     private fun checkIndexingDuringInput() = runTest {

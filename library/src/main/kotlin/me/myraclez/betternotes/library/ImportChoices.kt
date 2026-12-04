@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import me.myraclez.betternotes.core.model.Folder
 import me.myraclez.betternotes.core.model.NotebookId
 import me.myraclez.betternotes.core.model.NotebookMeta
+import me.myraclez.betternotes.core.model.PageRanges
 
 /** Where an import was started: the library (a new notebook in a folder) or a notebook's Add page menu. */
 sealed interface PdfImportTarget {

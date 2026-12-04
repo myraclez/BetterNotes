@@ -1,11 +1,12 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
 
-from evaluate import decode, edit_distance, german_image_tensor, inria_image_tensor, search_words
+from evaluate import decode, edit_distance, evaluate, german_image_tensor, inria_image_tensor, load_page_queries, search_words
 from prepare import join_words, split_brush_strokes
 
 
@@ -19,6 +20,59 @@ class HandwritingEvaluationTest(unittest.TestCase):
         self.assertEqual(0, edit_distance("Straße", "Straße"))
         self.assertEqual(2, edit_distance("Straße", "Strasse"))
         self.assertEqual(["ubung", "grosse", "strasse"], search_words("Übung, Größe, Straße"))
+
+    def test_page_search_scores_all_recognized_lines_and_keeps_corpora_separate(self):
+        samples = [
+            {"id": "1", "page_id": "mix", "corpus": "mixed-tablet", "text": "Straße"},
+            {"id": "2", "page_id": "mix", "corpus": "mixed-tablet", "text": "Homework Garten"},
+            {"id": "3", "page_id": "empty", "corpus": "en-tablet", "text": "Homework"},
+        ]
+        inputs = [(sample, np.zeros(1)) for sample in samples]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "queries.tsv"
+            path.write_text(
+                "page_id\tquery\texpected\n"
+                "mix\tSTRAẞ home\thit\nmix\tgarten\thit\nmix\taxle\tmiss\nmix\tneedle\tmiss\n"
+                "empty\thome\thit\n",
+                encoding="utf-8",
+            )
+            queries = load_page_queries(path, inputs)
+            with patch("evaluate.ort.InferenceSession") as session, patch(
+                "evaluate.decode", side_effect=["Strasse", "Homework Axle", ""],
+            ):
+                session.return_value.run.return_value = [np.zeros((1, 1, 1))]
+                results = evaluate(path, path, "test", [], inputs, page_queries=queries)
+
+        self.assertEqual({
+            "mixed-tablet": {
+                "pages": 1, "hits": 1, "missed_hits": 1, "false_hits": 1, "correct_misses": 1,
+                "recall": 0.5, "false_hit_rate": 0.5,
+            },
+            "en-tablet": {
+                "pages": 1, "hits": 0, "missed_hits": 1, "false_hits": 0, "correct_misses": 0,
+                "recall": 0.0, "false_hit_rate": None,
+            },
+        }, results["page_search"])
+
+    def test_page_query_input_rejects_invalid_rows(self):
+        samples = [({"page_id": "page", "corpus": "de-tablet"}, None)]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "queries.tsv"
+            for rows, message in (
+                ("", "At least one"),
+                ("missing\tÜbung\thit\n", "Unknown page_id"),
+                ("page\t...\thit\n", "needs a word"),
+                ("page\tÜbung\tmaybe\n", "expected value"),
+                ("page\tStraß Üb\thit\npage\tub strass\tmiss\n", "Duplicate query"),
+            ):
+                with self.subTest(rows=rows), self.assertRaisesRegex(ValueError, message):
+                    path.write_text("page_id\tquery\texpected\n" + rows, encoding="utf-8")
+                    load_page_queries(path, samples)
+
+    def test_page_cannot_span_corpora(self):
+        samples = [({"page_id": "page", "corpus": corpus}, None) for corpus in ("en-tablet", "de-tablet")]
+        with self.assertRaisesRegex(ValueError, "more than one corpus"):
+            load_page_queries(Path("unused.tsv"), samples)
 
     def test_join_does_not_draw_between_words_or_large_jumps(self):
         first = np.array([[0, 0], [1, 1], [1, 25], [2, 26]])
