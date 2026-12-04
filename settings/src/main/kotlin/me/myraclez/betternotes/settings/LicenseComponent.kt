@@ -5,7 +5,12 @@ import androidx.annotation.StringRes
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
-internal enum class LicenseComponent(@StringRes val title: Int, vararg val files: String) {
+private const val LICENSE_LINES_PER_BLOCK = 20
+
+internal enum class LicenseComponent(
+    @StringRes val title: Int,
+    vararg val files: String,
+) {
     PDFIUM(R.string.license_pdfium, "pdfium/pdfium.txt"),
     PDFIUM_BINARIES(R.string.license_pdfium_binaries, "pdfium-binaries-LICENSE.txt"),
     ANDROIDX(R.string.license_androidx, "apache-2.0.txt"),
@@ -30,16 +35,21 @@ internal enum class LicenseComponent(@StringRes val title: Int, vararg val files
     ZLIB(R.string.license_zlib, "pdfium/zlib.txt"),
 }
 
-internal suspend fun LicenseComponent.readText(assets: AssetManager, dispatcher: CoroutineDispatcher): List<String> =
+internal suspend fun LicenseComponent.readText(
+    assets: AssetManager,
+    dispatcher: CoroutineDispatcher,
+): List<String> =
     withContext(dispatcher) {
-        val lines = buildList {
-            files.forEachIndexed { index, file ->
-                if (index > 0) add("")
-                // The original FreeType notice encodes its copyright symbol in Latin-1.
-                val charset = if (this@readText == LicenseComponent.FREETYPE) Charsets.ISO_8859_1 else Charsets.UTF_8
-                assets.open("licenses/$file").bufferedReader(charset).useLines { addAll(it) }
+        val lines =
+            buildList {
+                files.forEachIndexed { index, file ->
+                    if (index > 0) add("")
+                    // The original FreeType notice encodes its copyright symbol in Latin-1.
+                    val charset =
+                        if (this@readText == LicenseComponent.FREETYPE) Charsets.ISO_8859_1 else Charsets.UTF_8
+                    assets.open("licenses/$file").bufferedReader(charset).useLines { addAll(it) }
+                }
             }
-        }
         // Bound each lazy list item's text layout even for the longest notices.
-        lines.chunked(20) { it.joinToString("\n") }
+        lines.chunked(LICENSE_LINES_PER_BLOCK) { it.joinToString("\n") }
     }

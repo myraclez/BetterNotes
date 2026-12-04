@@ -118,7 +118,8 @@ Details: `docs/PLAN.md` sections "Architecture and tech stack" and "Local storag
 ./gradlew assembleDebug                       # build
 ./gradlew installDebug                        # install on a connected tablet
 ./gradlew test                                # unit tests, all modules
-./gradlew lint                                # Android Lint (ktlint and detekt planned: M0-T3b)
+./gradlew lint                                # Android Lint
+./gradlew ktlintCheck detekt                   # Kotlin style and static analysis (also in check)
 ./gradlew :app:verifyRoborazziDebug           # screenshot tests against app/src/test/screenshots
 ./gradlew :app:recordRoborazziDebug           # re-record screenshots, only for intended design changes
 ./gradlew assembleRelease                     # release build with R8 (unsigned without keystore.properties)

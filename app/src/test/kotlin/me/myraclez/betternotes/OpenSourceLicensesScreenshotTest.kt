@@ -30,6 +30,7 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class OpenSourceLicensesScreenshotTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
     @get:Rule val temp = TemporaryFolder()
 
     @Test
@@ -41,7 +42,9 @@ class OpenSourceLicensesScreenshotTest {
         compose.onNodeWithText("PDFium").performClick()
         waitForText("Copyright 2014 The PDFium Authors")
         capture("pdfium-license.png")
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("limitations under the License.", substring = true))
+        compose
+            .onNode(hasScrollToIndexAction())
+            .performScrollToNode(hasText("limitations under the License.", substring = true))
 
         pressBack()
         compose.onNodeWithText("PDFium").assertIsDisplayed()
@@ -66,7 +69,9 @@ class OpenSourceLicensesScreenshotTest {
 
         compose.onNodeWithText("libjpeg-turbo").performScrollTo().performClick()
         waitForText("libjpeg-turbo Licenses")
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("The Independent JPEG Group's JPEG software", substring = true))
+        compose
+            .onNode(hasScrollToIndexAction())
+            .performScrollToNode(hasText("The Independent JPEG Group's JPEG software", substring = true))
         pressBack()
         compose.onNodeWithText("libjpeg-turbo").assertIsDisplayed()
 

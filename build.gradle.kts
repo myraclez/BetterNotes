@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.roborazzi) apply false
     alias(libs.plugins.ksp) apply false
+    alias(libs.plugins.detekt)
 }
 
 // The allowed module graph from AGENTS.md section 3. A module may only depend on the modules listed here.
@@ -70,3 +71,48 @@ gradle.projectsEvaluated {
 }
 
 tasks.named("check") { dependsOn(verifyModuleGraph) }
+
+val ktlintClasspath =
+    configurations.create("ktlintClasspath") {
+        isCanBeConsumed = false
+        attributes.attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.SHADOWED))
+    }
+dependencies { add(ktlintClasspath.name, libs.ktlint.cli) }
+
+// Select source trees directly so AGP's built-in Kotlin is covered alongside the JVM module.
+val ktlintPatterns = listOf("**/*.gradle.kts", "*/src/**/*.kt", "*/src/**/*.kts")
+val ktlintExcludes = listOf("**/build/**", "**/.gradle/**")
+val ktlintBaseline = layout.projectDirectory.file("config/quality/ktlint-baseline.xml")
+val ktlintReport = layout.buildDirectory.file("reports/ktlint/ktlint.xml")
+val ktlintInputs =
+    fileTree(projectDir) {
+        include(ktlintPatterns + "**/.editorconfig")
+        exclude(ktlintExcludes)
+    }
+val ktlintCheck =
+    tasks.register<JavaExec>("ktlintCheck") {
+        group = "verification"
+        description = "Checks Kotlin source and build scripts against the ktlint baseline."
+        classpath = ktlintClasspath
+        mainClass.set("io.github.ktlint.core.Main")
+        inputs.files(ktlintInputs).withPathSensitivity(PathSensitivity.RELATIVE)
+        // The CLI generates a baseline if the file is absent. Declare it as a required input to fail instead.
+        inputs.file(ktlintBaseline).withPathSensitivity(PathSensitivity.RELATIVE)
+        outputs.file(ktlintReport)
+        args(
+            "--baseline=${ktlintBaseline.asFile}",
+            "--relative",
+            "--reporter=plain",
+            "--reporter=checkstyle,output=${ktlintReport.get().asFile}",
+        )
+        args(ktlintPatterns + ktlintExcludes.map { "!$it" })
+    }
+
+detekt {
+    source.setFrom(subprojects.map { it.layout.projectDirectory.dir("src") })
+    config.setFrom("config/quality/detekt.yml")
+    baseline = file("config/quality/detekt-baseline.xml")
+    buildUponDefaultConfig = true
+}
+
+tasks.named("check") { dependsOn(ktlintCheck) }

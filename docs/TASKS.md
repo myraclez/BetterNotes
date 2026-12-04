@@ -14,7 +14,7 @@ The owner chose to keep building and measure later (docs/decisions/0002), so M1 
 | M0-T1 | Agent handoff setup | done | `AGENTS.md` and pointer files exist; `docs/` has PLAN, STATUS, TASKS, decisions, design; git repo initialised with a first commit; remote added. |
 | M0-T2 | Gradle project and modules | done | Kotlin + Compose project builds with `./gradlew assembleDebug`; modules from `AGENTS.md` §3 exist (empty is fine); dependency rules enforced (e.g. module graph check). |
 | M0-T3 | CI pipeline | done | `.github/workflows/ci.yml` runs `check` (Android Lint, unit tests, module graph), Roborazzi verification and a release build on every push and pull request. |
-| M0-T3b | ktlint and detekt | todo | ktlint and detekt run in `check` with versions that support Kotlin 2.4; existing code passes or has a baseline with a reason. |
+| M0-T3b | ktlint and detekt | done | `check` runs Kotlin 2.4-compatible ktlint and Detekt. Existing findings are tracked in baselines so new findings fail the check (decision 0018). |
 | M0-T4 | Design tokens | done | `design` module holds colors (derived from primary like the designs), sizes, radii, type and all icons; screenshot tests recorded in `app/src/test/screenshots`. |
 | M0-T4b | Bundle the Inter font | todo | Inter (SIL Open Font License) in `design/src/main/res/font`, `BnType.family` uses it, screenshots re-recorded. Needs the owner's OK to add the font file. |
 | M0-T5 | Low-latency canvas | needs device | `ink/InkCanvasView`: androidx.ink `InProgressStrokesView` (front-buffered GL) for the live stroke, motion prediction, unbuffered input. Still to do on a tablet: allocation trace shows no allocations per frame. |

@@ -13,8 +13,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -22,8 +22,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -96,24 +96,11 @@ fun SettingsScreen(
 
     Row(Modifier.fillMaxSize().background(colors.bgLibrary)) {
         if (!compact) {
-            Column(
-                Modifier
-                    .width(260.dp)
-                    .fillMaxHeight()
-                    .background(colors.bgSidebar)
-                    .padding(horizontal = 12.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                BackLink("Library", onBack)
-                Text("Settings", style = BnType.sidebarTitle, color = colors.text, modifier = Modifier.padding(start = 12.dp, top = 12.dp, bottom = 20.dp))
-                SettingsPage.entries.forEach { entry ->
-                    NavRow(iconFor(entry), entry.title, entry == page) { selectPage(entry) }
-                }
-            }
+            SettingsSidebar(page, onBack, selectPage)
         }
         val pane = Modifier.weight(1f).fillMaxHeight()
         if (licensesOpen) {
-            Column(pane.padding(settingsPanePadding(compact))) {
+            Column(pane.padding(padding(compact))) {
                 LicenseBrowser(
                     license,
                     licenseDispatcher,
@@ -123,21 +110,9 @@ fun SettingsScreen(
                 )
             }
         } else {
-            Column(pane.verticalScroll(rememberScrollState()).padding(settingsPanePadding(compact))) {
+            Column(pane.verticalScroll(rememberScrollState()).padding(padding(compact))) {
                 Column(Modifier.widthIn(max = BnSizes.settingsPaneMaxWidth)) {
-                    if (compact) {
-                        if (page == null) BackLink("Library", onBack) else BackLink("Settings", goUp)
-                    }
-                    Text(
-                        page?.title ?: "Settings",
-                        style = BnType.settingsTitle,
-                        color = colors.text,
-                        modifier = if (compact) {
-                            Modifier.padding(start = 8.dp, top = 8.dp, bottom = BnSizes.settingsHeaderSpacing)
-                        } else {
-                            Modifier.padding(bottom = BnSizes.settingsGroupSpacing)
-                        },
-                    )
+                    SettingsHeading(page, compact, onBack, goUp)
                     if (page == null) {
                         SettingsPage.entries.forEach { entry ->
                             NavRow(iconFor(entry), entry.title, active = false) { selectPage(entry) }
@@ -151,7 +126,58 @@ fun SettingsScreen(
     }
 }
 
-private fun settingsPanePadding(compact: Boolean) = if (compact) BnSizes.settingsCompactPanePadding else BnSizes.settingsPanePadding
+@Composable
+private fun SettingsSidebar(
+    page: SettingsPage?,
+    onBack: () -> Unit,
+    selectPage: (SettingsPage) -> Unit,
+) {
+    val colors = Bn.colors
+    Column(
+        Modifier
+            .width(260.dp)
+            .fillMaxHeight()
+            .background(colors.bgSidebar)
+            .padding(horizontal = 12.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        BackLink("Library", onBack)
+        Text(
+            "Settings",
+            style = BnType.sidebarTitle,
+            color = colors.text,
+            modifier = Modifier.padding(start = 12.dp, top = 12.dp, bottom = 20.dp),
+        )
+        SettingsPage.entries.forEach { entry ->
+            NavRow(iconFor(entry), entry.title, entry == page) { selectPage(entry) }
+        }
+    }
+}
+
+@Composable
+private fun SettingsHeading(
+    page: SettingsPage?,
+    compact: Boolean,
+    onBack: () -> Unit,
+    goUp: () -> Unit,
+) {
+    if (compact) {
+        if (page == null) BackLink("Library", onBack) else BackLink("Settings", goUp)
+    }
+    Text(
+        page?.title ?: "Settings",
+        style = BnType.settingsTitle,
+        color = Bn.colors.text,
+        modifier =
+            if (compact) {
+                Modifier.padding(start = 8.dp, top = 8.dp, bottom = BnSizes.settingsHeaderSpacing)
+            } else {
+                Modifier.padding(bottom = BnSizes.settingsGroupSpacing)
+            },
+    )
+}
+
+private fun padding(compact: Boolean) = if (compact) BnSizes.settingsCompactPanePadding else BnSizes.settingsPanePadding
 
 private fun iconFor(page: SettingsPage): ImageVector = when (page) {
     SettingsPage.APPEARANCE -> BnIcons.Palette
@@ -308,10 +334,18 @@ private fun ShortcutsPage() {
 }
 
 @Composable
-private fun AboutPage(versionName: String, onOpenLicenses: () -> Unit) {
+private fun AboutPage(
+    versionName: String,
+    onOpenLicenses: () -> Unit,
+) {
     SettingsGroup {
         SettingsRow("BetterNotes", subtitle = "Version $versionName", first = true) {}
-        SettingsRow("Privacy", subtitle = "Local-first. No account, no analytics, no telemetry. Your notes never leave this tablet unless you export or back them up.") {}
+        SettingsRow(
+            "Privacy",
+            subtitle =
+                "Local-first. No account, no analytics, no telemetry. " +
+                    "Your notes never leave this tablet unless you export or back them up.",
+        ) {}
         LicenseRow(stringResource(R.string.open_source_licenses), onClick = onOpenLicenses)
     }
 }
@@ -335,7 +369,10 @@ private fun PageContent(
 }
 
 @Composable
-internal fun BackLink(label: String, onClick: () -> Unit) {
+internal fun BackLink(
+    label: String,
+    onClick: () -> Unit,
+) {
     val colors = Bn.colors
     Row(
         Modifier
