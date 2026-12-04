@@ -3,7 +3,7 @@ package me.myraclez.betternotes.editor
 import me.myraclez.betternotes.core.model.PageMeta
 import me.myraclez.betternotes.pdf.PdfLink
 import me.myraclez.betternotes.pdf.PdfOutlineEntry
-import kotlin.math.abs
+import me.myraclez.betternotes.pdf.findNotebookPdfPage
 
 /** Where PDF links and outline entries lead inside a notebook (M2-T8). Pages here are notebook page indexes. */
 internal object PdfNavigation {
@@ -12,15 +12,6 @@ internal object PdfNavigation {
 
     /** The outline of one PDF; `firstPage` is where that PDF starts, to tell PDFs apart when there are several. */
     data class OutlineSection(val firstPage: Int, val rows: List<OutlineRow>)
-
-    /**
-     * The notebook page showing page `pdfPage` of `asset`. When the same PDF was added more than once, the copy
-     * nearest to `from` wins, so a link stays inside the copy it was tapped in. Null if that page was left out.
-     */
-    fun notebookPage(pages: List<PageMeta>, asset: String, pdfPage: Int, from: Int = 0): Int? =
-        pages.indices
-            .filter { index -> pages[index].pdf.let { it != null && it.asset == asset && it.pageIndex == pdfPage } }
-            .minByOrNull { abs(it - from) }
 
     /**
      * The address to open outside the app after asking, or null for anything that must never be opened from a
@@ -50,7 +41,7 @@ internal object PdfNavigation {
                 OutlineRow(
                     title = entry.title,
                     depth = entry.depth,
-                    page = entry.pageIndex?.let { notebookPage(pages, asset, it, from = firstPage) },
+                    page = entry.pageIndex?.let { findNotebookPdfPage(pages, asset, it, from = firstPage) },
                 )
             }
             rows.takeIf { it.isNotEmpty() }?.let { OutlineSection(firstPage, it) }
