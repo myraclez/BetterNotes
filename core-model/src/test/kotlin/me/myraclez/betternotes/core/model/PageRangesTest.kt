@@ -1,4 +1,4 @@
-package me.myraclez.betternotes.library
+package me.myraclez.betternotes.core.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

@@ -18,7 +18,8 @@ The owner chose to keep building and measure later (docs/decisions/0002), so M1 
 | M0-T4 | Design tokens | done | `design` module holds colors (derived from primary like the designs), sizes, radii, type and all icons; screenshot tests recorded in `app/src/test/screenshots`. |
 | M0-T4b | Bundle the Inter font | todo | Inter (SIL Open Font License) in `design/src/main/res/font`, `BnType.family` uses it, screenshots re-recorded. Needs the owner's OK to add the font file. |
 | M0-T5 | Low-latency canvas | needs device | `ink/InkCanvasView`: androidx.ink `InProgressStrokesView` (front-buffered GL) for the live stroke, motion prediction, unbuffered input. Still to do on a tablet: allocation trace shows no allocations per frame. |
-| M0-T6 | Latency measurement | todo | A repeatable way to measure pen-to-pixel latency on the reference tablet is documented in `docs/decisions/` and the result recorded in `docs/STATUS.md`. |
+| M0-T6a | Document pen-to-pixel measurement | done | Decision 0019 defines the setup, frame scoring, timing uncertainty, and the 20 ms gate for a reference-tablet run. |
+| M0-T6 | Measure pen-to-pixel latency | needs device | Run the protocol from M0-T6a on the reference tablet. Record the setup, result and 20 ms gate outcome in `docs/STATUS.md`. |
 | M0-T7 | Eraser | done | Stroke eraser and precise eraser on the canvas; hit testing unit-tested in `core-model` (`EraserTest`). |
 | M0-T8 | Page log save and load | needs device | Strokes append to `pages/<id>.log` (protobuf, CRC32-framed) through one serial write lane; corrupt-tail recovery unit-tested. Still to do on a tablet: kill the app mid-stroke and check only that stroke is lost. |
 | M0-T9 | Baseline benchmarks | todo | Macrobenchmark module measures cold start and stroke latency; baseline numbers stored; CI fails on > 10% regression. Needs a device. |
@@ -85,7 +86,8 @@ Order: A (PDF) first, because search and export both need PDF pages. Tasks marke
 | M2-T13e | Score handwriting search hits by notebook page | done | The desktop evaluator accepts page IDs and explicit expected hits and misses. It combines predictions across each page's lines and reports recall and false hits by corpus. Python tests cover mixed-language queries, empty recognition and invalid input. Tablet capture and model comparison are part of M2-T13d. |
 | M2-T13b | Verify the recognizer on Android | todo | Package the chosen candidate with a telemetry-free runtime and show any needed model download and size in Settings. Verify offline inference, an arm64 release APK under 25 MB, and the editor latency budgets on the reference tablet. |
 | M2-T14 | Recognize handwriting for search | todo | Use the recognizer from M2-T13b. Pages are recognized in the background some seconds after writing stops, never on the main thread and never while the pen is down. Cache results in the package by page stamp and index them. Test scheduling and caching. Check writing latency on the tablet. |
-| M2-T15 | Search speed gate | todo | A test builds an index for 1,000 synthetic notebooks (realistic text amounts) and measures first results; a benchmark does the same on a device. Target: first results ≤ 150 ms on the reference tablet. Result recorded in `docs/STATUS.md`. |
+| M2-T15a | Host search timing test | done | Build a file-backed index for 1,000 synthetic notebooks with varied page text. Measure the first result batch through the library search repository and verify its order and snippets. |
+| M2-T15 | Search speed gate | todo | Use the workload from M2-T15a in an Android benchmark. Measure first results ≤ 150 ms on the reference tablet and record the result in `docs/STATUS.md`. |
 | M2-T16 | Convert to text | todo | Lasso menu Convert to text: recognized text of the selected strokes becomes a text box at the same place (strokes removed, one undo step). Uses the recognizer from M2-T14. |
 
 **C. Export and share**
@@ -93,11 +95,15 @@ Order: A (PDF) first, because search and export both need PDF pages. Tasks marke
 | ID | Task | State | Acceptance criteria |
 | --- | --- | --- | --- |
 | M2-T17 | PDF export engine | todo | Notebook (or a page range) to a PDF in the background: ink as vectors, text boxes as text, pictures at 150 dpi (High: full size), paper backgrounds on or off, paper size as in the notebook or fit to A4/Letter. PDF-origin pages reuse the original page if the engine allows it (M2-T1), otherwise render at 300 dpi. No effect on the editor (runs on its own dispatcher). Unit tests on the generated file (page count, sizes, text present). |
+| M2-T17c | Plan PDF export page layout | done | Select pages in notebook order, preserve original sizes or fit to A4 or Letter with consistent scaling and centering. JVM tests cover mixed sizes, both orientations and invalid input. |
 | M2-T17e | Prepare vector paper backgrounds for PDF export | done | Emit native paper colors and vector marks that match the notebook’s ruled, grid and dotted templates. With backgrounds disabled, emit only white. Cover the geometry and imported PDF behavior with JVM tests. |
 | M2-T18a | Prepare filenames for PDF export | done | Suggest the notebook title and export date, normalize edited names to portable PDF filenames, and cover both with JVM tests. |
 | M2-T18 | Export dialog | todo | Dialog as in `ExportPDF.dc.html`: pages, backgrounds, quality, paper size, editable file name from M2-T18a, live preview of the first page, Then: Share (share sheet via a FileProvider), Save to folder (system picker) or Print. Opened from toolbar Export, the notebook menu and the page menu. Screenshot `export-pdf.png` (and a phone variant). |
-| M2-T19 | Print, page image, several notebooks | todo | Print through `PrintManager` with the same pipeline; export one page as PNG; library select mode exports several notebooks as one zip. |
+| M2-T18b | Resolve export page selections | done | All, Current, Range and Selected resolve to notebook-ordered page indexes. Range uses the same syntax as PDF import. Unit tests cover invalid ranges and empty or stale selections. |
+| M2-T19a | Package notebook PDFs into one ZIP | done | Stream completed notebook PDFs into an atomic ZIP on a background dispatcher. Keep order, give duplicate names distinct archive entries, and test cleanup and cancellation. |
+| M2-T19 | Print, page image, several notebooks | todo | Print through `PrintManager` with the same pipeline; export one page as PNG; library select mode exports several notebooks using the ZIP writer from M2-T19a. |
 | M2-T20 | Links, outline and editable annotations in export | todo | Export options "Links and outline" and "Annotations: Editable" (ink as standard PDF ink annotations other apps can change). Depends on the engine from M2-T1. |
+| M2-T20a | Remap internal page links for PDF export | done | Map links on imported PDF pages to their output page indexes. Preserve the editor’s nearest-copy behavior and skip targets omitted from the export. Cover mixed PDFs and repeated imports on the JVM. |
 
 **Later in M2, after the gate:** OCR for scanned PDF pages (option "Recognize text in scanned pages" at import,
 evaluate a local OCR engine under the telemetry rule in decision 0015), drag a PDF onto the library or a page, Tape
