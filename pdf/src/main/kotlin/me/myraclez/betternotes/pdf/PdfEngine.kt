@@ -70,9 +70,6 @@ data class PdfLink(val left: Float, val top: Float, val right: Float, val bottom
     }
 }
 
-/** One outline entry. `pageIndex` is null when it points nowhere in this PDF. */
-data class PdfOutlineEntry(val title: String, val depth: Int, val pageIndex: Int?)
-
 class PdfException(val reason: Reason, message: String) : IOException(message) {
     enum class Reason {
         /** The file is missing or cannot be read. */
