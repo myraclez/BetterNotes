@@ -22,7 +22,8 @@ What changed and when is in `docs/log/`: one file per change, so pull requests d
   and outline, search index with typed text and embedded PDF text, library search, notebook search, and the look
   of library, new notebook dialog, settings, offline open-source licenses, editor toolbar, and start animation
   (screenshots in `app/src/test/screenshots`).
-- **PDF export:** Page selection and layout are implemented (M2-T17c). Writing the PDF and the export dialog
+- **PDF export:** Page selection and layout are implemented (M2-T17c). The PDF module also maps link targets
+  and positions their rectangles on the output sheet (M2-T20a, M2-T20d). Writing the PDF and the export dialog
   are open (M2-T17 and M2-T18).
 - **On a device (phone, Samsung Galaxy A56, 1080 × 2340, font scale 1.3):** M1-T8 phone pass done on 2026-11-27.
   Cold start 530–800 ms (debug build). Pass: write, stroke eraser, undo/redo, lasso select, move, recolor,

@@ -41,4 +41,22 @@ class PdfExportLinkTargets(pages: List<PageMeta>, notebookPageIndices: List<Int>
         val target = findNotebookPdfPage(notebookPages, background.asset, targetPdfPageIndex, from = source)
         return target?.let(outputIndices::get)
     }
+
+    /** Places the source PDF's links on its output sheet in their original stacking order. */
+    fun linksOnSheet(
+        sourceOutputIndex: Int,
+        layout: PdfExportPageLayout,
+        links: List<PdfLink>,
+        includeLinks: Boolean = true,
+    ): List<PdfExportLink> {
+        require(layout.source == notebookPages[sourceIndices[sourceOutputIndex]]) { "Layout belongs to a different page" }
+        if (!includeLinks || layout.source.pdf?.linksOff != false) return emptyList()
+        return links.mapNotNull { link ->
+            val target = when (val original = link.target) {
+                is PdfLink.Target.Page -> destination(sourceOutputIndex, original.index)?.let { PdfLink.Target.Page(it) }
+                is PdfLink.Target.Web -> openablePdfAddress(original.address)?.let { PdfLink.Target.Web(it) }
+            }
+            target?.let { layout.placeLink(link, it) }
+        }
+    }
 }
