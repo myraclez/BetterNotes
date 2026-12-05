@@ -42,6 +42,7 @@ import me.myraclez.betternotes.pdf.PdfLink
 import me.myraclez.betternotes.pdf.PdfOutlineEntry
 import me.myraclez.betternotes.pdf.PdfPasswords
 import me.myraclez.betternotes.pdf.findNotebookPdfPage
+import me.myraclez.betternotes.pdf.openablePdfAddress
 
 /** Strokes copied with the selection menu. Shared by all open notebooks, like a system clipboard. */
 object InkClipboard {
@@ -283,7 +284,7 @@ class EditorController(
                 scope.launch { goToPage(index) }
             }
             // Never opened directly: the screen asks first (AGENTS.md section 9).
-            is PdfLink.Target.Web -> pendingWebLink = PdfNavigation.openableAddress(target.address)
+            is PdfLink.Target.Web -> pendingWebLink = openablePdfAddress(target.address)
         }
     }
 

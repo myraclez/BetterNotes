@@ -21,17 +21,6 @@ class PdfNavigationTest {
     private val pages = listOf(paper, pdf(analysis, 0), pdf(analysis, 2), paper.copy(id = "p2"), pdf(analysis, 2), pdf(other, 0, keepLinks = false))
 
     @Test
-    fun onlyWebAndMailAddressesCanBeOpened() {
-        assertEquals("https://example.com/a?b=1", PdfNavigation.openableAddress(" https://example.com/a?b=1 "))
-        assertEquals("HTTP://EXAMPLE.COM", PdfNavigation.openableAddress("HTTP://EXAMPLE.COM"))
-        assertEquals("mailto:someone@example.com", PdfNavigation.openableAddress("mailto:someone@example.com"))
-        assertEquals("https://www.example.com", PdfNavigation.openableAddress("www.example.com"))
-        for (refused in listOf("javascript:alert(1)", "file:///sdcard/x.pdf", "intent://x#Intent;end", "content://x/y", "https:", "example.com", "https://a b", "")) {
-            assertNull(refused, PdfNavigation.openableAddress(refused))
-        }
-    }
-
-    @Test
     fun aTapNearALinkCountsAndTheTopmostWins() {
         val lower = PdfLink(100f, 100f, 200f, 120f, PdfLink.Target.Page(1))
         val upper = PdfLink(150f, 100f, 250f, 120f, PdfLink.Target.Web("https://example.com"))
