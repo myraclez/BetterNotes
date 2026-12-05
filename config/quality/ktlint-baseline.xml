@@ -1653,80 +1653,79 @@
         <error line="88" column="33" source="standard:multiline-expression-wrapping" />
     </file>
     <file name="editor/src/main/kotlin/me/myraclez/betternotes/editor/EditorController.kt">
-        <error line="65" column="1" source="standard:no-empty-first-line-in-class-body" />
-        <error line="129" column="24" source="standard:multiline-expression-wrapping" />
-        <error line="178" column="27" source="standard:function-signature" />
-        <error line="178" column="48" source="standard:function-signature" />
-        <error line="178" column="69" source="standard:function-signature" />
-        <error line="187" column="16" source="standard:function-signature" />
-        <error line="187" column="37" source="standard:function-signature" />
-        <error line="187" column="58" source="standard:function-signature" />
-        <error line="245" column="21" source="standard:multiline-expression-wrapping" />
-        <error line="245" column="42" source="standard:if-else-wrapping" />
-        <error line="245" column="42" source="standard:multiline-if-else" />
-        <error line="245" column="54" source="standard:if-else-wrapping" />
-        <error line="245" column="59" source="standard:if-else-wrapping" />
-        <error line="245" column="59" source="standard:multiline-if-else" />
-        <error line="268" column="20" source="standard:multiline-expression-wrapping" />
-        <error line="275" column="28" source="standard:function-signature" />
-        <error line="275" column="42" source="standard:function-signature" />
-        <error line="275" column="54" source="standard:function-signature" />
-        <error line="284" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="285" column="38" source="standard:when-entry-bracing" />
-        <error line="345" column="24" source="standard:function-signature" />
-        <error line="345" column="44" source="standard:function-signature" />
-        <error line="345" column="63" source="standard:function-signature" />
-        <error line="413" column="35" source="standard:function-signature" />
-        <error line="413" column="46" source="standard:function-signature" />
-        <error line="413" column="55" source="standard:function-signature" />
-        <error line="433" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="474" column="63" source="standard:chain-method-continuation" />
-        <error line="475" column="18" source="standard:multiline-expression-wrapping" />
-        <error line="477" column="18" source="standard:multiline-expression-wrapping" />
-        <error line="504" column="28" source="standard:function-signature" />
-        <error line="504" column="40" source="standard:function-signature" />
-        <error line="504" column="54" source="standard:function-signature" />
-        <error line="504" column="66" source="standard:function-signature" />
-        <error line="517" column="28" source="standard:function-signature" />
-        <error line="517" column="38" source="standard:function-signature" />
-        <error line="517" column="46" source="standard:function-signature" />
-        <error line="529" column="31" source="standard:function-signature" />
-        <error line="529" column="45" source="standard:function-signature" />
-        <error line="529" column="63" source="standard:function-signature" />
-        <error line="541" column="25" source="standard:function-signature" />
-        <error line="541" column="36" source="standard:function-signature" />
-        <error line="541" column="45" source="standard:function-signature" />
-        <error line="554" column="22" source="standard:multiline-expression-wrapping" />
-        <error line="600" column="28" source="standard:function-signature" />
-        <error line="600" column="42" source="standard:function-signature" />
-        <error line="600" column="54" source="standard:function-signature" />
-        <error line="605" column="28" source="standard:when-entry-bracing" />
-        <error line="606" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="617" column="29" source="standard:function-signature" />
-        <error line="617" column="48" source="standard:function-signature" />
-        <error line="617" column="79" source="standard:function-signature" />
-        <error line="618" column="21" source="standard:multiline-expression-wrapping" />
-        <error line="627" column="31" source="standard:multiline-expression-wrapping" />
-        <error line="651" column="26" source="standard:function-signature" />
-        <error line="651" column="37" source="standard:function-signature" />
-        <error line="651" column="46" source="standard:function-signature" />
-        <error line="700" column="59" source="standard:function-signature" />
-        <error line="700" column="59" source="standard:multiline-expression-wrapping" />
-        <error line="714" column="27" source="standard:function-signature" />
-        <error line="714" column="43" source="standard:function-signature" />
-        <error line="714" column="55" source="standard:function-signature" />
-        <error line="716" column="37" source="standard:wrapping" />
-        <error line="716" column="72" source="standard:function-literal" />
-        <error line="716" column="73" source="standard:wrapping" />
-        <error line="716" column="88" source="standard:chain-method-continuation" />
-        <error line="716" column="98" source="standard:argument-list-wrapping" />
-        <error line="716" column="119" source="standard:argument-list-wrapping" />
-        <error line="716" column="138" source="standard:argument-list-wrapping" />
-        <error line="716" column="141" source="standard:max-line-length" />
-        <error line="716" column="147" source="standard:chain-method-continuation" />
-        <error line="716" column="156" source="standard:argument-list-wrapping" />
-        <error line="716" column="158" source="standard:function-literal" />
-        <error line="794" column="9" source="standard:spacing-between-declarations-with-comments" />
+        <error line="67" column="1" source="standard:no-empty-first-line-in-class-body" />
+        <error line="131" column="24" source="standard:multiline-expression-wrapping" />
+        <error line="180" column="27" source="standard:function-signature" />
+        <error line="180" column="48" source="standard:function-signature" />
+        <error line="180" column="69" source="standard:function-signature" />
+        <error line="189" column="16" source="standard:function-signature" />
+        <error line="189" column="37" source="standard:function-signature" />
+        <error line="189" column="58" source="standard:function-signature" />
+        <error line="247" column="21" source="standard:multiline-expression-wrapping" />
+        <error line="247" column="42" source="standard:if-else-wrapping" />
+        <error line="247" column="42" source="standard:multiline-if-else" />
+        <error line="247" column="54" source="standard:if-else-wrapping" />
+        <error line="247" column="59" source="standard:if-else-wrapping" />
+        <error line="247" column="59" source="standard:multiline-if-else" />
+        <error line="270" column="20" source="standard:multiline-expression-wrapping" />
+        <error line="277" column="28" source="standard:function-signature" />
+        <error line="277" column="42" source="standard:function-signature" />
+        <error line="277" column="54" source="standard:function-signature" />
+        <error line="287" column="1" source="standard:blank-line-between-when-conditions" />
+        <error line="350" column="24" source="standard:function-signature" />
+        <error line="350" column="44" source="standard:function-signature" />
+        <error line="350" column="63" source="standard:function-signature" />
+        <error line="418" column="35" source="standard:function-signature" />
+        <error line="418" column="46" source="standard:function-signature" />
+        <error line="418" column="55" source="standard:function-signature" />
+        <error line="438" column="1" source="standard:no-consecutive-blank-lines" />
+        <error line="479" column="63" source="standard:chain-method-continuation" />
+        <error line="480" column="18" source="standard:multiline-expression-wrapping" />
+        <error line="482" column="18" source="standard:multiline-expression-wrapping" />
+        <error line="509" column="28" source="standard:function-signature" />
+        <error line="509" column="40" source="standard:function-signature" />
+        <error line="509" column="54" source="standard:function-signature" />
+        <error line="509" column="66" source="standard:function-signature" />
+        <error line="522" column="28" source="standard:function-signature" />
+        <error line="522" column="38" source="standard:function-signature" />
+        <error line="522" column="46" source="standard:function-signature" />
+        <error line="534" column="31" source="standard:function-signature" />
+        <error line="534" column="45" source="standard:function-signature" />
+        <error line="534" column="63" source="standard:function-signature" />
+        <error line="546" column="25" source="standard:function-signature" />
+        <error line="546" column="36" source="standard:function-signature" />
+        <error line="546" column="45" source="standard:function-signature" />
+        <error line="559" column="22" source="standard:multiline-expression-wrapping" />
+        <error line="605" column="28" source="standard:function-signature" />
+        <error line="605" column="42" source="standard:function-signature" />
+        <error line="605" column="54" source="standard:function-signature" />
+        <error line="610" column="28" source="standard:when-entry-bracing" />
+        <error line="611" column="1" source="standard:blank-line-between-when-conditions" />
+        <error line="622" column="29" source="standard:function-signature" />
+        <error line="622" column="48" source="standard:function-signature" />
+        <error line="622" column="79" source="standard:function-signature" />
+        <error line="623" column="21" source="standard:multiline-expression-wrapping" />
+        <error line="632" column="31" source="standard:multiline-expression-wrapping" />
+        <error line="656" column="26" source="standard:function-signature" />
+        <error line="656" column="37" source="standard:function-signature" />
+        <error line="656" column="46" source="standard:function-signature" />
+        <error line="705" column="59" source="standard:function-signature" />
+        <error line="705" column="59" source="standard:multiline-expression-wrapping" />
+        <error line="719" column="27" source="standard:function-signature" />
+        <error line="719" column="43" source="standard:function-signature" />
+        <error line="719" column="55" source="standard:function-signature" />
+        <error line="721" column="37" source="standard:wrapping" />
+        <error line="721" column="72" source="standard:function-literal" />
+        <error line="721" column="73" source="standard:wrapping" />
+        <error line="721" column="88" source="standard:chain-method-continuation" />
+        <error line="721" column="98" source="standard:argument-list-wrapping" />
+        <error line="721" column="119" source="standard:argument-list-wrapping" />
+        <error line="721" column="138" source="standard:argument-list-wrapping" />
+        <error line="721" column="141" source="standard:max-line-length" />
+        <error line="721" column="147" source="standard:chain-method-continuation" />
+        <error line="721" column="156" source="standard:argument-list-wrapping" />
+        <error line="721" column="158" source="standard:function-literal" />
+        <error line="799" column="9" source="standard:spacing-between-declarations-with-comments" />
     </file>
     <file name="editor/src/main/kotlin/me/myraclez/betternotes/editor/EditorPanels.kt">
         <error line="3" column="1" source="standard:import-ordering" />
@@ -2143,22 +2142,17 @@
         <error line="14" column="31" source="standard:class-signature" />
         <error line="14" column="51" source="standard:class-signature" />
         <error line="14" column="77" source="standard:class-signature" />
-        <error line="20" column="22" source="standard:function-signature" />
-        <error line="20" column="45" source="standard:function-signature" />
-        <error line="20" column="60" source="standard:function-signature" />
-        <error line="20" column="74" source="standard:function-signature" />
-        <error line="20" column="87" source="standard:function-signature" />
-        <error line="38" column="16" source="standard:function-signature" />
-        <error line="38" column="38" source="standard:function-signature" />
-        <error line="38" column="48" source="standard:function-signature" />
-        <error line="38" column="58" source="standard:function-signature" />
-        <error line="38" column="69" source="standard:function-signature" />
-        <error line="38" column="82" source="standard:function-signature" />
-        <error line="42" column="60" source="standard:function-signature" />
-        <error line="46" column="17" source="standard:function-signature" />
-        <error line="46" column="40" source="standard:function-signature" />
-        <error line="46" column="89" source="standard:function-signature" />
-        <error line="49" column="24" source="standard:multiline-expression-wrapping" />
+        <error line="17" column="16" source="standard:function-signature" />
+        <error line="17" column="38" source="standard:function-signature" />
+        <error line="17" column="48" source="standard:function-signature" />
+        <error line="17" column="58" source="standard:function-signature" />
+        <error line="17" column="69" source="standard:function-signature" />
+        <error line="17" column="82" source="standard:function-signature" />
+        <error line="21" column="60" source="standard:function-signature" />
+        <error line="25" column="17" source="standard:function-signature" />
+        <error line="25" column="40" source="standard:function-signature" />
+        <error line="25" column="89" source="standard:function-signature" />
+        <error line="28" column="24" source="standard:multiline-expression-wrapping" />
     </file>
     <file name="editor/src/main/kotlin/me/myraclez/betternotes/editor/SearchHighlightOverlay.kt">
         <error line="17" column="36" source="standard:function-signature" />
@@ -2218,38 +2212,28 @@
         <error line="21" column="141" source="standard:max-line-length" />
         <error line="21" column="147" source="standard:argument-list-wrapping" />
         <error line="21" column="148" source="standard:argument-list-wrapping" />
-        <error line="42" column="32" source="standard:argument-list-wrapping" />
-        <error line="42" column="55" source="standard:argument-list-wrapping" />
-        <error line="42" column="79" source="standard:argument-list-wrapping" />
-        <error line="42" column="104" source="standard:argument-list-wrapping" />
-        <error line="42" column="121" source="standard:argument-list-wrapping" />
-        <error line="42" column="131" source="standard:argument-list-wrapping" />
-        <error line="42" column="141" source="standard:max-line-length" />
-        <error line="42" column="146" source="standard:argument-list-wrapping" />
-        <error line="42" column="161" source="standard:argument-list-wrapping" />
-        <error line="42" column="163" source="standard:argument-list-wrapping" />
-        <error line="61" column="23" source="standard:multiline-expression-wrapping" />
-        <error line="62" column="24" source="standard:binary-expression-wrapping" />
-        <error line="62" column="32" source="standard:argument-list-wrapping" />
-        <error line="62" column="65" source="standard:argument-list-wrapping" />
-        <error line="62" column="98" source="standard:argument-list-wrapping" />
-        <error line="62" column="131" source="standard:argument-list-wrapping" />
-        <error line="62" column="141" source="standard:max-line-length" />
-        <error line="62" column="147" source="standard:argument-list-wrapping" />
-        <error line="62" column="154" source="standard:argument-list-wrapping" />
-        <error line="62" column="157" source="standard:argument-list-wrapping" />
-        <error line="62" column="161" source="standard:argument-list-wrapping" />
-        <error line="62" column="162" source="standard:argument-list-wrapping" />
-        <error line="72" column="35" source="standard:argument-list-wrapping" />
-        <error line="72" column="63" source="standard:argument-list-wrapping" />
-        <error line="72" column="94" source="standard:argument-list-wrapping" />
-        <error line="72" column="122" source="standard:argument-list-wrapping" />
-        <error line="72" column="133" source="standard:argument-list-wrapping" />
-        <error line="72" column="140" source="standard:argument-list-wrapping" />
-        <error line="72" column="141" source="standard:max-line-length" />
-        <error line="72" column="143" source="standard:argument-list-wrapping" />
-        <error line="72" column="147" source="standard:argument-list-wrapping" />
-        <error line="72" column="148" source="standard:argument-list-wrapping" />
+        <error line="37" column="23" source="standard:multiline-expression-wrapping" />
+        <error line="38" column="24" source="standard:binary-expression-wrapping" />
+        <error line="38" column="32" source="standard:argument-list-wrapping" />
+        <error line="38" column="65" source="standard:argument-list-wrapping" />
+        <error line="38" column="98" source="standard:argument-list-wrapping" />
+        <error line="38" column="131" source="standard:argument-list-wrapping" />
+        <error line="38" column="141" source="standard:max-line-length" />
+        <error line="38" column="147" source="standard:argument-list-wrapping" />
+        <error line="38" column="154" source="standard:argument-list-wrapping" />
+        <error line="38" column="157" source="standard:argument-list-wrapping" />
+        <error line="38" column="161" source="standard:argument-list-wrapping" />
+        <error line="38" column="162" source="standard:argument-list-wrapping" />
+        <error line="48" column="35" source="standard:argument-list-wrapping" />
+        <error line="48" column="63" source="standard:argument-list-wrapping" />
+        <error line="48" column="94" source="standard:argument-list-wrapping" />
+        <error line="48" column="122" source="standard:argument-list-wrapping" />
+        <error line="48" column="133" source="standard:argument-list-wrapping" />
+        <error line="48" column="140" source="standard:argument-list-wrapping" />
+        <error line="48" column="141" source="standard:max-line-length" />
+        <error line="48" column="143" source="standard:argument-list-wrapping" />
+        <error line="48" column="147" source="standard:argument-list-wrapping" />
+        <error line="48" column="148" source="standard:argument-list-wrapping" />
     </file>
     <file name="ink/src/main/kotlin/me/myraclez/betternotes/ink/ImageSource.kt">
         <error line="14" column="16" source="standard:function-signature" />
@@ -2565,15 +2549,15 @@
         <error line="18" column="60" source="standard:function-signature" />
     </file>
     <file name="library/src/main/kotlin/me/myraclez/betternotes/library/ImportChoices.kt">
-        <error line="12" column="28" source="standard:class-signature" />
-        <error line="12" column="67" source="standard:class-signature" />
-        <error line="15" column="22" source="standard:class-signature" />
-        <error line="15" column="50" source="standard:class-signature" />
-        <error line="15" column="70" source="standard:class-signature" />
-        <error line="92" column="50" source="standard:function-signature" />
-        <error line="92" column="50" source="standard:multiline-expression-wrapping" />
-        <error line="98" column="53" source="standard:function-signature" />
-        <error line="98" column="53" source="standard:multiline-expression-wrapping" />
+        <error line="13" column="28" source="standard:class-signature" />
+        <error line="13" column="67" source="standard:class-signature" />
+        <error line="16" column="22" source="standard:class-signature" />
+        <error line="16" column="50" source="standard:class-signature" />
+        <error line="16" column="70" source="standard:class-signature" />
+        <error line="93" column="50" source="standard:function-signature" />
+        <error line="93" column="50" source="standard:multiline-expression-wrapping" />
+        <error line="99" column="53" source="standard:function-signature" />
+        <error line="99" column="53" source="standard:multiline-expression-wrapping" />
     </file>
     <file name="library/src/main/kotlin/me/myraclez/betternotes/library/ImportPdfDialog.kt">
         <error line="93" column="16" source="standard:multiline-expression-wrapping" />

@@ -98,28 +98,65 @@ class PdfPaperBackgroundTest {
         assertThrows(IllegalArgumentException::class.java) { draw(PageMeta(id = "invalid", height = 0f)) }
     }
 
-    private fun draw(page: PageMeta, includeBackground: Boolean = true) = RecordingDrawing().also {
+    private fun draw(
+        page: PageMeta,
+        includeBackground: Boolean = true,
+    ) = RecordingDrawing().also {
         drawPdfPaperBackground(page, includeBackground, it)
     }
 
-    private data class Fill(val width: Float, val height: Float, val color: Int)
-    private data class Line(val x1: Float, val y1: Float, val x2: Float, val y2: Float, val width: Float, val color: Int)
-    private data class Dot(val x: Float, val y: Float, val radius: Float, val color: Int)
+    private data class Fill(
+        val width: Float,
+        val height: Float,
+        val color: Int,
+    )
+
+    private data class Line(
+        val x1: Float,
+        val y1: Float,
+        val x2: Float,
+        val y2: Float,
+        val width: Float,
+        val color: Int,
+    )
+
+    private data class Dot(
+        val x: Float,
+        val y: Float,
+        val radius: Float,
+        val color: Int,
+    )
 
     private class RecordingDrawing : PdfPaperDrawing {
         val fills = mutableListOf<Fill>()
         val lines = mutableListOf<Line>()
         val dots = mutableListOf<Dot>()
 
-        override fun fillPage(width: Float, height: Float, color: Int) {
+        override fun fillPage(
+            width: Float,
+            height: Float,
+            color: Int,
+        ) {
             fills += Fill(width, height, color)
         }
 
-        override fun line(x1: Float, y1: Float, x2: Float, y2: Float, width: Float, color: Int) {
+        override fun line(
+            x1: Float,
+            y1: Float,
+            x2: Float,
+            y2: Float,
+            width: Float,
+            color: Int,
+        ) {
             lines += Line(x1, y1, x2, y2, width, color)
         }
 
-        override fun dot(x: Float, y: Float, radius: Float, color: Int) {
+        override fun dot(
+            x: Float,
+            y: Float,
+            radius: Float,
+            color: Int,
+        ) {
             dots += Dot(x, y, radius, color)
         }
     }

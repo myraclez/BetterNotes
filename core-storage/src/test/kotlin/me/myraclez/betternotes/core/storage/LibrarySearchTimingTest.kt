@@ -39,7 +39,9 @@ class LibrarySearchTimingTest {
 
             val (hits, elapsed) = measureTimedValue { repository.search("ableit") }
             val pageCount = notebooks.sumOf { it.pages.size }
-            println("First library search of ${notebooks.size} notebooks and $pageCount pages took $elapsed on the host.")
+            println(
+                "First library search of ${notebooks.size} notebooks and $pageCount pages took $elapsed on the host.",
+            )
 
             assertEquals(NotebookRepository.SEARCH_LIMIT, hits.size)
             val newest = notebooks.last()

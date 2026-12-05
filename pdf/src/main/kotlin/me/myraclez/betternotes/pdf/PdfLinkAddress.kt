@@ -6,8 +6,11 @@ private val openableSchemes = setOf("http", "https", "mailto")
 fun openablePdfAddress(address: String): String? {
     val trimmed = address.trim()
     if (trimmed.any { it.isWhitespace() || it.isISOControl() }) return null
-    if (trimmed.startsWith("www.", ignoreCase = true)) return "https://$trimmed"
     val scheme = trimmed.substringBefore(':', missingDelimiterValue = "").lowercase()
     val rest = trimmed.substringAfter(':', missingDelimiterValue = "")
-    return trimmed.takeIf { scheme in openableSchemes && rest.isNotEmpty() }
+    return if (trimmed.startsWith("www.", ignoreCase = true)) {
+        "https://$trimmed"
+    } else {
+        trimmed.takeIf { scheme in openableSchemes && rest.isNotEmpty() }
+    }
 }

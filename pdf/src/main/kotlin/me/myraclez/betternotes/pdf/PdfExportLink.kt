@@ -9,13 +9,15 @@ data class PdfExportLink(
     val target: PdfLink.Target,
 )
 
-internal fun PdfExportPageLayout.placeLink(link: PdfLink, target: PdfLink.Target): PdfExportLink? {
-    if (!link.left.isFinite() || !link.top.isFinite() || !link.right.isFinite() || !link.bottom.isFinite()) return null
+internal fun PdfExportPageLayout.placeLink(
+    link: PdfLink,
+    target: PdfLink.Target,
+): PdfExportLink? {
+    if (!listOf(link.left, link.top, link.right, link.bottom).all(Float::isFinite)) return null
     val leftEdge = maxOf(0f, link.left)
     val rightEdge = minOf(source.width, link.right)
     val topEdge = maxOf(0f, link.top)
     val bottomEdge = minOf(source.height, link.bottom)
-    if (leftEdge >= rightEdge || topEdge >= bottomEdge) return null
 
     // PDFium supplies display coordinates (crop and rotation already applied), measured from the top left.
     return PdfExportLink(
@@ -24,5 +26,5 @@ internal fun PdfExportPageLayout.placeLink(link: PdfLink, target: PdfLink.Target
         right = left + rightEdge * scale,
         top = sheet.height - (top + topEdge * scale),
         target = target,
-    )
+    ).takeIf { leftEdge < rightEdge && topEdge < bottomEdge }
 }
