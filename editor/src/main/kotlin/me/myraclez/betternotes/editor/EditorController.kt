@@ -43,6 +43,7 @@ import me.myraclez.betternotes.pdf.PdfOutlineEntry
 import me.myraclez.betternotes.pdf.PdfPasswords
 import me.myraclez.betternotes.pdf.findNotebookPdfPage
 import me.myraclez.betternotes.pdf.openablePdfAddress
+import java.io.File
 
 /** Strokes copied with the selection menu. Shared by all open notebooks, like a system clipboard. */
 object InkClipboard {
@@ -64,7 +65,6 @@ class EditorController(
     private val clock: () -> Long = System::currentTimeMillis,
     renderDispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : InkCanvasView.Listener {
-
     var meta by mutableStateOf<NotebookMeta?>(repository.find(notebookId))
         private set
     var pageIndex by mutableIntStateOf(0)
@@ -128,10 +128,11 @@ class EditorController(
         private set
 
     /** The PDFs behind imported pages, opened on first use (decision 0013). */
-    private val pdfs = NotebookPdfs(notebookId, repository, pdfEngine, pdfPasswords) { asset ->
-        // From a drawing thread; each PDF reports at most once while the notebook is open.
-        scope.launch { if (lockedPdf == null) lockedPdf = asset }
-    }
+    private val pdfs =
+        NotebookPdfs(notebookId, repository, pdfEngine, pdfPasswords) { asset ->
+            // From a drawing thread; each PDF reports at most once while the notebook is open.
+            scope.launch { if (lockedPdf == null) lockedPdf = asset }
+        }
 
     /** Links of the page on screen (M2-T8); empty on paper pages and with links turned off at import. */
     private var links: List<PdfLink> = emptyList()
@@ -153,6 +154,7 @@ class EditorController(
     private val renderDispatcher = renderDispatcher
 
     private val thumbnails = PageThumbnails(notebookId, repository, renderDispatcher, images, pdfs) { pendingWrites.first { it == 0 } }
+    private val pagePngExporter = PagePngExporter(renderDispatcher, images, pdfs)
 
     init {
         // One consumer keeps records in the order they were made.
@@ -177,7 +179,10 @@ class EditorController(
         canvas?.let { configure(it, settings) }
     }
 
-    private fun configure(view: InkCanvasView, settings: AppSettings) {
+    private fun configure(
+        view: InkCanvasView,
+        settings: AppSettings,
+    ) {
         view.pen = pen
         view.highlighter = highlighter
         view.eraserMode = settings.eraserMode
@@ -186,7 +191,10 @@ class EditorController(
         view.stylusButtonErases = settings.stylusButtonErases
     }
 
-    fun attach(view: InkCanvasView, settings: AppSettings) {
+    fun attach(
+        view: InkCanvasView,
+        settings: AppSettings,
+    ) {
         canvas = view
         view.listener = this
         view.imageSource = images
@@ -244,17 +252,22 @@ class EditorController(
     internal suspend fun searchHighlights(request: NotebookSearchHighlight): List<Bounds> {
         val page = currentPage?.takeIf { it.pageId == request.pageId } ?: return emptyList()
         val boxes = if (SearchSource.TEXT in request.sources) content?.texts.orEmpty().toList() else emptyList()
-        val typed = if (boxes.isEmpty()) emptyList() else withContext(renderDispatcher) {
-            val painter = TextPainter()
-            buildList {
-                for (box in boxes) {
-                    val remaining = MAX_SEARCH_HIGHLIGHTS - size
-                    val ranges = SearchText.matchingWords(box.text, request.query, remaining)
-                    addAll(painter.selectionBounds(box, ranges, remaining))
-                    if (size == MAX_SEARCH_HIGHLIGHTS) break
+        val typed =
+            if (boxes.isEmpty()) {
+                emptyList()
+            } else {
+                withContext(renderDispatcher) {
+                    val painter = TextPainter()
+                    buildList {
+                        for (box in boxes) {
+                            val remaining = MAX_SEARCH_HIGHLIGHTS - size
+                            val ranges = SearchText.matchingWords(box.text, request.query, remaining)
+                            addAll(painter.selectionBounds(box, ranges, remaining))
+                            if (size == MAX_SEARCH_HIGHLIGHTS) break
+                        }
+                    }
                 }
             }
-        }
         val background = page.pdf
         return if (background != null && SearchSource.PDF in request.sources) {
             typed + pdfs.textHighlights(background, request.query)
@@ -267,14 +280,18 @@ class EditorController(
         links = emptyList()
         linksJob?.cancel()
         val pdf = page.pdf ?: return
-        linksJob = scope.launch {
-            val found = pdfs.links(pdf)
-            if (currentPage?.id == page.id) links = found
-        }
+        linksJob =
+            scope.launch {
+                val found = pdfs.links(pdf)
+                if (currentPage?.id == page.id) links = found
+            }
     }
 
     /** A finger tap (or any tap in read-only mode): follows a PDF link under it, if any. */
-    override fun onPageTap(pageX: Float, pageY: Float) {
+    override fun onPageTap(
+        pageX: Float,
+        pageY: Float,
+    ) {
         val pdf = currentPage?.pdf ?: return
         val link = PdfNavigation.linkAt(links, pageX, pageY, LINK_SLOP) ?: return
         when (val target = link.target) {
@@ -283,8 +300,11 @@ class EditorController(
                 val index = findNotebookPdfPage(meta?.pages.orEmpty(), pdf.asset, target.index, from = pageIndex) ?: return
                 scope.launch { goToPage(index) }
             }
+
             // Never opened directly: the screen asks first (AGENTS.md section 9).
-            is PdfLink.Target.Web -> pendingWebLink = openablePdfAddress(target.address)
+            is PdfLink.Target.Web -> {
+                pendingWebLink = openablePdfAddress(target.address)
+            }
         }
     }
 
@@ -344,7 +364,10 @@ class EditorController(
     private fun history(): UndoHistory? = currentPage?.let { histories.getOrPut(it.id) { UndoHistory() } }
 
     /** Applies a change to memory, redraws, queues it for disk and (optionally) records it for undo. */
-    private fun commit(change: PageChange, recordUndo: Boolean) {
+    private fun commit(
+        change: PageChange,
+        recordUndo: Boolean,
+    ) {
         val page = content ?: return
         val pageMeta = currentPage ?: return
         if (change.isEmpty) return
@@ -412,7 +435,10 @@ class EditorController(
         canvas?.select(strokes)
     }
 
-    override fun onSelectionMoved(dx: Float, dy: Float) {
+    override fun onSelectionMoved(
+        dx: Float,
+        dy: Float,
+    ) {
         val before = selection
         val moved = before.map { it.translated(it.id, dx, dy) }
         commit(PageChange(added = moved, removed = before), recordUndo = true)
@@ -431,7 +457,6 @@ class EditorController(
     override fun onPageSwipe(direction: Int) {
         scope.launch { goToPage(pageIndex + direction) }
     }
-
 
     fun clearSelection() {
         selection = emptyList()
@@ -473,11 +498,15 @@ class EditorController(
     /** Copies sit a little down and right of the original, or up and left where the page edge leaves no room. */
     private fun copyOffset(strokes: List<StrokeRecord>): Pair<Float, Float> {
         val page = currentPage ?: return DUPLICATE_OFFSET to DUPLICATE_OFFSET
-        val bounds = me.myraclez.betternotes.core.model.Bounds.ofAll(strokes)
-        val dx = bounds.clampShiftX(DUPLICATE_OFFSET, page.width).takeIf { it == DUPLICATE_OFFSET }
-            ?: bounds.clampShiftX(-DUPLICATE_OFFSET, page.width)
-        val dy = bounds.clampShiftY(DUPLICATE_OFFSET, page.height).takeIf { it == DUPLICATE_OFFSET }
-            ?: bounds.clampShiftY(-DUPLICATE_OFFSET, page.height)
+        val bounds =
+            me.myraclez.betternotes.core.model.Bounds
+                .ofAll(strokes)
+        val dx =
+            bounds.clampShiftX(DUPLICATE_OFFSET, page.width).takeIf { it == DUPLICATE_OFFSET }
+                ?: bounds.clampShiftX(-DUPLICATE_OFFSET, page.width)
+        val dy =
+            bounds.clampShiftY(DUPLICATE_OFFSET, page.height).takeIf { it == DUPLICATE_OFFSET }
+                ?: bounds.clampShiftY(-DUPLICATE_OFFSET, page.height)
         return dx to dy
     }
 
@@ -503,7 +532,11 @@ class EditorController(
     private var editingOriginal: TextBox? = null
 
     /** A tap with the Text tool: edit the box under it, or start a new one (a tap while editing only finishes). */
-    override fun onToolTap(tool: Tool, pageX: Float, pageY: Float) {
+    override fun onToolTap(
+        tool: Tool,
+        pageX: Float,
+        pageY: Float,
+    ) {
         if (readOnly) return
         if (tool == Tool.IMAGE) return onImageTap(pageX, pageY)
         if (tool != Tool.TEXT) return
@@ -516,7 +549,10 @@ class EditorController(
         }
     }
 
-    private fun createText(x: Float, y: Float) {
+    private fun createText(
+        x: Float,
+        y: Float,
+    ) {
         val page = content ?: return
         val meta = currentPage ?: return
         val fontSize = TextBox.DEFAULT_FONT_SIZE
@@ -528,7 +564,10 @@ class EditorController(
         startTextEdit(TextBox(page.nextStrokeId(), left, top, width, lineHeight, "", pen.color, fontSize), original = null)
     }
 
-    private fun startTextEdit(box: TextBox, original: TextBox?) {
+    private fun startTextEdit(
+        box: TextBox,
+        original: TextBox?,
+    ) {
         editingOriginal = original
         editingText = box
         canvas?.setEditingText(box)
@@ -540,7 +579,10 @@ class EditorController(
     }
 
     /** Moves the open box by (dx, dy) page units, keeping it on the page. */
-    fun moveEditingText(dx: Float, dy: Float) {
+    fun moveEditingText(
+        dx: Float,
+        dy: Float,
+    ) {
         val box = editingText ?: return
         val meta = currentPage ?: return
         val x = (box.x + dx).coerceIn(0f, (meta.width - box.width).coerceAtLeast(0f))
@@ -553,12 +595,24 @@ class EditorController(
         val draft = editingText ?: return
         val original = editingOriginal
         val saved = draft.copy(height = measured(draft))
-        val change = when {
-            saved.text.isBlank() -> original?.let { PageChange(emptyList(), emptyList(), removedTexts = listOf(it)) }
-            original == null -> PageChange(emptyList(), emptyList(), addedTexts = listOf(saved))
-            saved != original -> PageChange(emptyList(), emptyList(), addedTexts = listOf(saved), removedTexts = listOf(original))
-            else -> null
-        }
+        val change =
+            when {
+                saved.text.isBlank() -> {
+                    original?.let { PageChange(emptyList(), emptyList(), removedTexts = listOf(it)) }
+                }
+
+                original == null -> {
+                    PageChange(emptyList(), emptyList(), addedTexts = listOf(saved))
+                }
+
+                saved != original -> {
+                    PageChange(emptyList(), emptyList(), addedTexts = listOf(saved), removedTexts = listOf(original))
+                }
+
+                else -> {
+                    null
+                }
+            }
         // Commit while the box is still hidden, then show it: the page then never shows the old text again.
         change?.let { commit(it, recordUndo = true) }
         closeTextEditor()
@@ -599,12 +653,18 @@ class EditorController(
         onPickImage?.invoke()
     }
 
-    private fun onImageTap(pageX: Float, pageY: Float) {
+    private fun onImageTap(
+        pageX: Float,
+        pageY: Float,
+    ) {
         val wasEditing = editingImage != null
         finishImageEdit()
         val hit = content?.imageAt(pageX, pageY)
         when {
-            hit != null -> startImageEdit(hit)
+            hit != null -> {
+                startImageEdit(hit)
+            }
+
             !wasEditing -> {
                 pendingImagePoint = pageX to pageY
                 onPickImage?.invoke()
@@ -616,22 +676,27 @@ class EditorController(
      * Copies the picked picture unchanged into the notebook, places it fitted to the page and opens it for
      * moving and resizing. The insert is saved at once (its own undo step).
      */
-    suspend fun insertImage(mimeType: String?, open: () -> java.io.InputStream) {
-        val asset = try {
-            repository.importAsset(notebookId, extensionFor(mimeType), open)
-        } catch (e: java.io.IOException) {
-            android.util.Log.w(TAG, "Picture could not be copied", e)
-            return
-        }
+    suspend fun insertImage(
+        mimeType: String?,
+        open: () -> java.io.InputStream,
+    ) {
+        val asset =
+            try {
+                repository.importAsset(notebookId, extensionFor(mimeType), open)
+            } catch (e: java.io.IOException) {
+                android.util.Log.w(TAG, "Picture could not be copied", e)
+                return
+            }
         val size = withContext(renderDispatcher) { images.pixelSize(asset) } ?: return
         val page = content ?: return
         val meta = currentPage ?: return
-        val (width, height) = ImageBox.fittedSize(
-            size.width,
-            size.height,
-            meta.width * ImageBox.INITIAL_PAGE_SHARE,
-            meta.height * ImageBox.INITIAL_PAGE_SHARE,
-        )
+        val (width, height) =
+            ImageBox.fittedSize(
+                size.width,
+                size.height,
+                meta.width * ImageBox.INITIAL_PAGE_SHARE,
+                meta.height * ImageBox.INITIAL_PAGE_SHARE,
+            )
         val (cx, cy) = pendingImagePoint ?: (meta.width / 2f to meta.height / 2f)
         pendingImagePoint = null
         val x = (cx - width / 2f).coerceIn(0f, (meta.width - width).coerceAtLeast(0f))
@@ -650,7 +715,10 @@ class EditorController(
     }
 
     /** Moves the open picture by (dx, dy) page units, keeping it on the page. */
-    fun moveEditingImage(dx: Float, dy: Float) {
+    fun moveEditingImage(
+        dx: Float,
+        dy: Float,
+    ) {
         val box = editingImage ?: return
         val meta = currentPage ?: return
         val x = (box.x + dx).coerceIn(0f, (meta.width - box.width).coerceAtLeast(0f))
@@ -699,24 +767,42 @@ class EditorController(
         finishImageEdit()
     }
 
-    private fun extensionFor(mimeType: String?): String = when (mimeType?.lowercase()) {
-        "image/jpeg", "image/jpg" -> "jpg"
-        "image/png" -> "png"
-        "image/webp" -> "webp"
-        "image/gif" -> "gif"
-        "image/heic" -> "heic"
-        "image/heif" -> "heif"
-        "image/avif" -> "avif"
-        else -> "img"
-    }
+    private fun extensionFor(mimeType: String?): String =
+        when (mimeType?.lowercase()) {
+            "image/jpeg", "image/jpg" -> "jpg"
+            "image/png" -> "png"
+            "image/webp" -> "webp"
+            "image/gif" -> "gif"
+            "image/heic" -> "heic"
+            "image/heif" -> "heif"
+            "image/avif" -> "avif"
+            else -> "img"
+        }
 
     // --- Pages -------------------------------------------------------------------------------------------
 
     /** A small picture of a page for the pages panel. Call from the main thread. */
-    suspend fun thumbnail(page: PageMeta, widthPx: Int): androidx.compose.ui.graphics.ImageBitmap {
+    suspend fun thumbnail(
+        page: PageMeta,
+        widthPx: Int,
+    ): androidx.compose.ui.graphics.ImageBitmap {
         // Copied here, on the main thread, because the page content is only changed on the main thread.
-        val live = content?.takeIf { currentPage?.id == page.id }?.let { PageThumbnails.LivePage(it.strokes.toList(), it.texts.toList(), it.images.toList()) }
+        val live =
+            content
+                ?.takeIf {
+                    currentPage?.id == page.id
+                }?.let { PageThumbnails.LivePage(it.strokes.toList(), it.texts.toList(), it.images.toList()) }
         return thumbnails.thumbnail(page, widthPx, live)
+    }
+
+    /** Captures the loaded page on the main thread and writes a shareable PNG on a background lane. */
+    suspend fun exportCurrentPagePng(destination: File) {
+        check(pageLoaded) { "No page is loaded" }
+        val page = checkNotNull(currentPage)
+        finishEraseDrag()
+        finishEdits()
+        val snapshot = checkNotNull(content).snapshot(clock())
+        pagePngExporter.write(page, snapshot, destination)
     }
 
     suspend fun addPageAfterCurrent() {
@@ -793,6 +879,7 @@ class EditorController(
         const val MAX_SEARCH_HIGHLIGHTS = 512
         const val TOUCH_INTERVAL_MILLIS = 5_000L
         const val DUPLICATE_OFFSET = 20f
+
         // Page units around a PDF link that still count as a tap on it; fingers are wider than links.
         const val LINK_SLOP = 6f
         const val TAG = "EditorController"
