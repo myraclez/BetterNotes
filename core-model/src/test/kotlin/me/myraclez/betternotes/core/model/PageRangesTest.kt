@@ -23,6 +23,14 @@ class PageRangesTest {
     }
 
     @Test
+    fun pastedRangesCanUseTabsAndLineBreaks() {
+        val windowsPaste = listOf("1–3", "7" + '\t' + "10–12").joinToString("\r\n")
+        val multilinePaste = listOf(listOf("1", "—", "3;").joinToString("\t"), "7, 9").joinToString("\n")
+        assertEquals(setOf(0, 1, 2, 6, 9, 10, 11), PageRanges.parse(windowsPaste, 24))
+        assertEquals(setOf(0, 1, 2, 6, 8), PageRanges.parse(multilinePaste, 24))
+    }
+
+    @Test
     fun pagesPastTheEndAreLeftOut() {
         assertEquals(setOf(22, 23), PageRanges.parse("23-40", 24))
         assertNull(PageRanges.parse("30", 24))

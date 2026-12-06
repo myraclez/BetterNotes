@@ -7,6 +7,7 @@ package me.myraclez.betternotes.core.model
 object PageRanges {
     private const val EN_DASH = '–'
     private val SPACED_DASH = Regex("""\s*([-–—])\s*""")
+    private val PAGE_SEPARATOR = Regex("""[,;\s]+""")
 
     /** "1–3, 7" for pages {0, 1, 2, 6}; "" for none. Neighbouring pages are joined with an en dash. */
     fun format(selected: Set<Int>): String {
@@ -28,25 +29,37 @@ object PageRanges {
         return parts.joinToString(", ")
     }
 
-    private fun part(start: Int, end: Int) = if (start == end) "${start + 1}" else "${start + 1}$EN_DASH${end + 1}"
+    private fun part(
+        start: Int,
+        end: Int,
+    ) = if (start == end) "${start + 1}" else "${start + 1}$EN_DASH${end + 1}"
 
     /**
-     * The pages a typed range names, or null if it cannot be read. Accepts commas or spaces between parts and
-     * "-", "–" or "—" in ranges; a reversed range ("5-3") counts as written the other way. Pages past
-     * `pageCount` are left out; a range naming no existing page is null.
+     * The pages a typed range names, or null if it cannot be read. Commas, semicolons, spaces, tabs and line breaks
+     * separate parts. Ranges accept "-", "–" or "—" and can be reversed ("5-3"). Pages past `pageCount` are
+     * left out. A range naming no existing page is null.
      */
-    fun parse(text: String, pageCount: Int): Set<Int>? {
-        val parts = text.replace(SPACED_DASH, "$1").split(',', ' ', ';').map { it.trim() }.filter { it.isNotEmpty() }
+    fun parse(
+        text: String,
+        pageCount: Int,
+    ): Set<Int>? {
+        val parts =
+            text
+                .replace(SPACED_DASH, "$1")
+                .split(PAGE_SEPARATOR)
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
         if (parts.isEmpty()) return null
         val pages = HashSet<Int>()
         for (part in parts) {
             val bounds = part.split('-', EN_DASH, '—')
             val numbers = bounds.map { it.trim().toIntOrNull() ?: return null }
-            val (from, to) = when (numbers.size) {
-                1 -> numbers[0] to numbers[0]
-                2 -> minOf(numbers[0], numbers[1]) to maxOf(numbers[0], numbers[1])
-                else -> return null
-            }
+            val (from, to) =
+                when (numbers.size) {
+                    1 -> numbers[0] to numbers[0]
+                    2 -> minOf(numbers[0], numbers[1]) to maxOf(numbers[0], numbers[1])
+                    else -> return null
+                }
             if (from < 1) return null
             for (page in from..minOf(to, pageCount)) pages += page - 1
         }

@@ -70,6 +70,9 @@ Order: A (PDF) first, because search and export both need PDF pages. Tasks marke
 | M2-T7 | Open with and Share to BetterNotes | needs device | Manifest intent filters for `application/pdf` (VIEW and SEND); the import dialog opens with the file. Works with the app closed and open. |
 | M2-T8 | PDF links and outline | done | Links on PDF pages are tappable (page links jump, web links ask first and open outside the app); the PDF outline is shown in the pages panel as a list. Off when "Keep PDF links and outline" is off at import. |
 
+M2-T6 parser coverage includes pasted page ranges separated by tabs and line breaks. The device checks in
+`docs/STATUS.md` still apply.
+
 **B. Search**
 
 | ID | Task | State | Acceptance criteria |
