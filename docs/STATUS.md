@@ -10,7 +10,7 @@ What changed and when is in `docs/log/`: one file per change, so pull requests d
   (M2-T10) and notebook search (M2-T12) are implemented and wait for device checks. The handwriting decision
   (M2-T13) is recorded; M2-T13a and M2-T13c compared four recognizers in German and English. The next handwriting
   task is M2-T13d (search recall on real BetterNotes pages). M1 is done in code. M0 and M1 device gates are still
-  pending. The PDF export page assembly code (M2-T17a) is ready for its Android fixture.
+  pending.
 - **Task in progress:** none open in code. Device checks still open: M1-T11 (text), M1-T12 (pictures), M1-T13
   (shapes), M1-T14 (folders), M1-T15 (library index), and M2-T5 to M2-T7, M2-T10 and M2-T12 (see "Next step").
 - **Main branch builds:** yes. `./gradlew check`, `./gradlew :app:verifyRoborazziDebug` and
@@ -21,7 +21,8 @@ What changed and when is in `docs/log/`: one file per change, so pull requests d
   and outline, search index with typed text and embedded PDF text, library search, notebook search, and the look
   of library, new notebook dialog, settings, offline open-source licenses, editor toolbar, and start animation
   (screenshots in `app/src/test/screenshots`).
-- **PDF export:** Page selection and layout are implemented (M2-T17c). Writing the PDF and the export dialog
+- **PDF export:** Page selection and layout are implemented (M2-T17c). The PDF module also maps link targets
+  and positions their rectangles on the output sheet (M2-T20a, M2-T20d). Writing the PDF and the export dialog
   are open (M2-T17 and M2-T18).
 - **On a device (phone, Samsung Galaxy A56, 1080 × 2340, font scale 1.3):** M1-T8 phone pass done on 2026-11-27.
   Cold start 530–800 ms (debug build). Pass: write, stroke eraser, undo/redo, lasso select, move, recolor,
@@ -65,8 +66,6 @@ device are marked `needs device`. What is waiting for a device:
    and misses across the candidates from decision 0015 before choosing an engine for M2-T13b.
 6. **M2-T15:** run the 1,000-notebook workload from M2-T15a on the reference tablet and record the time to first
    results against the 150 ms target. The host test now measures the repository query over 11,996 pages.
-7. **M2-T17a:** run `./gradlew :pdf:connectedDebugAndroidTest`. The export fixture reopens a mixed PDF to check
-   page order, sizes, rotation, selectable text and rendered content.
 
 Without a device: M0-T3b (ktlint, detekt) is independent.
 

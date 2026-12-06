@@ -13,18 +13,6 @@ internal object PdfNavigation {
     /** The outline of one PDF; `firstPage` is where that PDF starts, to tell PDFs apart when there are several. */
     data class OutlineSection(val firstPage: Int, val rows: List<OutlineRow>)
 
-    /**
-     * The address to open outside the app after asking, or null for anything that must never be opened from a
-     * PDF (javascript:, file:, intent:, content: ...). "www.example.com" without a scheme is common in PDFs.
-     */
-    fun openableAddress(address: String): String? {
-        val trimmed = address.trim()
-        if (trimmed.startsWith("www.", ignoreCase = true)) return "https://$trimmed"
-        val scheme = trimmed.substringBefore(':', missingDelimiterValue = "").lowercase()
-        val rest = trimmed.substringAfter(':', missingDelimiterValue = "")
-        return trimmed.takeIf { scheme in OPENABLE_SCHEMES && rest.isNotBlank() && trimmed.none(Char::isWhitespace) }
-    }
-
     /** The link under a tap, with `slop` page units around each link for fingers; the topmost wins. */
     fun linkAt(links: List<PdfLink>, x: Float, y: Float, slop: Float): PdfLink? =
         links.lastOrNull { x in it.left - slop..it.right + slop && y in it.top - slop..it.bottom + slop }
@@ -46,6 +34,4 @@ internal object PdfNavigation {
             }
             rows.takeIf { it.isNotEmpty() }?.let { OutlineSection(firstPage, it) }
         }
-
-    private val OPENABLE_SCHEMES = setOf("http", "https", "mailto")
 }
