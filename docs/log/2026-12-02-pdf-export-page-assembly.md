@@ -11,3 +11,6 @@
 - The Android fixture exercises the same export through JNI, including rendering an imported page.
   Running it on Android is still open.
 - Notebook content, paper fitting and the reference tablet export performance check are part of M2-T17.
+
+On the Android 15 (API 35) x86_64 tablet emulator, all ten PDFium fixture tests passed, including assembly
+with rotation and selectable text. Full notebook export and reference-tablet timing remain part of M2-T17.
