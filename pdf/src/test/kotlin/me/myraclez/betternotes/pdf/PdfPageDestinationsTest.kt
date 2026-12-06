@@ -74,6 +74,9 @@ class PdfPageDestinationsTest {
         assertThrows(IllegalArgumentException::class.java) { PdfExportLinkTargets(pages, listOf(1)) }
     }
 
-    private fun pdf(asset: String, index: Int, keepLinks: Boolean = true): PageMeta =
-        PageMeta.fromPdf(asset, index, 595f, 842f, keepLinks)
+    private fun pdf(
+        asset: String,
+        index: Int,
+        keepLinks: Boolean = true,
+    ): PageMeta = PageMeta.fromPdf(asset, index, 595f, 842f, keepLinks)
 }

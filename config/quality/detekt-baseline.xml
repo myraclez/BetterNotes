@@ -1,0 +1,570 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:EditorController.kt:EditorController$tool == next &amp;&amp; (next == Tool.PEN || next == Tool.HIGHLIGHTER || next == Tool.ERASER || next == Tool.SHAPES)</ID>
+    <ID>ComplexCondition:EditorScreen.kt:pagesOpen &amp;&amp; isCompact() &amp;&amp; controller.outlineOpen &amp;&amp; controller.outline.isNotEmpty()</ID>
+    <ID>ComplexCondition:InkCanvasView.kt:InkCanvasView$atFit &amp;&amp; gestureMaxPointers == 2 &amp;&amp; kotlin.math.abs(dx) &gt; width * 0.18f &amp;&amp; kotlin.math.abs(dx) &gt; 2 * kotlin.math.abs(dy)</ID>
+    <ID>ComplexCondition:PageLayerView.kt:PageLayerView$overlay.isEmpty() &amp;&amp; overlayTexts.isEmpty() &amp;&amp; overlayImages.isEmpty() &amp;&amp; draft == null</ID>
+    <ID>ComplexCondition:PageLayerView.kt:PageLayerView$tile.cancelled || (level !== current &amp;&amp; level !== fallback) || job.version &lt; tile.renderedVersion</ID>
+    <ID>CyclomaticComplexMethod:BetterNotesRoot.kt:@Composable fun BetterNotesRoot</ID>
+    <ID>CyclomaticComplexMethod:EditorPanels.kt:@Composable fun PagesPanel</ID>
+    <ID>CyclomaticComplexMethod:EditorScreen.kt:@Composable fun EditorScreen</ID>
+    <ID>CyclomaticComplexMethod:EditorScreen.kt:private fun handleShortcut: Boolean</ID>
+    <ID>CyclomaticComplexMethod:InkCanvasView.kt:InkCanvasView$private fun onDown</ID>
+    <ID>CyclomaticComplexMethod:InkCanvasView.kt:InkCanvasView$private fun onMove</ID>
+    <ID>CyclomaticComplexMethod:InkCanvasView.kt:InkCanvasView$private fun onUp</ID>
+    <ID>CyclomaticComplexMethod:LibraryScreen.kt:@Composable fun LibraryScreen</ID>
+    <ID>CyclomaticComplexMethod:PageLogFile.kt:PageLogFile$fun readAll: List&lt;PageLogEntry&gt;</ID>
+    <ID>CyclomaticComplexMethod:TabStrip.kt:@Composable fun TabStrip</ID>
+    <ID>EmptyKotlinFile:Module.kt:me.myraclez.betternotes.backup.Module.kt</ID>
+    <ID>EmptyKotlinFile:Module.kt:me.myraclez.betternotes.browser.Module.kt</ID>
+    <ID>EmptyKotlinFile:Module.kt:me.myraclez.betternotes.chatgpt.Module.kt</ID>
+    <ID>LargeClass:EditorController.kt:EditorController : Listener</ID>
+    <ID>LongMethod:BetterNotesRoot.kt:@Composable fun BetterNotesRoot</ID>
+    <ID>LongMethod:EditorScreen.kt:@Composable fun EditorScreen</ID>
+    <ID>LongMethod:LibraryScreen.kt:@Composable fun LibraryScreen</ID>
+    <ID>LongMethod:LibrarySearch.kt:@Composable internal fun LibrarySearch</ID>
+    <ID>LongMethod:NewNotebookDialog.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun NewNotebookDialog</ID>
+    <ID>LongMethod:NotebookSearchPanel.kt:@Composable fun NotebookSearchPanel</ID>
+    <ID>LongMethod:StartAnimation.kt:@Composable fun StartAnimation</ID>
+    <ID>LongMethod:TabStrip.kt:@Composable fun TabStrip</ID>
+    <ID>LoopWithTooManyJumpStatements:PageLayerView.kt:PageLayerView$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PageLogFile.kt:PageLogFile$while</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$10</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$11</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$12</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$13</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$3</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$4</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$5</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$6</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$7</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$8</ID>
+    <ID>MagicNumber:AppSettings.kt:AppSettings$9</ID>
+    <ID>MagicNumber:AppSettings.kt:SavedPen$3</ID>
+    <ID>MagicNumber:BnColors.kt:BnColors.Companion$0.114f</ID>
+    <ID>MagicNumber:BnColors.kt:BnColors.Companion$0.299f</ID>
+    <ID>MagicNumber:BnColors.kt:BnColors.Companion$0.35f</ID>
+    <ID>MagicNumber:BnColors.kt:BnColors.Companion$0.587f</ID>
+    <ID>MagicNumber:BnColors.kt:BnColors.Companion$0.6f</ID>
+    <ID>MagicNumber:BnComponents.kt:0.8f</ID>
+    <ID>MagicNumber:BnComponents.kt:0xFF353535</ID>
+    <ID>MagicNumber:BnComponents.kt:0xFF3A3A3A</ID>
+    <ID>MagicNumber:BnComponents.kt:0xFFB5B5B5</ID>
+    <ID>MagicNumber:BnComponents.kt:0xFFE6E6E6</ID>
+    <ID>MagicNumber:BnDialogs.kt:0.92f</ID>
+    <ID>MagicNumber:BnIcons.kt:BnIcons$2</ID>
+    <ID>MagicNumber:BnIcons.kt:BnIcons$24f</ID>
+    <ID>MagicNumber:EditorPanels.kt:0xFF4A4A4A</ID>
+    <ID>MagicNumber:EditorPanels.kt:16</ID>
+    <ID>MagicNumber:EditorPanels.kt:190</ID>
+    <ID>MagicNumber:Eraser.kt:StrokeHitTest$3</ID>
+    <ID>MagicNumber:Eraser.kt:StrokeHitTest$4</ID>
+    <ID>MagicNumber:Eraser.kt:StrokeHitTest$5</ID>
+    <ID>MagicNumber:Folder.kt:Folder$3</ID>
+    <ID>MagicNumber:Folder.kt:Folder$4</ID>
+    <ID>MagicNumber:ImageBox.kt:ImageBox$3</ID>
+    <ID>MagicNumber:ImageBox.kt:ImageBox$4</ID>
+    <ID>MagicNumber:ImageBox.kt:ImageBox$5</ID>
+    <ID>MagicNumber:ImageBox.kt:ImageBox$6</ID>
+    <ID>MagicNumber:InkCanvasView.kt:InkCanvasView$0.05f</ID>
+    <ID>MagicNumber:InkCanvasView.kt:InkCanvasView$0.18f</ID>
+    <ID>MagicNumber:InkCanvasView.kt:InkCanvasView$0.25f</ID>
+    <ID>MagicNumber:InkCanvasView.kt:InkCanvasView$0.75f</ID>
+    <ID>MagicNumber:InkCanvasView.kt:InkCanvasView$1.05f</ID>
+    <ID>MagicNumber:InkCanvasView.kt:InkCanvasView$3</ID>
+    <ID>MagicNumber:InkCanvasView.kt:InkCanvasView$4</ID>
+    <ID>MagicNumber:LaserTrail.kt:LaserTrail$4</ID>
+    <ID>MagicNumber:LibraryFolders.kt:0xFFA8A8A8</ID>
+    <ID>MagicNumber:LibraryScreen.kt:0.01f</ID>
+    <ID>MagicNumber:LibraryScreen.kt:0xFFA8A8A8</ID>
+    <ID>MagicNumber:LibraryScreen.kt:110</ID>
+    <ID>MagicNumber:LibraryScreen.kt:120</ID>
+    <ID>MagicNumber:LibraryScreen.kt:18</ID>
+    <ID>MagicNumber:NewNotebookDialog.kt:0.92f</ID>
+    <ID>MagicNumber:NewNotebookDialog.kt:0.94f</ID>
+    <ID>MagicNumber:NewNotebookDialog.kt:0xFF1A1A1A</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$10</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$11</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$12</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$13</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$3</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$4</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$5</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$6</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$7</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$8</ID>
+    <ID>MagicNumber:Notebook.kt:NotebookMeta$9</ID>
+    <ID>MagicNumber:Notebook.kt:PageMeta$3</ID>
+    <ID>MagicNumber:Notebook.kt:PageMeta$4</ID>
+    <ID>MagicNumber:Notebook.kt:PageMeta$5</ID>
+    <ID>MagicNumber:Notebook.kt:PageMeta$6</ID>
+    <ID>MagicNumber:Notebook.kt:PdfBackground$3</ID>
+    <ID>MagicNumber:PageLayerView.kt:PageLayerView$3</ID>
+    <ID>MagicNumber:PageLayerView.kt:PageLayerView$6f</ID>
+    <ID>MagicNumber:PageLog.kt:PageLogEntry$3</ID>
+    <ID>MagicNumber:PageLog.kt:PageLogEntry$4</ID>
+    <ID>MagicNumber:PageLog.kt:PageLogEntry$5</ID>
+    <ID>MagicNumber:PageLog.kt:PageLogEntry$6</ID>
+    <ID>MagicNumber:PageLog.kt:PageLogEntry$7</ID>
+    <ID>MagicNumber:PageThumbnails.kt:PageThumbnails$100</ID>
+    <ID>MagicNumber:Paper.kt:PaperColors$1000</ID>
+    <ID>MagicNumber:Paper.kt:PaperColors$114</ID>
+    <ID>MagicNumber:Paper.kt:PaperColors$128</ID>
+    <ID>MagicNumber:Paper.kt:PaperColors$299</ID>
+    <ID>MagicNumber:Paper.kt:PaperColors$587</ID>
+    <ID>MagicNumber:Paper.kt:PaperSize.A4$595f</ID>
+    <ID>MagicNumber:Paper.kt:PaperSize.A4$842f</ID>
+    <ID>MagicNumber:Paper.kt:PaperSize.A5$420f</ID>
+    <ID>MagicNumber:Paper.kt:PaperSize.A5$595f</ID>
+    <ID>MagicNumber:Paper.kt:PaperSize.LETTER$612f</ID>
+    <ID>MagicNumber:Paper.kt:PaperSize.LETTER$792f</ID>
+    <ID>MagicNumber:Paper.kt:PaperTemplate.DOTTED$3</ID>
+    <ID>MagicNumber:PdfCover.kt:PdfCover$100</ID>
+    <ID>MagicNumber:PdfImportFlow.kt:96</ID>
+    <ID>MagicNumber:PdfiumEngine.kt:PdfiumEngine.PdfiumDocument$3</ID>
+    <ID>MagicNumber:PdfiumEngine.kt:PdfiumEngine.PdfiumDocument$4</ID>
+    <ID>MagicNumber:SearchIndex.kt:SearchSource.HANDWRITING$3</ID>
+    <ID>MagicNumber:SearchIndex.kt:SearchText$128</ID>
+    <ID>MagicNumber:Shapes.kt:Shape.Polygon$3</ID>
+    <ID>MagicNumber:Shapes.kt:ShapeRecognizer$180</ID>
+    <ID>MagicNumber:Shapes.kt:ShapeRecognizer$3</ID>
+    <ID>MagicNumber:Shapes.kt:ShapeRecognizer$360</ID>
+    <ID>MagicNumber:Shapes.kt:ShapeRecognizer$4</ID>
+    <ID>MagicNumber:Shapes.kt:ShapeRecognizer$90</ID>
+    <ID>MagicNumber:StartAnimation.kt:0.42f</ID>
+    <ID>MagicNumber:StartAnimation.kt:0.4f</ID>
+    <ID>MagicNumber:StartAnimation.kt:0.58f</ID>
+    <ID>MagicNumber:StartAnimation.kt:0.5f</ID>
+    <ID>MagicNumber:StartAnimation.kt:0xFF1E1E1E</ID>
+    <ID>MagicNumber:StartAnimation.kt:0xFF8A8A8A</ID>
+    <ID>MagicNumber:StartAnimation.kt:0xFFB8B8B8</ID>
+    <ID>MagicNumber:StartAnimation.kt:0xFFD0D0D0</ID>
+    <ID>MagicNumber:StartAnimation.kt:1.18f</ID>
+    <ID>MagicNumber:StartAnimation.kt:260f</ID>
+    <ID>MagicNumber:StartAnimation.kt:600f</ID>
+    <ID>MagicNumber:Stroke.kt:BrushKind.HIGHLIGHTER$3</ID>
+    <ID>MagicNumber:Stroke.kt:StrokeRecord$10</ID>
+    <ID>MagicNumber:Stroke.kt:StrokeRecord$11</ID>
+    <ID>MagicNumber:Stroke.kt:StrokeRecord$12</ID>
+    <ID>MagicNumber:Stroke.kt:StrokeRecord$3</ID>
+    <ID>MagicNumber:Stroke.kt:StrokeRecord$4</ID>
+    <ID>MagicNumber:Stroke.kt:StrokeRecord$5</ID>
+    <ID>MagicNumber:Stroke.kt:StrokeRecord$6</ID>
+    <ID>MagicNumber:Stroke.kt:StrokeRecord$7</ID>
+    <ID>MagicNumber:Stroke.kt:StrokeRecord$8</ID>
+    <ID>MagicNumber:Stroke.kt:StrokeRecord$9</ID>
+    <ID>MagicNumber:TabStrip.kt:0xFF1C1C1C</ID>
+    <ID>MagicNumber:TextBox.kt:TextBox$3</ID>
+    <ID>MagicNumber:TextBox.kt:TextBox$4</ID>
+    <ID>MagicNumber:TextBox.kt:TextBox$5</ID>
+    <ID>MagicNumber:TextBox.kt:TextBox$6</ID>
+    <ID>MagicNumber:TextBox.kt:TextBox$7</ID>
+    <ID>MagicNumber:TextBox.kt:TextBox$8</ID>
+    <ID>MatchingDeclarationName:LibraryScreen.kt:LibrarySection</ID>
+    <ID>MatchingDeclarationName:PdfImportFlow.kt:PdfImportState</ID>
+    <ID>MatchingDeclarationName:SettingsScreen.kt:SettingsPage</ID>
+    <ID>MatchingDeclarationName:TabStrip.kt:TabInfo</ID>
+    <ID>MaxLineLength:AppContainer.kt:AppContainer$/** Creates the app's single instances. Construction is cheap; nothing touches the disk until the repositories are loaded. */</ID>
+    <ID>MaxLineLength:AppContainer.kt:AppContainer$onPdfPagesAdded = { background.launch(Dispatchers.IO) { enqueuePdfText(ExistingWorkPolicy.APPEND_OR_REPLACE) } }</ID>
+    <ID>MaxLineLength:BetterNotesRoot.kt:settingsOpen -&gt; SettingsScreen(container.settings, settings, versionName, onBack = { settingsOpen = false })</ID>
+    <ID>MaxLineLength:BnComponents.kt:Box(Modifier.align(Alignment.TopEnd).width(3.dp * scale).fillMaxHeight().background(Color.White.copy(alpha = 0.35f)))</ID>
+    <ID>MaxLineLength:BnComponents.kt:Box(Modifier.padding(horizontal = 6.dp, vertical = 4.dp).fillMaxWidth().height(1.dp).background(Bn.colors.menuDivider))</ID>
+    <ID>MaxLineLength:BnComponents.kt:Icon(BnIcons.StarFilled, contentDescription = null, tint = tint, modifier = Modifier.size(15.dp * scale))</ID>
+    <ID>MaxLineLength:BnComponents.kt:Image(image, contentDescription = null, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter, modifier = Modifier.fillMaxSize())</ID>
+    <ID>MaxLineLength:BnComponents.kt:MenuItem$data</ID>
+    <ID>MaxLineLength:BnComponents.kt:Text(label, style = BnType.body, color = if (danger) c.danger else c.text, modifier = Modifier.weight(1f), maxLines = 1)</ID>
+    <ID>MaxLineLength:BnComponents.kt:Text(text, style = BnType.button.copy(fontWeight = if (filled) FontWeight.SemiBold else FontWeight.Normal), color = if (enabled) fg else c.textMuted)</ID>
+    <ID>MaxLineLength:BnComponents.kt:Text(title, style = BnType.groupTitle, color = c.text, modifier = Modifier.padding(start = 4.dp, bottom = 10.dp))</ID>
+    <ID>MaxLineLength:BnComponents.kt:fun</ID>
+    <ID>MaxLineLength:BnComponents.kt:keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = if (password) KeyboardType.Password else KeyboardType.Unspecified)</ID>
+    <ID>MaxLineLength:BnComponents.kt:val shape = RoundedCornerShape(topStart = 3.dp * scale, bottomStart = 3.dp * scale, topEnd = 9.dp * scale, bottomEnd = 9.dp * scale)</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1"</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$"a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1"</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$"a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3"</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$"a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9"</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$icon("brush-pen", "M9.1 11.9l8-8a2.8 2.8 0 1 1 4 4l-8 8", "M7 15c-1.7 0-3 1.3-3 3 0 1.3-2.5 1.5-2 2 1.1 1.1 2.5 2 4 2 2.2 0 4-1.8 4-4a3 3 0 0 0-3-3z")</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$icon("lasso", "M7 22a5 5 0 0 1-2-4", "M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1", circle(5f, 16f, 2f))</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$icon("palette", "M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.6-1.3-.6-2.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.7-9-8.7z", dot(7.5f, 11f), dot(10f, 7.5f), dot(14.5f, 7.5f))</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$private fun circle</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val AddPage by lazy { icon("add-page", "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z", "M14 2v6h6", "M12 12v6M9 15h6") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val Chat by lazy { icon("chat", "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z", dot(8.5f, 12f), dot(12f, 12f), dot(15.5f, 12f)) }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val CloudCheck by lazy { icon("cloud-check", "M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 4 4 0 0 1 17.5 19z", "M9.5 13.5l2 2 3.5-4") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val Copy by lazy { icon("copy", rect(9f, 9f, 12f, 12f, 2f), "M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val Eraser by lazy { icon("eraser", "M7 21h10", "M5.5 13.5l8-8a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8L12 19H8l-2.5-2.5a2 2 0 0 1 0-3z") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val FountainPen by lazy { icon("fountain-pen", "M12 19l7-7 3 3-7 7z", "M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z", "M2 2l7.6 7.6") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val Highlighter by lazy { icon("highlighter", "M9 11l-6 6v3h9l3-3", "M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val ImportPdf by lazy { icon("import-pdf", "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 12v6M9 15l3 3 3-3") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val Keyboard by lazy { icon("keyboard", rect(2f, 6f, 20f, 12f, 2f), "M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val Notebook by lazy { icon("notebook", "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val Scan by lazy { icon("scan", "M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val Shapes by lazy { icon("shapes", rect(3f, 13f, 8f, 8f, 1f), circle(17f, 17f, 4f), "M7 3l4 7H3z", "M14 4l3 3 3-3") }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val Stickers by lazy { icon("stickers", "M21 12a9 9 0 1 1-9-9h4l5 5z", "M8.5 14.5a4 4 0 0 0 7 0", dot(9f, 10f), dot(15f, 10f)) }</ID>
+    <ID>MaxLineLength:BnIcons.kt:BnIcons$val StickyNote by lazy { icon("sticky", "M15 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z", "M15 21v-6h6") }</ID>
+    <ID>MaxLineLength:BnTheme.kt:fun</ID>
+    <ID>MaxLineLength:BnTheme.kt:val selection = remember(colors) { TextSelectionColors(handleColor = colors.link, backgroundColor = colors.link.copy(alpha = 0.35f)) }</ID>
+    <ID>MaxLineLength:CoverImages.kt:CoverImages$fun</ID>
+    <ID>MaxLineLength:CoverImages.kt:CoverImages$val image = withContext(decode) { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() } ?: return null</ID>
+    <ID>MaxLineLength:EditorController.kt:EditorController$commit(PageChange(emptyList(), emptyList(), addedImages = listOf(draft), removedImages = listOf(original)), recordUndo = true)</ID>
+    <ID>MaxLineLength:EditorController.kt:EditorController$if</ID>
+    <ID>MaxLineLength:EditorController.kt:EditorController$if (original != null) commit(PageChange(emptyList(), emptyList(), removedImages = listOf(original)), recordUndo = true)</ID>
+    <ID>MaxLineLength:EditorController.kt:EditorController$if (original != null) commit(PageChange(emptyList(), emptyList(), removedTexts = listOf(original)), recordUndo = true)</ID>
+    <ID>MaxLineLength:EditorController.kt:EditorController$private fun measured: Float</ID>
+    <ID>MaxLineLength:EditorController.kt:EditorController$private val thumbnails = PageThumbnails(notebookId, repository, renderDispatcher, images, pdfs) { pendingWrites.first { it == 0 } }</ID>
+    <ID>MaxLineLength:EditorController.kt:EditorController$saved != original -&gt; PageChange(emptyList(), emptyList(), addedTexts = listOf(saved), removedTexts = listOf(original))</ID>
+    <ID>MaxLineLength:EditorController.kt:EditorController$startTextEdit(TextBox(page.nextStrokeId(), left, top, width, lineHeight, "", pen.color, fontSize), original = null)</ID>
+    <ID>MaxLineLength:EditorController.kt:EditorController$val index = PdfNavigation.notebookPage(meta?.pages.orEmpty(), pdf.asset, target.index, from = pageIndex) ?: return</ID>
+    <ID>MaxLineLength:EditorController.kt:EditorController$val live = content?.takeIf { currentPage?.id == page.id }?.let { PageThumbnails.LivePage(it.strokes.toList(), it.texts.toList(), it.images.toList()) }</ID>
+    <ID>MaxLineLength:EditorPanels.kt:.</ID>
+    <ID>MaxLineLength:EditorPanels.kt:Image(shown, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)</ID>
+    <ID>MaxLineLength:EditorPanels.kt:MenuPanelItem("Same paper after this page", { onDismiss(); scope.launch { controller.addPageAfterCurrent() } }, icon = BnIcons.AddPage)</ID>
+    <ID>MaxLineLength:EditorPanels.kt:MenuPanelItem(stringResource(R.string.notebook_search), { onDismiss(); onSearch() }, icon = BnIcons.Search)</ID>
+    <ID>MaxLineLength:EditorPanels.kt:SubButton</ID>
+    <ID>MaxLineLength:EditorPanels.kt:Text("${index + 1}", style = BnType.small, color = if (index == controller.pageIndex) colors.text else colors.textMuted)</ID>
+    <ID>MaxLineLength:EditorPanels.kt:compact -&gt; PillButton("Outline", onClick = { controller.outlineOpen = true }, modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 10.dp).fillMaxWidth())</ID>
+    <ID>MaxLineLength:EditorPanels.kt:fun</ID>
+    <ID>MaxLineLength:EditorPanels.kt:if (!controller.readOnly) MenuPanelItem("Insert picture", { onDismiss(); controller.pickImage() }, icon = BnIcons.Image)</ID>
+    <ID>MaxLineLength:EditorPanels.kt:if (!controller.readOnly) MenuPanelItem("Shapes", { onDismiss(); controller.selectTool(Tool.SHAPES) }, icon = BnIcons.Shapes)</ID>
+    <ID>MaxLineLength:EditorPanels.kt:if (controller.canPaste) MenuPanelItem("Paste", { onDismiss(); controller.paste() }, icon = BnIcons.Copy, trailing = "Ctrl+V")</ID>
+    <ID>MaxLineLength:EditorPanels.kt:listOf(StrokeWidth.THIN to 2.dp, StrokeWidth.MEDIUM to 3.dp, StrokeWidth.THICK to 5.dp)</ID>
+    <ID>MaxLineLength:EditorPanels.kt:private</ID>
+    <ID>MaxLineLength:EditorScreen.kt:)</ID>
+    <ID>MaxLineLength:EditorScreen.kt:.</ID>
+    <ID>MaxLineLength:EditorScreen.kt:// The canvas view is created once per controller and attaches to it then; a new notebook needs a new view.</ID>
+    <ID>MaxLineLength:EditorScreen.kt:AddPageMenu(controller = controller, onDismiss = { addPageMenuOpen = false }, onInsertPdf = { onInsertPdf(controller.pageIndex) })</ID>
+    <ID>MaxLineLength:EditorScreen.kt:CanvasArea(controller, settings, onCanvas = { canvas = it }, canvas = canvas, highlights = highlights, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:EditorScreen.kt:LaunchedEffect(controller.meta) { if (controller.meta == null || controller.meta?.isTrashed == true) onNotebookMissing() }</ID>
+    <ID>MaxLineLength:EditorScreen.kt:PageCounter(controller, Modifier.align(Alignment.BottomStart).padding(start = if (compact) 12.dp else 18.dp, bottom = if (compact) 16.dp else 20.dp))</ID>
+    <ID>MaxLineLength:EditorScreen.kt:PagesPanel(controller = controller, onSelect = goTo, onAdd = { scope.launch { controller.addPageAfterCurrent() } })</ID>
+    <ID>MaxLineLength:EditorScreen.kt:context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address)).addCategory(Intent.CATEGORY_BROWSABLE))</ID>
+    <ID>MaxLineLength:EditorScreen.kt:controller.onPickImage = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }</ID>
+    <ID>MaxLineLength:EditorScreen.kt:if (compact) Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 16.dp) else Modifier.align(Alignment.TopStart).padding(10.dp)</ID>
+    <ID>MaxLineLength:EditorScreen.kt:if (pagesOpen &amp;&amp; isCompact() &amp;&amp; controller.outlineOpen &amp;&amp; controller.outline.isNotEmpty()) OutlineSheet(controller, onSelect = goTo)</ID>
+    <ID>MaxLineLength:EditorScreen.kt:val controller = remember(notebookId) { EditorController(notebookId, repository, settingsRepository, scope, pdfEngine, pdfPasswords) }</ID>
+    <ID>MaxLineLength:EditorToolbar.kt:ToolButton(BnIcons.AddPage, "Add page. Long-press: choose paper", onAddPage, onLongClick = onAddPageLong, enabled = enabled)</ID>
+    <ID>MaxLineLength:EditorToolbar.kt:ToolButton(BnIcons.Eraser, "Eraser", { controller.selectTool(Tool.ERASER) }, selected = controller.tool == Tool.ERASER, enabled = enabled)</ID>
+    <ID>MaxLineLength:EditorToolbar.kt:ToolButton(BnIcons.Image, "Insert picture", controller::pickImage, selected = controller.tool == Tool.IMAGE, enabled = enabled)</ID>
+    <ID>MaxLineLength:EditorToolbar.kt:ToolButton(BnIcons.Laser, "Laser pointer", { controller.selectTool(Tool.LASER) }, selected = controller.tool == Tool.LASER)</ID>
+    <ID>MaxLineLength:EditorToolbar.kt:ToolButton(BnIcons.Lasso, "Lasso", { controller.selectTool(Tool.LASSO) }, selected = controller.tool == Tool.LASSO, enabled = enabled)</ID>
+    <ID>MaxLineLength:EditorToolbar.kt:ToolButton(BnIcons.Pen, "Pen", { controller.selectTool(Tool.PEN) }, selected = controller.tool == Tool.PEN, enabled = enabled)</ID>
+    <ID>MaxLineLength:EditorToolbar.kt:ToolButton(BnIcons.Shapes, "Shapes", { controller.selectTool(Tool.SHAPES) }, selected = controller.tool == Tool.SHAPES, enabled = enabled)</ID>
+    <ID>MaxLineLength:EditorToolbar.kt:ToolButton(BnIcons.Text, "Text", { controller.selectTool(Tool.TEXT) }, selected = controller.tool == Tool.TEXT, enabled = enabled)</ID>
+    <ID>MaxLineLength:EraserTest.kt:EraserTest$private fun pageWith</ID>
+    <ID>MaxLineLength:FakePdf.kt:FakePdf.Companion$ImportChoices(pageCount = 24, defaultTitle = "Orwell 1984 Analyse", target = target, notebooks = notebooks)</ID>
+    <ID>MaxLineLength:FakePdf.kt:FakePdf.Companion$fun</ID>
+    <ID>MaxLineLength:FixturePdfs.kt:FixturePdfs$"&lt;&lt; /Type /Annot /Subtype /Link /Rect [100 600 300 650] /Border [0 0 0] /A &lt;&lt; /S /URI /URI (https://example.com/) &gt;&gt; &gt;&gt;"</ID>
+    <ID>MaxLineLength:FixturePdfs.kt:FixturePdfs$"&lt;&lt; /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Rotate 90 /Contents 5 0 R /Resources &lt;&lt; /Font &lt;&lt; /F1 6 0 R &gt;&gt; &gt;&gt; &gt;&gt;".toByteArray()</ID>
+    <ID>MaxLineLength:FixturePdfs.kt:FixturePdfs$)</ID>
+    <ID>MaxLineLength:FixturePdfs.kt:FixturePdfs$trailerExtra = " /Encrypt ${objects.size} 0 R /ID [&lt;${hex(Encryption.FILE_ID)}&gt; &lt;${hex(Encryption.FILE_ID)}&gt;]"</ID>
+    <ID>MaxLineLength:FixturePdfs.kt:FixturePdfs.Encryption$fun dictionary</ID>
+    <ID>MaxLineLength:FixturePdfs.kt:FixturePdfs.Encryption$val salt = byteArrayOf(objectNumber.toByte(), (objectNumber shr 8).toByte(), (objectNumber shr 16).toByte(), 0, 0)</ID>
+    <ID>MaxLineLength:FixturePdfs.kt:FixturePdfs.Encryption.Companion$fun Int.littleEndian</ID>
+    <ID>MaxLineLength:FixturePdfs.kt:FixturePdfs.Encryption.Companion$fun pad: ByteArray</ID>
+    <ID>MaxLineLength:Folder.kt:FolderTree$byId.values.filter { parentOf[it.id] == parentId }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })</ID>
+    <ID>MaxLineLength:HandwritingEvaluationTest.kt:HandwritingEvaluationTest$graphics.fill(Ellipse2D.Float(stroke.xs[0] - radius, stroke.ys[0] - radius, stroke.size, stroke.size))</ID>
+    <ID>MaxLineLength:ImageBoxTest.kt:ImageBoxTest$private fun image</ID>
+    <ID>MaxLineLength:ImageBoxTest.kt:ImageBoxTest$val move = PageChange(emptyList(), emptyList(), addedImages = listOf(before.moved(30f, 40f)), removedImages = listOf(before))</ID>
+    <ID>MaxLineLength:ImportChoices.kt:ImportChoices$fun</ID>
+    <ID>MaxLineLength:ImportChoices.kt:ImportChoices$var</ID>
+    <ID>MaxLineLength:ImportChoicesTest.kt:ImportChoicesTest$private fun fromEditor</ID>
+    <ID>MaxLineLength:ImportChoicesTest.kt:ImportChoicesTest$private fun fromLibrary</ID>
+    <ID>MaxLineLength:ImportChoicesTest.kt:ImportChoicesTest$private fun notebook</ID>
+    <ID>MaxLineLength:ImportPdfDialog.kt:BnTextField(value = choices.title, onValueChange = { choices.title = it }, modifier = Modifier.fillMaxWidth(), placeholder = "Untitled")</ID>
+    <ID>MaxLineLength:ImportPdfDialog.kt:Image(it, contentDescription = null, contentScale = ContentScale.FillBounds, modifier = Modifier.fillMaxSize())</ID>
+    <ID>MaxLineLength:ImportPdfDialog.kt:Popup</ID>
+    <ID>MaxLineLength:ImportPdfDialog.kt:Row</ID>
+    <ID>MaxLineLength:ImportPdfDialog.kt:Text("Pages", style = BnType.row.copy(fontWeight = FontWeight.SemiBold, fontSize = BnType.groupTitle.fontSize * 0.94f), color = c.text)</ID>
+    <ID>MaxLineLength:ImportPdfDialog.kt:Text(title.ifEmpty { "PDF" }, style = BnType.body.copy(fontWeight = FontWeight.SemiBold), color = c.text, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:ImportPdfDialog.kt:if (choices.rangeInvalid) "Type pages like 1–3, 7" else "${choices.selected.size} of ${choices.pageCount} selected · tap a page to leave it out"</ID>
+    <ID>MaxLineLength:ImportPdfDialog.kt:if (current != null) NotebookCover(Color(current.coverColor), width = 18.dp, height = 24.dp, showStar = false)</ID>
+    <ID>MaxLineLength:ImportPdfDialog.kt:private</ID>
+    <ID>MaxLineLength:ImportedNotebookTest.kt:ImportedNotebookTest$repository.createImported(ImportedNotebook(id, "Kept", 0, listOf(PageMeta.fromPdf("a".repeat(64) + ".pdf", 0, 1f, 1f))))</ID>
+    <ID>MaxLineLength:ImportedNotebookTest.kt:ImportedNotebookTest$val created = repository.createImported(ImportedNotebook(id, " Scan ", CoverColors.all[1], pages, coverImage = "", folderId = "f"))</ID>
+    <ID>MaxLineLength:ImportedNotebookTest.kt:ImportedNotebookTest$val error = runCatching { repository.createImported(ImportedNotebook(NotebookId.random(), "x", 0, emptyList())) }.exceptionOrNull()</ID>
+    <ID>MaxLineLength:IncomingPdfTest.kt:IncomingPdfTest$assertTrue(!opensMainActivity(Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse("file:///sdcard/a.pdf"), PDF)))</ID>
+    <ID>MaxLineLength:IncomingPdfTest.kt:IncomingPdfTest$return context.packageManager.queryIntentActivities(intent, 0).any { it.activityInfo.name == MainActivity::class.java.name }</ID>
+    <ID>MaxLineLength:IncomingPdfTest.kt:IncomingPdfTest$val replayed = Intent(Intent.ACTION_VIEW).setDataAndType(pdf, PDF).addFlags(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY)</ID>
+    <ID>MaxLineLength:InkCanvasView.kt:InkCanvasView$PageChange(change.added, change.removed.filter { it.brush == me.myraclez.betternotes.core.model.BrushKind.HIGHLIGHTER })</ID>
+    <ID>MaxLineLength:InkCanvasView.kt:InkCanvasView$fun</ID>
+    <ID>MaxLineLength:InkCanvasView.kt:InkCanvasView$if</ID>
+    <ID>MaxLineLength:InkCanvasView.kt:InkCanvasView$if (scale &lt;= fitScale * 1.05f) (width - pageW) / 2f else offsetX.coerceIn(-pageW * 0.75f, width - pageW * 0.25f)</ID>
+    <ID>MaxLineLength:InkCanvasView.kt:InkCanvasView$private fun isTap</ID>
+    <ID>MaxLineLength:InkCanvasView.kt:InkCanvasView$val newScale = (gestureStartScale * span(event) / gestureStartSpan).coerceIn(fitScale * MIN_ZOOM, fitScale * MAX_ZOOM)</ID>
+    <ID>MaxLineLength:InkCanvasView.kt:InkCanvasView.&lt;no name provided&gt;$val record = StrokeConversion.toRecord(page.nextStrokeId(), strokeStyle.brush, strokeStyle.color, stroke)</ID>
+    <ID>MaxLineLength:LibraryFolders.kt:FolderChoice("Documents", depth = 0, selected = current == Folder.TOP_LEVEL) { onMove(Folder.TOP_LEVEL) }</ID>
+    <ID>MaxLineLength:LibraryFolders.kt:Text(folder.name, style = BnType.row, color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))</ID>
+    <ID>MaxLineLength:LibraryFolders.kt:Text(label, style = BnType.body, color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:LibraryFolders.kt:internal</ID>
+    <ID>MaxLineLength:LibraryFoldersTest.kt:LibraryFoldersTest$private val tree = FolderTree(listOf(Folder("school", "School"), Folder("maths", "Maths", "school"), Folder("art", "Art", "school")))</ID>
+    <ID>MaxLineLength:LibraryIndexRepositoryTest.kt:LibraryIndexRepositoryTest$private val request = NewNotebook("Deutsch", CoverColors.all[0], PaperTemplate.RULED, PaperSize.A4, PaperColors.CREAM)</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:Column</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:EmptyState(section, inFolder = currentFolder != Folder.TOP_LEVEL, onCreate = { createOpen = true }, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:LibrarySection</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:LibrarySection.RECENT -&gt; all.filter { !it.isTrashed }.sortedByDescending { it.lastOpenedAtMillis }.take(RECENT_COUNT)</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:MenuPanelItem(if (notebook.favorite) "Remove from favorites" else "Add to favorites", onFavorite, icon = BnIcons.Star)</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:MenuPanelItem(if (trashCount &gt; 0) "Trash ($trashCount)" else "Trash", { pick(LibrarySection.TRASH) }, icon = BnIcons.Trash)</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:NavItem(BnIcons.Folder, "Documents", section == LibrarySection.DOCUMENTS) { onSection(LibrarySection.DOCUMENTS) }</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:NavItem(BnIcons.Trash, if (trashCount &gt; 0) "Trash ($trashCount)" else "Trash", section == LibrarySection.TRASH) { onSection(LibrarySection.TRASH) }</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:PillButton("New", { newOpen = true }, filled = true, leading = BnIcons.Plus, trailing = BnIcons.ChevronDown)</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:PillButton(sortLabel(settings.librarySort), { sortOpen = true }, trailing = BnIcons.ChevronDown)</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:Popup</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:Row</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:Text("BetterNotes", style = BnType.sidebarTitle, color = colors.text, modifier = Modifier.padding(start = 12.dp, bottom = 28.dp))</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:Text(notebook.title, style = BnType.row, color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:Text(section.title, style = BnType.libraryTitle, color = colors.text, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:if (compact) SectionPicker(section, trashCount, onSection = { section = it }, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:message = "It will be removed from this tablet and cannot be restored here. Backups you made earlier still contain it."</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:onFavorite = { menuFor = null; scope.launch { repository.setFavorite(notebook.notebookId, !notebook.favorite) } }</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:onFolder = { newOpen = false; section = LibrarySection.DOCUMENTS; newFolderOpen = true }</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:onOpen = { if (!notebook.isTrashed) onOpen(notebook.notebookId) else menuFor = notebook }</ID>
+    <ID>MaxLineLength:LibraryScreen.kt:private</ID>
+    <ID>MaxLineLength:LibrarySearch.kt:.</ID>
+    <ID>MaxLineLength:LibrarySearch.kt:Text(group.title, Modifier.weight(1f), style = BnType.groupTitle, color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:LibrarySearch.kt:Text(snippet, Modifier.weight(1f), style = BnType.body, color = colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:LibrarySearch.kt:itemsIndexed</ID>
+    <ID>MaxLineLength:LibrarySearchScreenshotTest.kt:LibrarySearchScreenshotTest$compose.waitUntil(timeoutMillis = 5_000) { compose.onAllNodesWithText(value).fetchSemanticsNodes().isNotEmpty() }</ID>
+    <ID>MaxLineLength:LibrarySearchScreenshotTest.kt:LibrarySearchScreenshotTest$repository.createImported(ImportedNotebook(pdfId, "Formelsammlung", CoverColors.all[2], listOf(pdfPage.nextPaperPage(), pdfPage)))</ID>
+    <ID>MaxLineLength:LibrarySearchScreenshotTest.kt:LibrarySearchScreenshotTest$repository.indexPdfText(pdfId, PdfTextKey(asset, 6)) { "In der Mathematik beschreibt die Ableitung die lokale Steigung." }</ID>
+    <ID>MaxLineLength:LibrarySearchScreenshotTest.kt:LibrarySearchScreenshotTest$roborazziOptions = RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f))</ID>
+    <ID>MaxLineLength:LibrarySearchScreenshotTest.kt:LibrarySearchScreenshotTest$val controller = EditorController(id, fixture.repository, fixture.settings, this, PdfiumEngine(), PdfPasswords())</ID>
+    <ID>MaxLineLength:LibrarySearchScreenshotTest.kt:LibrarySearchScreenshotTest$val note = repository.create(NewNotebook("Analysis", CoverColors.all[0], PaperTemplate.RULED, PaperSize.A4, PaperColors.CREAM))</ID>
+    <ID>MaxLineLength:LibrarySearchScreenshotTest.kt:LibrarySearchScreenshotTest$val title = NewNotebook("Mathematik Überblick", CoverColors.all[1], PaperTemplate.RULED, PaperSize.A4, PaperColors.CREAM)</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$BetterNotesRoot(container, coldStart, BuildConfig.VERSION_NAME, pdf, onIncomingPdfTaken = { incomingPdf.value = null })</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:.</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:Choice</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:FlowRow</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:NotebookCover(Color(cover), width = 110.dp, height = 140.dp, label = title.ifBlank { null }, showStar = false)</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:Row</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:Segmented(PaperColors.all, paperColor, label = ::paperColorLabel, onSelect = { paperColor = it })</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:Text("Paper color", style = BnType.label, color = colors.textDim, modifier = Modifier.padding(bottom = 8.dp))</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:Text("Size", style = BnType.label, color = colors.textDim, modifier = Modifier.padding(bottom = 8.dp))</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:Text(templateLabel(t), style = BnType.small, color = colors.textDim, modifier = Modifier.padding(top = 6.dp))</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:Text(templateLabel(t), style = BnType.small, color = colors.textDim, modifier = Modifier.padding(top = 8.dp))</ID>
+    <ID>MaxLineLength:NewNotebookDialog.kt:Text(text, style = BnType.groupTitle.copy(fontSize = BnType.row.fontSize), color = Bn.colors.text, modifier = Modifier.padding(bottom = 14.dp))</ID>
+    <ID>MaxLineLength:NotebookPdfs.kt:NotebookPdfs$if (e.reason == PdfException.Reason.PASSWORD) onLocked(asset) else Log.w(TAG, "Cannot open $asset (${e.reason})", e)</ID>
+    <ID>MaxLineLength:NotebookRepository.kt:NotebookRepository$suspend</ID>
+    <ID>MaxLineLength:NotebookRepository.kt:NotebookRepository$suspend fun readPage: PageContent</ID>
+    <ID>MaxLineLength:NotebookRepository.kt:NotebookRepository$suspend fun rename</ID>
+    <ID>MaxLineLength:NotebookRepository.kt:NotebookRepository$suspend fun setFavorite</ID>
+    <ID>MaxLineLength:NotebookRepository.kt:NotebookRepository$update(id) { meta -&gt; meta.copy(pages = meta.pages.toMutableList().apply { addAll(at.coerceIn(0, size), pages) }) }</ID>
+    <ID>MaxLineLength:NotebookRepository.kt:NotebookRepository$val entries = store.metaStamps().mapNotNull { (id, stamp) -&gt; store.readMeta(NotebookId(id))?.let { it to stamp } }</ID>
+    <ID>MaxLineLength:NotebookRepository.kt:NotebookRepository$val stillPdf = _notebooks.value.flatMap { meta -&gt; meta.pages.filter { it.pdf != null }.map { it.id } }.toSet()</ID>
+    <ID>MaxLineLength:NotebookRepository.kt:NotebookRepository$val texts = copy.pages.map { page -&gt; readPageText(copy.notebookId, page.pageId, store.pageStamp(copy.notebookId, page.pageId)) }</ID>
+    <ID>MaxLineLength:NotebookRepositoryTest.kt:NotebookRepositoryTest$private fun repository</ID>
+    <ID>MaxLineLength:NotebookRepositoryTest.kt:NotebookRepositoryTest$private fun stroke</ID>
+    <ID>MaxLineLength:NotebookRepositoryTest.kt:NotebookRepositoryTest$private val request = NewNotebook("Deutsch", CoverColors.all[0], PaperTemplate.RULED, PaperSize.A4, PaperColors.CREAM)</ID>
+    <ID>MaxLineLength:NotebookSearchPanel.kt:LazyColumn</ID>
+    <ID>MaxLineLength:NotebookSearchPanel.kt:Row</ID>
+    <ID>MaxLineLength:NotebookSearchPanel.kt:Text(stringResource(R.string.notebook_search_page, result.index + 1), style = BnType.label, color = colors.textMuted)</ID>
+    <ID>MaxLineLength:NotebookSearchPanel.kt:if (selectedIndex &gt;= 0 &amp;&amp; list.layoutInfo.visibleItemsInfo.none { it.index == selectedIndex }) list.scrollToItem(selectedIndex)</ID>
+    <ID>MaxLineLength:NotebookSearchPanel.kt:val marked = remember(snippet, colors.link) { markedText(snippet, SearchHit.HIT_START, SearchHit.HIT_END, colors.link) }</ID>
+    <ID>MaxLineLength:NotebookSearchScreenshotTest.kt:NotebookSearchScreenshotTest$BoxWithConstraints</ID>
+    <ID>MaxLineLength:NotebookSearchScreenshotTest.kt:NotebookSearchScreenshotTest$MoreMenu(controller, onDismiss = { moreOpen = false }, onRename = {}, onDeletePage = {}, onSearch = { searchOpen = true })</ID>
+    <ID>MaxLineLength:NotebookSearchScreenshotTest.kt:NotebookSearchScreenshotTest$TabStrip(listOf(TabInfo(notebook.id, notebook.title)), notebook.id, onHome = {}, onSelect = {}, onClose = {})</ID>
+    <ID>MaxLineLength:NotebookSearchScreenshotTest.kt:NotebookSearchScreenshotTest$compose.waitUntil(timeoutMillis = 5_000) { compose.onAllNodesWithText(value).fetchSemanticsNodes().isNotEmpty() }</ID>
+    <ID>MaxLineLength:NotebookSearchScreenshotTest.kt:NotebookSearchScreenshotTest$repository.indexPdfText(id, PdfTextKey(asset, 2)) { "In der Mathematik misst die Ableitung die lokale Steigung." }</ID>
+    <ID>MaxLineLength:NotebookSearchScreenshotTest.kt:NotebookSearchScreenshotTest$val controller = remember { EditorController(notebook.notebookId, repository, settings, scope, PdfiumEngine(), PdfPasswords()) }</ID>
+    <ID>MaxLineLength:NotebookSearchScreenshotTest.kt:NotebookSearchScreenshotTest$val pages = listOf(PageMeta("first"), PageMeta("notes"), PageMeta("third"), PageMeta.fromPdf(asset, 2, 595f, 842f))</ID>
+    <ID>MaxLineLength:NotebookSearchScreenshotTest.kt:NotebookSearchScreenshotTest$val textBox = TextBox(1, 58f, 96f, 490f, 40f, "Mathematik beschreibt Veränderung.", PenColors.BLACK, fontSize = 28f)</ID>
+    <ID>MaxLineLength:NotebookStore.kt:NotebookStore$fun pageLog</ID>
+    <ID>MaxLineLength:NotebookStore.kt:NotebookStore$private</ID>
+    <ID>MaxLineLength:NotebookStore.kt:NotebookStore$private fun pdfTextFile</ID>
+    <ID>MaxLineLength:PageContentTest.kt:PageContentTest$val page = PageContent.replay(listOf(PageLogEntry(added = listOf(line(1, 0f, 10f, 0f), line(2, 100f, 110f, 100f)))))</ID>
+    <ID>MaxLineLength:PageContentTest.kt:PageContentTest$val page = PageContent.replay(listOf(PageLogEntry(added = listOf(line(1, 0f, 1f, 0f), line(2, 0f, 1f, 5f))), PageLogEntry(removedIds = longArrayOf(1))))</ID>
+    <ID>MaxLineLength:PageContentTest.kt:PageContentTest$val page = PageContent.replay(listOf(PageLogEntry(added = listOf(line(5, 0f, 1f, 0f))), PageLogEntry(removedIds = longArrayOf(5))))</ID>
+    <ID>MaxLineLength:PageLayerView.kt:PageLayerView$Bounds(selectionBoundsPage.left, selectionBoundsPage.top, selectionBoundsPage.right, selectionBoundsPage.bottom)</ID>
+    <ID>MaxLineLength:PageLayerView.kt:PageLayerView$canvas.drawRect(pageRect.left + 1 * d, pageRect.top + 2 * d, pageRect.right + 1 * d, pageRect.bottom + 3 * d, shadowPaint)</ID>
+    <ID>MaxLineLength:PageLayerView.kt:PageLayerView$if (after.isEmpty) selectionBoundsPage.setEmpty() else selectionBoundsPage.set(after.left, after.top, after.right, after.bottom)</ID>
+    <ID>MaxLineLength:PageLayerView.kt:PageLayerView$val perScreen = (ceil(width / TileGrid.SIZE.toFloat()).toInt() + 2) * (ceil(height / TileGrid.SIZE.toFloat()).toInt() + 2)</ID>
+    <ID>MaxLineLength:PageThumbnailRenderer.kt:PageThumbnailRenderer$*</ID>
+    <ID>MaxLineLength:PageThumbnails.kt:PageThumbnails$val rendered = renderer.render(page, content.strokes, content.texts, content.images, imageSource, widthPx, pdfSource)</ID>
+    <ID>MaxLineLength:PageThumbnails.kt:PageThumbnails$withContext(lane) { renderer.render(page, live.strokes, live.texts, live.images, imageSource, widthPx, pdfSource) }</ID>
+    <ID>MaxLineLength:PageThumbnails.kt:PageThumbnails.Companion$fun</ID>
+    <ID>MaxLineLength:PdfImportFlow.kt:Box</ID>
+    <ID>MaxLineLength:PdfImportFlow.kt:PdfImportState$val notebook = importer.createNotebook(pdf, pages, choices.title, choices.cover, choices.folderId, choices.keepLinks)</ID>
+    <ID>MaxLineLength:PdfImportFlow.kt:PdfImportState$val updated = importer.addToNotebook(pdf, pages, id, at, choices.keepLinks) ?: return Step.Problem(PdfException.Reason.OTHER)</ID>
+    <ID>MaxLineLength:PdfImportFlow.kt:PdfImportState(importer, repository, scope, context.contentResolver, onDone = { id, page -&gt; currentOnDone(id, page) })</ID>
+    <ID>MaxLineLength:PdfImportFlow.kt:fun</ID>
+    <ID>MaxLineLength:PdfImportFlow.kt:message = "“${step.pending.title.ifEmpty { "This PDF" }}” is protected. BetterNotes keeps the password only until the app closes."</ID>
+    <ID>MaxLineLength:PdfImporter.kt:PdfImporter$if (e.reason == PdfException.Reason.PASSWORD) return OpenOutcome.NeedsPassword(pending, wrongPassword = password != null)</ID>
+    <ID>MaxLineLength:PdfImporter.kt:PdfImporter$suspend</ID>
+    <ID>MaxLineLength:PdfImporter.kt:PdfImporter$suspend fun retry: OpenOutcome</ID>
+    <ID>MaxLineLength:PdfImporterTest.kt:PdfImporterTest$assertArrayEquals("the PDF is copied unchanged", pdfBytes, repository.assetFile(notebook.notebookId, asset).readBytes())</ID>
+    <ID>MaxLineLength:PdfImporterTest.kt:PdfImporterTest$private suspend</ID>
+    <ID>MaxLineLength:PdfImporterTest.kt:PdfImporterTest$private suspend fun PdfImporter.opened</ID>
+    <ID>MaxLineLength:PdfImporterTest.kt:PdfImporterTest$return PdfImporter(repository, engine, passwords, dispatcher, renderCover = { _, page -&gt; coverPages += page; coverPng })</ID>
+    <ID>MaxLineLength:PdfImporterTest.kt:PdfImporterTest$val created = importer.createNotebook(importer.opened(), listOf(0, 1), "x", PdfImporter.Cover.FirstPage, keepLinks = false)</ID>
+    <ID>MaxLineLength:PdfImporterTest.kt:PdfImporterTest$val notebook = importer.createNotebook(pdf, pages = listOf(2, 1), title = "Analyse", cover = PdfImporter.Cover.FirstPage, folderId = "f1")</ID>
+    <ID>MaxLineLength:PdfImporterTest.kt:PdfImporterTest$val page = importer.createNotebook(importer.opened(), listOf(0), "x", PdfImporter.Cover.FirstPage).pages.single()</ID>
+    <ID>MaxLineLength:PdfImporterTest.kt:PdfImporterTest.FakeEngine$if (this.password != null &amp;&amp; password != this.password) throw PdfException(PdfException.Reason.PASSWORD, "locked")</ID>
+    <ID>MaxLineLength:PdfImporterTest.kt:PdfImporterTest.FakeEngine.&lt;no name provided&gt;$override suspend fun render</ID>
+    <ID>MaxLineLength:PdfNavigationTest.kt:PdfNavigationTest$analysis to listOf(PdfOutlineEntry("Limits", 0, 0), PdfOutlineEntry("Proofs", 1, 1), PdfOutlineEntry("Series", 0, 2), PdfOutlineEntry("Web", 0, null))</ID>
+    <ID>MaxLineLength:PdfNavigationTest.kt:PdfNavigationTest$for</ID>
+    <ID>MaxLineLength:PdfNavigationTest.kt:PdfNavigationTest$private</ID>
+    <ID>MaxLineLength:PdfNavigationTest.kt:PdfNavigationTest$private fun pdf</ID>
+    <ID>MaxLineLength:PdfNavigationTest.kt:PdfNavigationTest$rows = listOf(OutlineRow("Limits", 0, 1), OutlineRow("Proofs", 1, null), OutlineRow("Series", 0, 2), OutlineRow("Web", 0, null))</ID>
+    <ID>MaxLineLength:PdfPageTest.kt:PdfPageTest$PageMeta(id = "p1", template = PaperTemplate.GRID, width = 612f, height = 792f, paperColor = PaperColors.WHITE)</ID>
+    <ID>MaxLineLength:PdfPageTest.kt:PdfPageTest$assertEquals(PdfBackground(asset, 0), ProtoCodec.decodeNotebookMeta(ProtoCodec.encode(paperNotebook.copy(pages = listOf(page)))).pages.single().pdf)</ID>
+    <ID>MaxLineLength:PdfPageTest.kt:PdfPageTest$private fun bytes</ID>
+    <ID>MaxLineLength:PdfPageTest.kt:PdfPageTest$val decoded = ProtoCodec.decodeNotebookMeta(ProtoCodec.encode(paperNotebook.copy(pages = listOf(kept, off)))).pages</ID>
+    <ID>MaxLineLength:PdfSource.kt:PdfPainter$fun</ID>
+    <ID>MaxLineLength:PdfTextIndexerTest.kt:PdfTextIndexerTest$assertEquals(setOf(damagedAsset), repository.pendingPdfText().getValue(notebook.notebookId).map { it.asset }.toSet())</ID>
+    <ID>MaxLineLength:PdfTextIndexerTest.kt:PdfTextIndexerTest$val notebook = repository.createImported(ImportedNotebook(NotebookId.random(), "PDF", 0, listOf(damaged, first, second, protected)))</ID>
+    <ID>MaxLineLength:PdfTextIndexerTest.kt:PdfTextIndexerTest$val repository = NotebookRepository(NotebookStore(temp.root), StandardTestDispatcher(testScheduler), index, index)</ID>
+    <ID>MaxLineLength:PdfiumEngine.kt:PdfiumEngine.PdfiumDocument$throw PdfException(PdfException.reasonFor(code), "Cannot draw page ${pageIndex + 1} (PDFium error $code)")</ID>
+    <ID>MaxLineLength:PdfiumEngine.kt:PdfiumEngine.PdfiumDocument$throw PdfException(PdfException.reasonFor(code), "Cannot read page ${pageIndex + 1} (PDFium error $code)")</ID>
+    <ID>MaxLineLength:PdfiumEngineDeviceTest.kt:PdfiumEngineDeviceTest$listOf(PdfOutlineEntry("Start", 0, 0), PdfOutlineEntry("Child", 1, 1), PdfOutlineEntry("Turned page", 0, 1))</ID>
+    <ID>MaxLineLength:PdfiumEngineTest.kt:PdfiumEngineTest$assertEquals(listOf(Bounds(20f, 30f, 70f, 40f), Bounds(80f, 30f, 110f, 40f)), document.textHighlights(1, "ub strass"))</ID>
+    <ID>MaxLineLength:PdfiumEngineTest.kt:PdfiumEngineTest$for</ID>
+    <ID>MaxLineLength:PdfiumEngineTest.kt:PdfiumEngineTest.FakeCalls$override</ID>
+    <ID>MaxLineLength:PdfiumNative.kt:PdfiumNative$private external fun nativeTextRectangles: FloatArray</ID>
+    <ID>MaxLineLength:PhoneScreenshotTest.kt:PhoneScreenshotTest$BnTheme { ImportPdfDialog("Orwell_1984_Analyse.pdf", 3_250_000, FakePdf(24), FakePdf.choices(), onConfirm = {}, onCancel = {}) }</ID>
+    <ID>MaxLineLength:PhoneScreenshotTest.kt:PhoneScreenshotTest$EditorToolbar(controller, pagesOpen = false, onTogglePages = {}, onAddPage = {}, onAddPageLong = {}, onMore = {})</ID>
+    <ID>MaxLineLength:PhoneScreenshotTest.kt:PhoneScreenshotTest$Image(painterResource(R.drawable.ic_launcher_background), null, layers, contentScale = ContentScale.FillBounds)</ID>
+    <ID>MaxLineLength:PhoneScreenshotTest.kt:PhoneScreenshotTest$Image(painterResource(R.drawable.ic_launcher_foreground), null, layers, contentScale = ContentScale.FillBounds)</ID>
+    <ID>MaxLineLength:PhoneScreenshotTest.kt:PhoneScreenshotTest$compose.waitUntil(timeoutMillis = 5_000) { compose.onAllNodesWithText("Introduction").fetchSemanticsNodes().isNotEmpty() }</ID>
+    <ID>MaxLineLength:PhoneScreenshotTest.kt:PhoneScreenshotTest$notebooks.create(NewNotebook(title, CoverColors.all[index % CoverColors.all.size], PaperTemplate.RULED, PaperSize.A4, PaperColors.CREAM))</ID>
+    <ID>MaxLineLength:PhoneScreenshotTest.kt:PhoneScreenshotTest$notebooks.createImported(me.myraclez.betternotes.core.storage.ImportedNotebook(id, "Orwell 1984 Analyse", CoverColors.all[0], pages))</ID>
+    <ID>MaxLineLength:PhoneScreenshotTest.kt:PhoneScreenshotTest$private val titles = listOf("Vocabeln", "Physik", "Ethik", "Latein", "Random", "Schulplaner", "Mathe", "Musik", "Deutsch")</ID>
+    <ID>MaxLineLength:PhoneScreenshotTest.kt:PhoneScreenshotTest$val controller = remember { EditorController(id, notebooks, settings, scope, PdfiumEngine(), PdfPasswords()) }</ID>
+    <ID>MaxLineLength:PhoneScreenshotTest.kt:PhoneScreenshotTest$val pages = FakePdf.choices().selected.sorted().map { me.myraclez.betternotes.core.model.PageMeta.fromPdf(pdf, it, 595f, 842f) }</ID>
+    <ID>MaxLineLength:ProtoCodecTest.kt:ProtoCodecTest$pages = listOf(PageMeta(id = "p1"), PageMeta(id = "p2", template = PaperTemplate.GRID, paperColor = PaperColors.WHITE))</ID>
+    <ID>MaxLineLength:ProtoCodecTest.kt:ProtoCodecTest$val box = TextBox(id = 5, x = 10f, y = 20f, width = 200f, height = 38.5f, text = "Grüße\nzwei Zeilen", color = 0xFFE5322D.toInt(), fontSize = 18f)</ID>
+    <ID>MaxLineLength:ProtoCodecTest.kt:ProtoCodecTest$val decoded = ProtoCodec.decodePageLogEntry(ProtoCodec.encode(PageLogEntry(added = listOf(stroke)))).added.single()</ID>
+    <ID>MaxLineLength:ProtoCodecTest.kt:ProtoCodecTest$val entry = PageLogEntry(added = listOf(line(1, 0f, 100f, 50f), line(2, 10f, 20f, 30f)), removedIds = longArrayOf(7, 9), atMillis = 1234)</ID>
+    <ID>MaxLineLength:ProtoCodecTest.kt:ProtoCodecTest$val entry = PageLogEntry(added = listOf(line(3, 0f, 100f, 50f, points = 3)), removedIds = longArrayOf(1, 2), atMillis = 1_700_000_000_000)</ID>
+    <ID>MaxLineLength:ProtoCodecTest.kt:ProtoCodecTest$val stroke = StrokeRecord(1, BrushKind.HIGHLIGHTER, PenColors.HIGHLIGHT_YELLOW, 12f, floatArrayOf(1f, 2f), floatArrayOf(3f, 4f), intArrayOf(0, 5))</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:LibraryIndexDatabase$@Database(entities = [NotebookRow::class, SearchRow::class, SearchPageRow::class, SearchPdfPageRow::class], version = 3, exportSchema = false)</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:RoomLibraryIndex$override fun pageStamps: Map&lt;String, String&gt;</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:RoomLibraryIndex$override fun pdfPageStamps: Map&lt;String, String&gt;</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:RoomLibraryIndex$override fun put</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:RoomLibraryIndex$override fun removePdfPages</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:RoomLibraryIndex$pages.filter { it.text.isNotBlank() }.map { SearchRow(notebookId = notebookId, pageId = it.pageId, source = SearchSource.PDF.code, text = it.text) }</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:RoomLibraryIndex$pages.filter { it.text.isNotBlank() }.map { SearchRow(notebookId = notebookId, pageId = it.pageId, source = SearchSource.TEXT.code, text = it.text) }</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:RoomLibraryIndex$private fun titleRow</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:RoomLibraryIndex$return</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:RoomLibraryIndex$searchDao.search(match, SearchHit.HIT_START.toString(), SearchHit.HIT_END.toString(), limit).mapNotNull(SearchHitRow::asHit)</ID>
+    <ID>MaxLineLength:RoomLibraryIndex.kt:SearchDao$abstract</ID>
+    <ID>MaxLineLength:RoomLibraryIndexTest.kt:RoomLibraryIndexTest$index.database().notebooks().upsert(NotebookRow("notebook-2", "Broken", "", 0, 0, false, "2", byteArrayOf(0x0a, 0x7f)))</ID>
+    <ID>MaxLineLength:RoomSearchIndexTest.kt:RoomSearchIndexTest$(1..1_000).forEach { n -&gt; index.putPageTexts("n$n", listOf(PageText("n$n-p1", "Seite $n über Mathematik und Physik", "1"))) }</ID>
+    <ID>MaxLineLength:RoomSearchIndexTest.kt:RoomSearchIndexTest$index.putPageTexts("n1", listOf(PageText("n1-p1", "Integral und Ableitung", "1"), PageText("n1-p2", "Vektoren", "1")))</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$BnTheme { ImportPdfDialog("Orwell_1984_Analyse.pdf", 3_250_000, FakePdf(24), choices, onConfirm = {}, onCancel = {}) }</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$EditorToolbar(controller, pagesOpen = false, onTogglePages = {}, onAddPage = {}, onAddPageLong = {}, onMore = {})</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$LibraryScreen(notebooks, settings, AppSettings(), CoverImages(notebooks, Dispatchers.IO), onImportPdf = {}, tabStrip = tabs(), onOpen = {}, onSettings = {})</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$LibraryScreen(notebooks, settings, AppSettings(), covers, onImportPdf = {}, tabStrip = tabs(), onOpen = {}, onSettings = {})</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$androidx.compose.runtime.LaunchedEffect(Unit) { controller.selectTool(me.myraclez.betternotes.core.model.Tool.PEN) }</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$compose.waitUntil(timeoutMillis = 5_000) { compose.onAllNodesWithText("Introduction").fetchSemanticsNodes().isNotEmpty() }</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$for (line in 0 until 16) canvas.drawRect(32f, 90f + line * 20f, if (line % 5 == 4) 180f else 288f, 96f + line * 20f, ink)</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$notebooks.create(NewNotebook("Physik", CoverColors.all[3], PaperTemplate.RULED, PaperSize.A4, PaperColors.CREAM))</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$notebooks.create(NewNotebook(title, CoverColors.all[index % CoverColors.all.size], PaperTemplate.RULED, PaperSize.A4, PaperColors.CREAM))</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$tabs = listOf(TabInfo("1", "Latein"), TabInfo("2", "Deutsch"), TabInfo("3", "Schulplaner_2026-2027"))</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$val choices = FakePdf.choices(PdfImportTarget.AddTo(deutsch.notebookId, currentPage = 3), notebooks.notebooks.value)</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$val controller = androidx.compose.runtime.remember { EditorController(id, notebooks, settings, scope, PdfiumEngine(), PdfPasswords()) }</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$val controller = androidx.compose.runtime.remember { EditorController(id, notebooks, settings, scope, engine, PdfPasswords()) }</ID>
+    <ID>MaxLineLength:ScreenshotTest.kt:ScreenshotTest$val imported = notebooks.createImported(ImportedNotebook(id, "Lecture 3", CoverColors.all[0], listOf(page), coverImage = cover))</ID>
+    <ID>MaxLineLength:SearchHighlightOverlay.kt:drawRect(color, pageOrigin + Offset(rect.left * zoom, rect.top * zoom), Size(rect.width * zoom, rect.height * zoom))</ID>
+    <ID>MaxLineLength:SearchRepositoryTest.kt:SearchRepositoryTest$NotebookRepository(store, StandardTestDispatcher(testScheduler), index, index, background, onPdfPagesAdded) { 1_000L }</ID>
+    <ID>MaxLineLength:SearchRepositoryTest.kt:SearchRepositoryTest$assertEquals(setOf(notebook.id to second.value, copy.id to copy.pages[1].id), repository.found("zweite").toSet())</ID>
+    <ID>MaxLineLength:SearchRepositoryTest.kt:SearchRepositoryTest$assertEquals(store.pageStamp(notebook.notebookId, notebook.firstPage), index.pageStamps()[notebook.firstPage.value])</ID>
+    <ID>MaxLineLength:SearchRepositoryTest.kt:SearchRepositoryTest$private</ID>
+    <ID>MaxLineLength:SearchRepositoryTest.kt:SearchRepositoryTest$private fun text</ID>
+    <ID>MaxLineLength:SearchRepositoryTest.kt:SearchRepositoryTest$repository.appendToPage(notebook.notebookId, notebook.firstPage, PageLogEntry(added = listOf(StrokeRecord(1, BrushKind.FOUNTAIN_PEN, 0, 2f, floatArrayOf(0f, 1f), floatArrayOf(0f, 1f), intArrayOf(0, 1)))))</ID>
+    <ID>MaxLineLength:SearchRepositoryTest.kt:SearchRepositoryTest$val withSecond = repository.addPage(notebook.notebookId, 1, notebook.pages.first().nextPaperPage()) ?: error("no notebook")</ID>
+    <ID>MaxLineLength:SearchTextTest.kt:SearchTextTest$listOf(PageLogEntry(addedTexts = listOf(text(1, y = 300f, "Ende"), text(2, y = 40f, "Anfang"), text(3, y = 120f, "Mitte"))))</ID>
+    <ID>MaxLineLength:SearchTextTest.kt:SearchTextTest$private fun text</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:BnSwitch(settings.eraseHighlighterOnly, { on -&gt; update { it.copy(eraseHighlighterOnly = on) } }, "Erase highlighter only")</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:BnSwitch(settings.stylusButtonErases, { on -&gt; update { it.copy(stylusButtonErases = on) } }, "Stylus button erases")</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:ColorChoices(ThemeColors.accentChoices, settings.accentColor) { color -&gt; update { it.copy(accentColor = color) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:ColorChoices(ThemeColors.primaryChoices, settings.primaryColor) { color -&gt; update { it.copy(primaryColor = color) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Row</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Segmented</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Segmented(PaperSize.entries, settings.paperSize, label = { it.label }, onSelect = { s -&gt; update { it.copy(defaultPaperSize = s.name) } })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:SettingsPage.entries.forEach { entry -&gt; NavRow(iconFor(entry), entry.title, active = false) { page = entry } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:SettingsRow</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:SettingsRow("Privacy", subtitle = "Local-first. No account, no analytics, no telemetry. Your notes never leave this tablet unless you export or back them up.") {}</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Text("Settings", style = BnType.settingsTitle, color = colors.text, modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 20.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Text("Settings", style = BnType.sidebarTitle, color = colors.text, modifier = Modifier.padding(start = 12.dp, top = 12.dp, bottom = 20.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Text(current.title, style = BnType.settingsTitle, color = colors.text, modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 20.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Text(page.title, style = BnType.settingsTitle, color = colors.text, modifier = Modifier.padding(bottom = 28.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:fun</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:private</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:subtitle = "Encrypted snapshots to Google Drive or a folder you pick. Backups never sync back on their own."</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:subtitle = "Opens with Ctrl+Alt+Right Shift and uses your own OpenAI account. Nothing is sent until you press Send."</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:val update: ((AppSettings) -&gt; AppSettings) -&gt; Unit = { change -&gt; scope.launch { settingsRepository.update(change) } }</ID>
+    <ID>MaxLineLength:ShapeRecognizerTest.kt:ShapeRecognizerTest$assertNull(recognize(drawn(0f to 0f, 30f to 40f, 10f to 50f, 50f to 0f, 60f to 45f, 40f to 30f, 80f to 10f, 5f to 5f)))</ID>
+    <ID>MaxLineLength:ShapeRecognizerTest.kt:ShapeRecognizerTest$private</ID>
+    <ID>MaxLineLength:ShapeRecognizerTest.kt:ShapeRecognizerTest$val shape = recognize(drawn(60f to 20f, 120f to 21f, 119f to 90f, 21f to 88f, 20f to 22f, 75f to 21f)) as Shape.Polygon</ID>
+    <ID>MaxLineLength:ShapeStrokesTest.kt:ShapeStrokesTest$val stroke = build(Shape.Polygon(floatArrayOf(0f, 50f, 50f, 0f), floatArrayOf(0f, 0f, 30f, 30f)), pressure = 0.6f)</ID>
+    <ID>MaxLineLength:Shapes.kt:ShapeStrokes$is Shape.Line -&gt; points.path(floatArrayOf(shape.x1, shape.x2), floatArrayOf(shape.y1, shape.y2), closed = false, corners = false)</ID>
+    <ID>MaxLineLength:Stroke.kt:Bounds$!isEmpty &amp;&amp; !other.isEmpty &amp;&amp; left &lt;= other.right &amp;&amp; other.left &lt;= right &amp;&amp; top &lt;= other.bottom &amp;&amp; other.top &lt;= bottom</ID>
+    <ID>MaxLineLength:Stroke.kt:Bounds$else -&gt; Bounds(minOf(left, other.left), minOf(top, other.top), maxOf(right, other.right), maxOf(bottom, other.bottom))</ID>
+    <ID>MaxLineLength:TabStrip.kt:BnIcon(BnIcons.Close, if (inLibrary) c.textQuiet else Color.White.copy(alpha = 0.6f), size = 13.dp)</ID>
+    <ID>MaxLineLength:TabStrip.kt:Row</ID>
+    <ID>MaxLineLength:TextBoxTest.kt:TextBoxTest$page.apply(PageChange(emptyList(), emptyList(), addedTexts = listOf(before.copy(text = "Neu")), removedTexts = listOf(before)), 0)</ID>
+    <ID>MaxLineLength:TextBoxTest.kt:TextBoxTest$val edit = PageChange(emptyList(), emptyList(), addedTexts = listOf(before.moved(5f, 5f)), removedTexts = listOf(before))</ID>
+    <ID>MaxLineLength:TextBoxTest.kt:TextBoxTest$val page = PageContent.replay(listOf(PageLogEntry(added = listOf(line(1, 0f, 10f, 0f)), addedTexts = listOf(box(4)))))</ID>
+    <ID>MaxLineLength:TextBoxTest.kt:TextBoxTest$val page = PageContent.replay(listOf(PageLogEntry(addedTexts = listOf(box(1)), added = listOf(line(2, 0f, 1f, 0f)))))</ID>
+    <ID>MaxLineLength:TextBoxTest.kt:TextBoxTest$val page = PageContent.replay(listOf(PageLogEntry(addedTexts = listOf(box(1, text = "unten"), box(2, x = 50f, text = "oben")))))</ID>
+    <ID>MaxLineLength:TextPainter.kt:TextPainter$add(Bounds(box.x + bounds.left, box.y + bounds.top, box.x + bounds.right, box.y + bounds.bottom))</ID>
+    <ID>MaxLineLength:TextPainter.kt:TextPainter$lineClip.addRect(0f, layout.getLineTop(line).toFloat(), layout.width.toFloat(), layout.getLineBottom(line).toFloat(), Path.Direction.CW)</ID>
+    <ID>MaxLineLength:TileRendering.kt:TileRenderer$/** Draws one tile: the PDF page or the paper and pattern inside the page, then every picture, stroke and text box touching the tile. */</ID>
+    <ID>MaxLineLength:TileRendering.kt:TileRenderer$val pdfDrawn = pdf.draw(canvas, job.page, job.pdfSource, TileGrid.SIZE, TileGrid.SIZE, left, top, grid.levelScale)</ID>
+    <ID>MaxLineLength:Tools.kt:PenColors$val highlighter: List&lt;Int&gt; = listOf(HIGHLIGHT_YELLOW, 0xFF8CE07A.toInt(), 0xFF7FC8F8.toInt(), 0xFFF79AC0.toInt(), 0xFFFFB36B.toInt())</ID>
+    <ID>MaxLineLength:Undo.kt:PageChange.Companion$fun</ID>
+    <ID>ReturnCount:CoverImages.kt:CoverImages$suspend fun load: ImageBitmap?</ID>
+    <ID>ReturnCount:EditorController.kt:EditorController$override fun onPageTap</ID>
+    <ID>ReturnCount:EditorController.kt:EditorController$override fun onToolTap</ID>
+    <ID>ReturnCount:EditorController.kt:EditorController$private fun commit</ID>
+    <ID>ReturnCount:EditorController.kt:EditorController$private fun maybeCompactCurrentPage</ID>
+    <ID>ReturnCount:EditorController.kt:EditorController$suspend fun deleteCurrentPage</ID>
+    <ID>ReturnCount:EditorController.kt:EditorController$suspend fun goToPage</ID>
+    <ID>ReturnCount:EditorController.kt:EditorController$suspend fun insertImage</ID>
+    <ID>ReturnCount:EditorScreen.kt:private fun handleShortcut: Boolean</ID>
+    <ID>ReturnCount:Eraser.kt:StrokeHitTest$fun touchesSegment: Boolean</ID>
+    <ID>ReturnCount:Folder.kt:FolderTree$private fun shownParent: String</ID>
+    <ID>ReturnCount:ImportPdfDialog.kt:PdfPageThumbnails$suspend fun load: ImageBitmap?</ID>
+    <ID>ReturnCount:InkCanvasView.kt:InkCanvasView$private fun onMove</ID>
+    <ID>ReturnCount:InkCanvasView.kt:InkCanvasView$private fun snapToShape: Boolean</ID>
+    <ID>ReturnCount:NotebookImages.kt:NotebookImages$override fun bitmap: Bitmap?</ID>
+    <ID>ReturnCount:NotebookImages.kt:NotebookImages$override fun cached: Bitmap?</ID>
+    <ID>ReturnCount:NotebookPdfs.kt:NotebookPdfs$suspend fun links: List&lt;PdfLink&gt;</ID>
+    <ID>ReturnCount:NotebookPdfs.kt:NotebookPdfs$suspend fun textHighlights: List&lt;Bounds&gt;</ID>
+    <ID>ReturnCount:NotebookPdfs.kt:NotebookPdfs$suspend fun unlock: Boolean</ID>
+    <ID>ReturnCount:OpenPageCache.kt:OpenPageCache$fun get: Long</ID>
+    <ID>ReturnCount:PageRanges.kt:PageRanges$fun parse: Set&lt;Int&gt;?</ID>
+    <ID>ReturnCount:PdfImportFlow.kt:PdfImportState$private suspend fun finish: Step</ID>
+    <ID>ReturnCount:PdfImporter.kt:PdfImporter$private suspend fun copyAndOpen: OpenOutcome</ID>
+    <ID>ReturnCount:PdfImporter.kt:PdfImporter$private suspend fun openStaged: OpenOutcome</ID>
+    <ID>ReturnCount:PdfSource.kt:PdfPainter$fun draw: Boolean</ID>
+    <ID>ReturnCount:Shapes.kt:ShapeRecognizer$fun recognize: Shape?</ID>
+    <ID>ReturnCount:Shapes.kt:ShapeRecognizer$private fun ellipse: Shape?</ID>
+    <ID>ReturnCount:Shapes.kt:ShapeRecognizer$private fun polygon: Shape?</ID>
+    <ID>StringShouldBeRawString:FixturePdfs.kt:FixturePdfs$"%PDF-1.7\nthis is not a PDF body\n%%EOF\n"</ID>
+    <ID>StringShouldBeRawString:FixturePdfs.kt:FixturePdfs$"BT /F1 12 Tf 20 200 Td (\\334bung auf der Stra\\337e) Tj ET\n"</ID>
+    <ID>StringShouldBeRawString:FixturePdfs.kt:FixturePdfs$"trailer\n&lt;&lt; /Size ${objects.size + 1} /Root 1 0 R$trailerExtra &gt;&gt;\nstartxref\n$xref\n%%EOF\n"</ID>
+    <ID>StringShouldBeRawString:FixturePdfs.kt:FixturePdfs$"xref\n0 ${objects.size + 1}\n0000000000 65535 f \n"</ID>
+    <ID>StringShouldBeRawString:HandwritingEvaluationTest.kt:HandwritingEvaluationTest$"$id\t$corpus\trendered/$id.png\t$text"</ID>
+    <ID>StringShouldBeRawString:HandwritingEvaluationTest.kt:HandwritingEvaluationTest$"id\tcorpus\timage\ttext"</ID>
+    <ID>ThrowsCount:PdfImporterTest.kt:PdfImporterTest.FakeEngine$override suspend fun open: PdfDocument</ID>
+    <ID>TooGenericExceptionCaught:AppContainer.kt:AppContainer$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PageLayerView.kt:PageLayerView$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:ProtoCodec.kt:ProtoCodec$e: RuntimeException</ID>
+    <ID>TooManyFunctions:BnComponents.kt:me.myraclez.betternotes.design.BnComponents.kt</ID>
+    <ID>TooManyFunctions:EditorController.kt:EditorController : Listener</ID>
+    <ID>TooManyFunctions:EditorPanels.kt:me.myraclez.betternotes.editor.EditorPanels.kt</ID>
+    <ID>TooManyFunctions:InkCanvasView.kt:InkCanvasView : FrameLayout</ID>
+    <ID>TooManyFunctions:LibraryScreen.kt:me.myraclez.betternotes.library.LibraryScreen.kt</ID>
+    <ID>TooManyFunctions:NotebookRepository.kt:NotebookRepository</ID>
+    <ID>TooManyFunctions:NotebookStore.kt:NotebookStore</ID>
+    <ID>TooManyFunctions:PageLayerView.kt:PageLayerView : View</ID>
+    <ID>TooManyFunctions:PdfImportFlow.kt:PdfImportState</ID>
+    <ID>TooManyFunctions:PdfImporter.kt:PdfImporter</ID>
+    <ID>TooManyFunctions:PdfiumNative.kt:PdfiumCalls</ID>
+    <ID>TooManyFunctions:PdfiumNative.kt:PdfiumNative : PdfiumCalls</ID>
+    <ID>TooManyFunctions:RoomLibraryIndex.kt:NotebookIndexDao</ID>
+    <ID>TooManyFunctions:RoomLibraryIndex.kt:RoomLibraryIndex : LibraryIndexSearchIndex</ID>
+    <ID>TooManyFunctions:RoomLibraryIndex.kt:SearchDao</ID>
+    <ID>TooManyFunctions:SettingsScreen.kt:me.myraclez.betternotes.settings.SettingsScreen.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

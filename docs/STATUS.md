@@ -14,7 +14,8 @@ What changed and when is in `docs/log/`: one file per change, so pull requests d
 - **Task in progress:** none open in code. Device checks still open: M1-T11 (text), M1-T12 (pictures), M1-T13
   (shapes), M1-T14 (folders), M1-T15 (library index), and M2-T5 to M2-T7, M2-T10 and M2-T12 (see "Next step").
 - **Main branch builds:** yes. `./gradlew check`, `./gradlew :app:verifyRoborazziDebug` and
-  `./gradlew assembleRelease` pass. The unsigned arm64 release APK is about 11.7 MB (R8 on, PDFium included).
+  `./gradlew assembleRelease` pass. `check` includes ktlint and Detekt (decision 0018). The unsigned arm64 release APK
+  is about 11.7 MB (R8 on, PDFium included).
   Device timing and the native PDFium test run for the search work are still open.
 - **What works (verified by tests):** notebook storage and page logs, crash-tail recovery, undo/redo model,
   eraser and lasso hit testing, selection kept on the page, thumbnail cache files, settings, PDF import with links
@@ -66,8 +67,6 @@ device are marked `needs device`. What is waiting for a device:
    and misses across the candidates from decision 0015 before choosing an engine for M2-T13b.
 6. **M2-T15:** run the 1,000-notebook workload from M2-T15a on the reference tablet and record the time to first
    results against the 150 ms target. The host test now measures the repository query over 11,996 pages.
-
-Without a device: M0-T3b (ktlint, detekt) is independent.
 
 ## Known problems / open questions
 

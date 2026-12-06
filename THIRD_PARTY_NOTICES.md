@@ -26,6 +26,8 @@ These notices are available offline in the app under **Settings → About → Op
 | JUnit 4 | EPL-1.0 |
 | AndroidX Test | Apache-2.0 |
 | Android Gradle Plugin, Gradle wrapper | Apache-2.0 |
+| ktlint | MIT |
+| Detekt | Apache-2.0 |
 
 ## Not in the repository
 

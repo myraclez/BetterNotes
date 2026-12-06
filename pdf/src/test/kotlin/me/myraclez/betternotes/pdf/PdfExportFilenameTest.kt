@@ -1,8 +1,8 @@
 package me.myraclez.betternotes.pdf
 
-import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.time.LocalDate
 
 class PdfExportFilenameTest {
     private val date = LocalDate.of(2026, 11, 27)

@@ -297,7 +297,8 @@ class EditorController(
         when (val target = link.target) {
             is PdfLink.Target.Page -> {
                 // A page left out at import has nowhere to go; the tap does nothing.
-                val index = findNotebookPdfPage(meta?.pages.orEmpty(), pdf.asset, target.index, from = pageIndex) ?: return
+                val index =
+                    findNotebookPdfPage(meta?.pages.orEmpty(), pdf.asset, target.index, from = pageIndex) ?: return
                 scope.launch { goToPage(index) }
             }
 

@@ -1,0 +1,4 @@
+naming:
+  FunctionNaming:
+    # Compose UI functions use PascalCase in Kotlin.
+    ignoreAnnotated: ['Composable']

@@ -24,7 +24,8 @@ data class PdfExportPageLayout(
 /**
  * Plans pages in notebook order. A null selection exports every page. Selection indexes are zero-based.
  * A4 and Letter match the source orientation and center the largest fit without cropping or stretching.
- * @throws IllegalArgumentException if the selection is empty or out of bounds, or a selected page has invalid dimensions.
+ * @throws IllegalArgumentException if the selection is empty or out of bounds, or a selected page has invalid
+ * dimensions.
  */
 fun planPdfExportPages(
     pages: List<PageMeta>,
@@ -39,20 +40,25 @@ fun planPdfExportPages(
     }
 }
 
-private fun layoutPage(page: PageMeta, paperSize: PdfExportPaperSize): PdfExportPageLayout {
+private fun layoutPage(
+    page: PageMeta,
+    paperSize: PdfExportPaperSize,
+): PdfExportPageLayout {
     require(page.width.isFinite() && page.height.isFinite() && page.width > 0f && page.height > 0f) {
         "Invalid dimensions for export page ${page.id}: ${page.width} × ${page.height}"
     }
-    val standardSize = when (paperSize) {
-        PdfExportPaperSize.AS_IN_NOTEBOOK -> null
-        PdfExportPaperSize.A4 -> PaperSize.A4
-        PdfExportPaperSize.LETTER -> PaperSize.LETTER
-    }
-    val sheet = when {
-        standardSize == null -> PdfPageSize(page.width, page.height)
-        page.width > page.height -> PdfPageSize(standardSize.height, standardSize.width)
-        else -> PdfPageSize(standardSize.width, standardSize.height)
-    }
+    val standardSize =
+        when (paperSize) {
+            PdfExportPaperSize.AS_IN_NOTEBOOK -> null
+            PdfExportPaperSize.A4 -> PaperSize.A4
+            PdfExportPaperSize.LETTER -> PaperSize.LETTER
+        }
+    val sheet =
+        when {
+            standardSize == null -> PdfPageSize(page.width, page.height)
+            page.width > page.height -> PdfPageSize(standardSize.height, standardSize.width)
+            else -> PdfPageSize(standardSize.width, standardSize.height)
+        }
 
     val width = page.width.toDouble()
     val height = page.height.toDouble()
