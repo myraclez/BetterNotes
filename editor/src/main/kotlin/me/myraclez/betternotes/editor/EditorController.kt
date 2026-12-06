@@ -597,9 +597,18 @@ class EditorController(
         val saved = draft.copy(height = measured(draft))
         val change =
             when {
-                saved.text.isBlank() -> original?.let { PageChange(emptyList(), emptyList(), removedTexts = listOf(it)) }
-                original == null -> PageChange(emptyList(), emptyList(), addedTexts = listOf(saved))
-                saved != original -> PageChange(emptyList(), emptyList(), addedTexts = listOf(saved), removedTexts = listOf(original))
+                saved.text.isBlank() -> {
+                    original?.let { PageChange(emptyList(), emptyList(), removedTexts = listOf(it)) }
+                }
+
+                original == null -> {
+                    PageChange(emptyList(), emptyList(), addedTexts = listOf(saved))
+                }
+
+                saved != original -> {
+                    PageChange(emptyList(), emptyList(), addedTexts = listOf(saved), removedTexts = listOf(original))
+                }
+
                 else -> null
             }
         // Commit while the box is still hidden, then show it: the page then never shows the old text again.
