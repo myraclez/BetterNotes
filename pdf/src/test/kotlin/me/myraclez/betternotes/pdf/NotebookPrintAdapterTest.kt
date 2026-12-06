@@ -27,6 +27,8 @@ import java.io.IOException
 import java.io.OutputStream
 
 @OptIn(ExperimentalCoroutinesApi::class)
+private typealias TestPdfWriter = suspend (PrintAttributes, List<IntRange>, OutputStream) -> Unit
+
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35])
 class NotebookPrintAdapterTest {
@@ -185,7 +187,7 @@ class NotebookPrintAdapterTest {
             assertEquals(0L, file.length())
         }
 
-    private fun TestScope.adapter(export: suspend (PrintAttributes, List<IntRange>, OutputStream) -> Unit = { _, _, _ -> }) =
+    private fun TestScope.adapter(export: TestPdfWriter = { _, _, _ -> }) =
         NotebookPrintAdapter(
             RuntimeEnvironment.getApplication(),
             "Notebook.pdf",
