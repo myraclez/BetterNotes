@@ -11,14 +11,15 @@ internal fun remapPdfExportOutline(
 ): List<PdfOutlineEntry> {
     val parents = IntArray(outline.size)
     val ancestors = ArrayDeque<Int>()
-    val remapped = outline.mapIndexed { index, entry ->
-        while (ancestors.isNotEmpty() && outline[ancestors.last()].depth >= entry.depth) {
-            ancestors.removeLast()
+    val remapped =
+        outline.mapIndexed { index, entry ->
+            while (ancestors.isNotEmpty() && outline[ancestors.last()].depth >= entry.depth) {
+                ancestors.removeLast()
+            }
+            parents[index] = ancestors.lastOrNull() ?: -1
+            ancestors.addLast(index)
+            entry.copy(pageIndex = entry.pageIndex?.let(exportPageBySourcePage::get))
         }
-        parents[index] = ancestors.lastOrNull() ?: -1
-        ancestors.addLast(index)
-        entry.copy(pageIndex = entry.pageIndex?.let(exportPageBySourcePage::get))
-    }
 
     val retain = BooleanArray(outline.size)
     for (index in remapped.indices.reversed()) {
