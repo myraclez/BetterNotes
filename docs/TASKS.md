@@ -105,6 +105,7 @@ Order: A (PDF) first, because search and export both need PDF pages. Tasks marke
 | M2-T20 | Links, outline and editable annotations in export | todo | Export options "Links and outline" and "Annotations: Editable" (ink as standard PDF ink annotations other apps can change). Depends on the engine from M2-T1. |
 | M2-T20a | Remap internal page links for PDF export | done | Map links on imported PDF pages to their output page indexes. Preserve the editor’s nearest-copy behavior and skip targets omitted from the export. Cover mixed PDFs and repeated imports on the JVM. |
 | M2-T20b | Preserve bookmarks in partial PDF exports | done | Remap bookmark destinations to output page indices, drop branches with no retained destinations, and keep ancestor headings for retained descendants. PDF writer integration remains in M2-T20. |
+| M2-T20d | Position link annotations on exported sheets | done | Clip imported links to the source page and apply the export layout. Produce rectangles in PDF coordinates with output page destinations or supported web and mail addresses. Cover original size, A4, Letter, page selection and disabled links in JVM tests. |
 
 **Later in M2, after the gate:** OCR for scanned PDF pages (option "Recognize text in scanned pages" at import,
 evaluate a local OCR engine under the telemetry rule in decision 0015), drag a PDF onto the library or a page, Tape
