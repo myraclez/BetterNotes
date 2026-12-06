@@ -479,6 +479,19 @@
         <error line="95" column="68" source="standard:function-signature" />
         <error line="95" column="68" source="standard:multiline-expression-wrapping" />
     </file>
+    <file name="core-model/src/main/kotlin/me/myraclez/betternotes/core/model/PageRanges.kt">
+        <error line="31" column="22" source="standard:function-signature" />
+        <error line="31" column="34" source="standard:function-signature" />
+        <error line="31" column="42" source="standard:function-signature" />
+        <error line="38" column="15" source="standard:function-signature" />
+        <error line="38" column="29" source="standard:function-signature" />
+        <error line="38" column="43" source="standard:function-signature" />
+        <error line="39" column="25" source="standard:chain-method-continuation" />
+        <error line="39" column="52" source="standard:chain-method-continuation" />
+        <error line="39" column="73" source="standard:chain-method-continuation" />
+        <error line="39" column="91" source="standard:chain-method-continuation" />
+        <error line="45" column="30" source="standard:multiline-expression-wrapping" />
+    </file>
     <file name="core-model/src/main/kotlin/me/myraclez/betternotes/core/model/Paper.kt">
         <error line="23" column="22" source="standard:class-signature" />
         <error line="23" column="40" source="standard:class-signature" />
@@ -2990,19 +3003,6 @@
         <error line="288" column="54" source="standard:multiline-expression-wrapping" />
         <error line="295" column="43" source="standard:function-signature" />
         <error line="295" column="43" source="standard:multiline-expression-wrapping" />
-    </file>
-    <file name="library/src/main/kotlin/me/myraclez/betternotes/library/PageRanges.kt">
-        <error line="31" column="22" source="standard:function-signature" />
-        <error line="31" column="34" source="standard:function-signature" />
-        <error line="31" column="42" source="standard:function-signature" />
-        <error line="38" column="15" source="standard:function-signature" />
-        <error line="38" column="29" source="standard:function-signature" />
-        <error line="38" column="43" source="standard:function-signature" />
-        <error line="39" column="25" source="standard:chain-method-continuation" />
-        <error line="39" column="52" source="standard:chain-method-continuation" />
-        <error line="39" column="73" source="standard:chain-method-continuation" />
-        <error line="39" column="91" source="standard:chain-method-continuation" />
-        <error line="45" column="30" source="standard:multiline-expression-wrapping" />
     </file>
     <file name="library/src/main/kotlin/me/myraclez/betternotes/library/PdfCover.kt">
         <error line="17" column="24" source="standard:function-signature" />
