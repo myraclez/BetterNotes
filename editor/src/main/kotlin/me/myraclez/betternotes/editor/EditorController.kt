@@ -609,7 +609,9 @@ class EditorController(
                     PageChange(emptyList(), emptyList(), addedTexts = listOf(saved), removedTexts = listOf(original))
                 }
 
-                else -> null
+                else -> {
+                    null
+                }
             }
         // Commit while the box is still hidden, then show it: the page then never shows the old text again.
         change?.let { commit(it, recordUndo = true) }
