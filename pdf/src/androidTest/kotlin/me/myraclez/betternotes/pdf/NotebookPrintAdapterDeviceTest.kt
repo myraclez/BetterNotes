@@ -31,7 +31,8 @@ class NotebookPrintAdapterDeviceTest {
                     val document = PdfDocument()
                     try {
                         for (index in ranges.flatten()) {
-                            val page = document.startPage(PdfDocument.PageInfo.Builder(100 * (index + 1), 200, index).create())
+                            val info = PdfDocument.PageInfo.Builder(100 * (index + 1), 200, index).create()
+                            val page = document.startPage(info)
                             document.finishPage(page)
                         }
                         document.writeTo(output)
@@ -43,7 +44,9 @@ class NotebookPrintAdapterDeviceTest {
                 adapter.updateLayout(attributes, CancellationSignal())
                 val completed = CompletableDeferred<Result<List<IntRange>>>()
                 val destination = ParcelFileDescriptor.open(spool, ParcelFileDescriptor.MODE_WRITE_ONLY)
-                adapter.writePages(arrayOf(PageRange(1, 2)), destination, CancellationSignal()) { completed.complete(it) }
+                adapter.writePages(arrayOf(PageRange(1, 2)), destination, CancellationSignal()) {
+                    completed.complete(it)
+                }
                 assertEquals(listOf(1..2), withTimeout(10_000) { completed.await().getOrThrow() })
 
                 val source = ParcelFileDescriptor.open(spool, ParcelFileDescriptor.MODE_READ_ONLY)

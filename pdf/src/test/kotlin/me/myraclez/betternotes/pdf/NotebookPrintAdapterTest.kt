@@ -177,7 +177,9 @@ class NotebookPrintAdapterTest {
             adapter.updateLayout(portrait, CancellationSignal())
             val file = temporaryFolder.newFile()
             val results = mutableListOf<Result<List<IntRange>>>()
-            adapter.writePages(arrayOf(PageRange(5, 6)), file.openDestination(), CancellationSignal()) { results.add(it) }
+            adapter.writePages(arrayOf(PageRange(5, 6)), file.openDestination(), CancellationSignal()) {
+                results.add(it)
+            }
             testScheduler.runCurrent()
             assertTrue(results.single().isFailure)
             assertEquals(0L, file.length())
