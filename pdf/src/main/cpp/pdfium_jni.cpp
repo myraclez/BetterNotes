@@ -1,7 +1,7 @@
 // JNI calls for me.myraclez.betternotes.pdf.PdfiumNative (decision 0012).
 // PDFium is not thread-safe: every function here is called from the one PDF thread in Kotlin, never in parallel.
-// Handles cross the boundary as jlong; 0 means "none". No exceptions are thrown from here: failures return 0 or
-// false and Kotlin asks nativeLastError().
+// Handles cross the boundary as jlong; 0 means "none". Native failures return 0 or false.
+// The export writer also propagates exceptions from its Java output stream.
 
 #include <android/bitmap.h>
 #include <jni.h>
@@ -13,6 +13,9 @@
 #include <vector>
 
 #include "fpdf_doc.h"
+#include "fpdf_edit.h"
+#include "fpdf_ppo.h"
+#include "fpdf_save.h"
 #include "fpdf_text.h"
 #include "fpdfview.h"
 
@@ -21,6 +24,31 @@ namespace {
 FPDF_DOCUMENT toDocument(jlong handle) { return reinterpret_cast<FPDF_DOCUMENT>(static_cast<intptr_t>(handle)); }
 FPDF_PAGE toPage(jlong handle) { return reinterpret_cast<FPDF_PAGE>(static_cast<intptr_t>(handle)); }
 jlong toHandle(void* pointer) { return static_cast<jlong>(reinterpret_cast<intptr_t>(pointer)); }
+
+constexpr jsize EXPORT_BUFFER_SIZE = 32 * 1024;
+
+struct StreamWriter : FPDF_FILEWRITE {
+    JNIEnv* env;
+    jobject stream;
+    jbyteArray buffer;
+    jmethodID write;
+};
+
+int writeBlock(FPDF_FILEWRITE* self, const void* data, unsigned long size) {
+    const auto& writer = *static_cast<StreamWriter*>(self);
+    if (writer.env->ExceptionCheck()) return 0;
+    const auto* bytes = static_cast<const jbyte*>(data);
+    while (size > 0) {
+        const auto count = static_cast<jsize>(std::min(size, static_cast<unsigned long>(EXPORT_BUFFER_SIZE)));
+        writer.env->SetByteArrayRegion(writer.buffer, 0, count, bytes);
+        if (writer.env->ExceptionCheck()) return 0;
+        writer.env->CallVoidMethod(writer.stream, writer.write, writer.buffer, 0, count);
+        if (writer.env->ExceptionCheck()) return 0;
+        bytes += count;
+        size -= count;
+    }
+    return 1;
+}
 
 // Error codes beyond FPDF_ERR_*, for failures in this file.
 constexpr jint ERROR_BITMAP = 100;
@@ -119,6 +147,38 @@ JNIEXPORT jlong JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeOpen
 
 JNIEXPORT void JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeClose(JNIEnv*, jobject, jlong document) {
     if (document != 0) FPDF_CloseDocument(toDocument(document));
+}
+
+JNIEXPORT jlong JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeCreateDocument(JNIEnv*, jobject) {
+    return toHandle(FPDF_CreateNewDocument());
+}
+
+JNIEXPORT jboolean JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeAddBlankPage(
+        JNIEnv*, jobject, jlong document, jint index, jfloat width, jfloat height) {
+    FPDF_PAGE page = FPDFPage_New(toDocument(document), index, width, height);
+    if (page == nullptr) return JNI_FALSE;
+    FPDF_ClosePage(page);
+    return JNI_TRUE;
+}
+
+JNIEXPORT jboolean JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeImportPages(
+        JNIEnv* env, jobject, jlong document, jlong source, jintArray indices, jint index) {
+    const jsize count = env->GetArrayLength(indices);
+    std::vector<jint> pages(count);
+    env->GetIntArrayRegion(indices, 0, count, pages.data());
+    if (env->ExceptionCheck()) return JNI_FALSE;
+    return FPDF_ImportPagesByIndex(toDocument(document), toDocument(source), pages.data(), count, index);
+}
+
+JNIEXPORT jboolean JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativeSaveDocument(
+        JNIEnv* env, jobject, jlong document, jobject stream) {
+    jclass streamClass = env->GetObjectClass(stream);
+    jmethodID write = env->GetMethodID(streamClass, "write", "([BII)V");
+    if (write == nullptr) return JNI_FALSE;
+    jbyteArray buffer = env->NewByteArray(EXPORT_BUFFER_SIZE);
+    if (buffer == nullptr) return JNI_FALSE;
+    StreamWriter writer{{1, writeBlock}, env, stream, buffer, write};
+    return FPDF_SaveAsCopy(toDocument(document), &writer, FPDF_NO_INCREMENTAL);
 }
 
 JNIEXPORT jint JNICALL Java_me_myraclez_betternotes_pdf_PdfiumNative_nativePageCount(JNIEnv*, jobject, jlong document) {
