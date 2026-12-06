@@ -40,32 +40,34 @@ class PagePngExportTest {
     @get:Rule val temp = TemporaryFolder(InstrumentationRegistry.getInstrumentation().targetContext.cacheDir)
 
     @Test
-    fun writesADecodablePngAtThePageAspectRatio() = withOpenPage { controller ->
-        val destination = temp.newFile("notes.png")
-        controller.exportCurrentPagePng(destination)
+    fun writesADecodablePngAtThePageAspectRatio() =
+        withOpenPage { controller ->
+            val destination = temp.newFile("notes.png")
+            controller.exportCurrentPagePng(destination)
 
-        val bitmap = checkNotNull(BitmapFactory.decodeFile(destination.path))
-        try {
-            assertEquals(1447, bitmap.width)
-            assertEquals(2048, bitmap.height)
-            assertEquals(PaperColors.CREAM, bitmap.getPixel(10, 10))
-        } finally {
-            bitmap.recycle()
+            val bitmap = checkNotNull(BitmapFactory.decodeFile(destination.path))
+            try {
+                assertEquals(1447, bitmap.width)
+                assertEquals(2048, bitmap.height)
+                assertEquals(PaperColors.CREAM, bitmap.getPixel(10, 10))
+            } finally {
+                bitmap.recycle()
+            }
         }
-    }
 
     @Test
-    fun rendersImportedPdfBackground() = withOpenPage(importPdf = true) { controller ->
-        val destination = temp.newFile("import.png")
-        controller.exportCurrentPagePng(destination)
+    fun rendersImportedPdfBackground() =
+        withOpenPage(importPdf = true) { controller ->
+            val destination = temp.newFile("import.png")
+            controller.exportCurrentPagePng(destination)
 
-        val bitmap = checkNotNull(BitmapFactory.decodeFile(destination.path))
-        try {
-            assertEquals(PDF_COLOR, bitmap.getPixel(300, 680))
-        } finally {
-            bitmap.recycle()
+            val bitmap = checkNotNull(BitmapFactory.decodeFile(destination.path))
+            try {
+                assertEquals(PDF_COLOR, bitmap.getPixel(300, 680))
+            } finally {
+                bitmap.recycle()
+            }
         }
-    }
 
     @Test
     fun failedPublicationLeavesDestinationAndRemovesTemporaryFile() {
@@ -79,30 +81,41 @@ class PagePngExportTest {
         assertEquals(listOf("notes.png"), output.list()?.toList())
     }
 
-    private fun withOpenPage(importPdf: Boolean = false, test: suspend (EditorController) -> Unit) = runBlocking {
+    private fun withOpenPage(
+        importPdf: Boolean = false,
+        test: suspend (EditorController) -> Unit,
+    ) = runBlocking {
         val root = temp.newFolder()
         val repository = NotebookRepository(NotebookStore(root), Dispatchers.IO)
         val cover = CoverColors.all.first()
-        val notebook = if (importPdf) {
-            val id = NotebookId.random()
-            val asset = repository.writeAsset(id, "pdf", byteArrayOf(1))
-            val page = PageMeta.fromPdf(asset, 0, PaperSize.A4.width, PaperSize.A4.height)
-            repository.createImported(ImportedNotebook(id, "Notes", cover, listOf(page)))
-        } else {
-            repository.create(NewNotebook("Notes", cover, PaperTemplate.BLANK, PaperSize.A4, PaperColors.CREAM))
-        }
+        val notebook =
+            if (importPdf) {
+                val id = NotebookId.random()
+                val asset = repository.writeAsset(id, "pdf", byteArrayOf(1))
+                val page = PageMeta.fromPdf(asset, 0, PaperSize.A4.width, PaperSize.A4.height)
+                repository.createImported(ImportedNotebook(id, "Notes", cover, listOf(page)))
+            } else {
+                repository.create(NewNotebook("Notes", cover, PaperTemplate.BLANK, PaperSize.A4, PaperColors.CREAM))
+            }
         withContext(Dispatchers.Main) {
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-            val controller = EditorController(
-                notebook.notebookId, repository, SettingsRepository(root, Dispatchers.IO), scope,
-                object : PdfEngine {
-                    override suspend fun open(file: File, password: String?): PdfDocument {
-                        check(importPdf) { "Paper pages do not open PDFs" }
-                        return SolidPdf()
-                    }
-                },
-                PdfPasswords(),
-            )
+            val controller =
+                EditorController(
+                    notebook.notebookId,
+                    repository,
+                    SettingsRepository(root, Dispatchers.IO),
+                    scope,
+                    object : PdfEngine {
+                        override suspend fun open(
+                            file: File,
+                            password: String?,
+                        ): PdfDocument {
+                            check(importPdf) { "Paper pages do not open PDFs" }
+                            return SolidPdf()
+                        }
+                    },
+                    PdfPasswords(),
+                )
             try {
                 controller.goToPage(0)
                 test(controller)
@@ -118,7 +131,13 @@ class PagePngExportTest {
 
         override fun pageSize(index: Int) = PdfPageSize(PaperSize.A4.width, PaperSize.A4.height)
 
-        override suspend fun render(pageIndex: Int, bitmap: Bitmap, left: Float, top: Float, scale: Float) {
+        override suspend fun render(
+            pageIndex: Int,
+            bitmap: Bitmap,
+            left: Float,
+            top: Float,
+            scale: Float,
+        ) {
             bitmap.eraseColor(PDF_COLOR)
         }
 
