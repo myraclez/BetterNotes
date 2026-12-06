@@ -2,7 +2,10 @@ package me.myraclez.betternotes.pdf
 
 import kotlin.math.floor
 
-internal data class ImagePixelSize(val width: Int, val height: Int)
+internal data class ImagePixelSize(
+    val width: Int,
+    val height: Int,
+)
 
 /** Sizes an embedded picture after the export layout has placed it on the PDF page. */
 internal object PdfExportImageResolution {
@@ -20,11 +23,12 @@ internal object PdfExportImageResolution {
         require(heightPoints.isFinite() && heightPoints > 0)
         if (highQuality) return source
 
-        val scale = minOf(
-            1.0,
-            widthPoints / POINTS_PER_INCH * NORMAL_DPI / source.width,
-            heightPoints / POINTS_PER_INCH * NORMAL_DPI / source.height,
-        )
+        val scale =
+            minOf(
+                1.0,
+                widthPoints / POINTS_PER_INCH * NORMAL_DPI / source.width,
+                heightPoints / POINTS_PER_INCH * NORMAL_DPI / source.height,
+            )
         return ImagePixelSize(
             floor(source.width * scale).toInt().coerceAtLeast(1),
             floor(source.height * scale).toInt().coerceAtLeast(1),
