@@ -26,7 +26,8 @@ import java.util.concurrent.Executors
 class PdfiumEngine internal constructor(
     private val pdfThread: CoroutineDispatcher,
     private val calls: () -> PdfiumCalls,
-) : PdfEngine, PdfPageExporter {
+) : PdfEngine,
+    PdfPageExporter {
     /** The app's engine: one daemon thread, created on first use. */
     constructor() : this(sharedThread, { PdfiumNative })
 
@@ -36,23 +37,28 @@ class PdfiumEngine internal constructor(
     private val background = CoroutineScope(pdfThread + SupervisorJob())
 
     /** Loads and initializes PDFium on the PDF thread on first use. */
-    private fun native(): PdfiumCalls = native ?: calls().also {
-        it.init()
-        native = it
-    }
-
-    override suspend fun open(file: File, password: String?): PdfDocument = withContext(pdfThread) {
-        val native = native()
-        val handle = openHandle(native, file, password)
-        val count = native.pageCount(handle)
-        val sizes = FloatArray(count * 2)
-        val one = FloatArray(2)
-        for (index in 0 until count) {
-            // A page whose size cannot be read keeps 0 × 0; it is reported, not hidden.
-            if (native.pageSize(handle, index, one)) one.copyInto(sizes, index * 2)
+    private fun native(): PdfiumCalls =
+        native ?: calls().also {
+            it.init()
+            native = it
         }
-        PdfiumDocument(native, handle, sizes)
-    }
+
+    override suspend fun open(
+        file: File,
+        password: String?,
+    ): PdfDocument =
+        withContext(pdfThread) {
+            val native = native()
+            val handle = openHandle(native, file, password)
+            val count = native.pageCount(handle)
+            val sizes = FloatArray(count * 2)
+            val one = FloatArray(2)
+            for (index in 0 until count) {
+                // A page whose size cannot be read keeps 0 × 0; it is reported, not hidden.
+                if (native.pageSize(handle, index, one)) one.copyInto(sizes, index * 2)
+            }
+            PdfiumDocument(native, handle, sizes)
+        }
 
     override suspend fun exportPages(
         pages: List<PdfExportPage>,
@@ -103,14 +109,15 @@ class PdfiumEngine internal constructor(
                     }
                     index++
                 }
+
                 is PdfExportPage.Copy -> {
                     require(page.source.canonicalFile != target) { "The export cannot replace a source PDF" }
                     // Copy adjacent pages together so PDFium can share fonts and images across the imported pages.
                     val indices = mutableListOf(page.index)
                     var end = index + 1
                     while (end < pages.size) {
-                        val next = pages[end] as? PdfExportPage.Copy ?: break
-                        if (next.source != page.source) break
+                        val next = pages[end]
+                        if (next !is PdfExportPage.Copy || next.source != page.source) break
                         indices.add(next.index)
                         end++
                     }
@@ -136,12 +143,13 @@ class PdfiumEngine internal constructor(
         try {
             return withContext(pdfThread) {
                 val native = native()
-                val handle = try {
-                    openHandle(native, file, password = null)
-                } catch (e: PdfException) {
-                    if (e.reason == PdfException.Reason.PASSWORD) return@withContext null
-                    throw e
-                }
+                val handle =
+                    try {
+                        openHandle(native, file, password = null)
+                    } catch (e: PdfException) {
+                        if (e.reason == PdfException.Reason.PASSWORD) return@withContext null
+                        throw e
+                    }
                 if (native.isEncrypted(handle)) {
                     native.close(handle)
                     return@withContext null
@@ -155,7 +163,11 @@ class PdfiumEngine internal constructor(
         }
     }
 
-    private fun openHandle(native: PdfiumCalls, file: File, password: String?): Long {
+    private fun openHandle(
+        native: PdfiumCalls,
+        file: File,
+        password: String?,
+    ): Long {
         val handle = native.open(file.absolutePath, password)
         if (handle != 0L) return handle
         val code = native.lastError()
@@ -167,20 +179,20 @@ class PdfiumEngine internal constructor(
         private var handle: Long,
         override val pageCount: Int,
     ) : PdfTextDocument {
-        override suspend fun pageText(pageIndex: Int): String = withContext(pdfThread) {
-            require(pageIndex in 0 until pageCount) { "No page $pageIndex in a PDF of $pageCount pages" }
-            check(handle != 0L) { "PDF is closed" }
-            val page = native.openPage(handle, pageIndex)
-            if (page == 0L) throw unreadableText(pageIndex)
-            try {
-                native.pageText(page) ?: throw unreadableText(pageIndex)
-            } finally {
-                native.closePage(page)
+        override suspend fun pageText(pageIndex: Int): String =
+            withContext(pdfThread) {
+                require(pageIndex in 0 until pageCount) { "No page $pageIndex in a PDF of $pageCount pages" }
+                check(handle != 0L) { "PDF is closed" }
+                val page = native.openPage(handle, pageIndex)
+                if (page == 0L) throw unreadableText(pageIndex)
+                try {
+                    native.pageText(page) ?: throw unreadableText(pageIndex)
+                } finally {
+                    native.closePage(page)
+                }
             }
-        }
 
-        private fun unreadableText(pageIndex: Int) =
-            PdfException(PdfException.Reason.OTHER, "Cannot read text on page ${pageIndex + 1}")
+        private fun unreadableText(pageIndex: Int) = PdfException(PdfException.Reason.OTHER, "Cannot read text on page ${pageIndex + 1}")
 
         override fun close() {
             background.launch {
@@ -206,7 +218,13 @@ class PdfiumEngine internal constructor(
             return PdfPageSize(sizes[index * 2], sizes[index * 2 + 1])
         }
 
-        override suspend fun render(pageIndex: Int, bitmap: Bitmap, left: Float, top: Float, scale: Float) {
+        override suspend fun render(
+            pageIndex: Int,
+            bitmap: Bitmap,
+            left: Float,
+            top: Float,
+            scale: Float,
+        ) {
             require(pageIndex in 0 until pageCount) { "No page $pageIndex in a PDF of $pageCount pages" }
             withContext(pdfThread) {
                 check(handle != 0L) { "PDF is closed" }
@@ -232,20 +250,27 @@ class PdfiumEngine internal constructor(
             }
         }
 
-        private fun linkOf(raw: RawLinks, i: Int): PdfLink? {
+        private fun linkOf(
+            raw: RawLinks,
+            i: Int,
+        ): PdfLink? {
             val values = raw.values
             val targetPage = values[i * LINK_VALUES + 4].toInt()
             val address = raw.addresses[i]
-            val target = when {
-                targetPage in 0 until pageCount -> PdfLink.Target.Page(targetPage)
-                !address.isNullOrBlank() -> PdfLink.Target.Web(address.trim())
-                else -> return null
-            }
+            val target =
+                when {
+                    targetPage in 0 until pageCount -> PdfLink.Target.Page(targetPage)
+                    !address.isNullOrBlank() -> PdfLink.Target.Web(address.trim())
+                    else -> return null
+                }
             val at = i * LINK_VALUES
             return PdfLink(values[at], values[at + 1], values[at + 2], values[at + 3], target)
         }
 
-        override suspend fun textHighlights(pageIndex: Int, query: String): List<Bounds> {
+        override suspend fun textHighlights(
+            pageIndex: Int,
+            query: String,
+        ): List<Bounds> {
             val size = pageSize(pageIndex)
             if (size.width <= 0f || size.height <= 0f || SearchText.matchExpression(query) == null) return emptyList()
             return withContext(pdfThread) {
@@ -271,18 +296,19 @@ class PdfiumEngine internal constructor(
             }
         }
 
-        override suspend fun outline(): List<PdfOutlineEntry> = withContext(pdfThread) {
-            check(handle != 0L) { "PDF is closed" }
-            val raw = native.outline(handle) ?: return@withContext emptyList()
-            List(raw.titles.size) { i ->
-                val target = raw.values[i * 2 + 1]
-                PdfOutlineEntry(
-                    title = raw.titles[i].orEmpty().trim(),
-                    depth = raw.values[i * 2],
-                    pageIndex = target.takeIf { it in 0 until pageCount },
-                )
+        override suspend fun outline(): List<PdfOutlineEntry> =
+            withContext(pdfThread) {
+                check(handle != 0L) { "PDF is closed" }
+                val raw = native.outline(handle) ?: return@withContext emptyList()
+                List(raw.titles.size) { i ->
+                    val target = raw.values[i * 2 + 1]
+                    PdfOutlineEntry(
+                        title = raw.titles[i].orEmpty().trim(),
+                        depth = raw.values[i * 2],
+                        pageIndex = target.takeIf { it in 0 until pageCount },
+                    )
+                }
             }
-        }
 
         override fun close() {
             background.launch {
@@ -300,7 +326,10 @@ class PdfiumEngine internal constructor(
         private const val MAX_HIGHLIGHTS = 512
 
         /** PDFium indexes characters, while Kotlin match ranges are UTF-16 offsets. */
-        private fun pdfCharacterRanges(text: String, matches: List<IntRange>): IntArray {
+        private fun pdfCharacterRanges(
+            text: String,
+            matches: List<IntRange>,
+        ): IntArray {
             val result = IntArray(matches.size * 2)
             var offset = 0
             var character = 0
@@ -316,7 +345,8 @@ class PdfiumEngine internal constructor(
         }
 
         private val sharedThread: CoroutineDispatcher by lazy {
-            Executors.newSingleThreadExecutor { task -> Thread(task, "pdf").apply { isDaemon = true } }
+            Executors
+                .newSingleThreadExecutor { task -> Thread(task, "pdf").apply { isDaemon = true } }
                 .asCoroutineDispatcher()
         }
     }
