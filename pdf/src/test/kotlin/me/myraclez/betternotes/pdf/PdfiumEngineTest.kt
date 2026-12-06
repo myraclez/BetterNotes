@@ -180,7 +180,11 @@ class PdfiumEngineTest {
     fun theOutlineIsFlattenedWithDepths() =
         runTest {
             val document = engine().open(File("a.pdf"))
-            fake.outline = RawOutline(intArrayOf(0, 0, 1, 1, 1, -1, 0, 7), arrayOf("Analysis ", "Limits", null, "Broken"))
+            fake.outline =
+                RawOutline(
+                    intArrayOf(0, 0, 1, 1, 1, -1, 0, 7),
+                    arrayOf("Analysis ", "Limits", null, "Broken"),
+                )
 
             assertEquals(
                 listOf(
@@ -191,7 +195,8 @@ class PdfiumEngineTest {
                 ),
                 document.outline(),
             )
-            assertEquals(emptyList<PdfOutlineEntry>(), engine().also { fake.outline = null }.open(File("b.pdf")).outline())
+            fake.outline = null
+            assertEquals(emptyList<PdfOutlineEntry>(), engine().open(File("b.pdf")).outline())
         }
 
     @Test
