@@ -187,7 +187,10 @@ internal object PdfiumNative : PdfiumCalls {
         height: Float,
     ): RawLinks? = nativeLinks(document, page, width, height)?.let { RawLinks(it[0] as FloatArray, strings(it[1])) }
 
-    override fun outline(document: Long): RawOutline? = nativeOutline(document)?.let { RawOutline(it[0] as IntArray, strings(it[1])) }
+    override fun outline(document: Long): RawOutline? {
+        val entries = nativeOutline(document) ?: return null
+        return RawOutline(entries[0] as IntArray, strings(entries[1]))
+    }
 
     // The JNI layer builds String[]; checked per element so a wrong type fails here, not later.
     private fun strings(array: Any?): Array<String?> = (array as Array<*>).map { it as String? }.toTypedArray()

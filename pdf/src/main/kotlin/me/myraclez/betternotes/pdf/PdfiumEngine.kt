@@ -192,7 +192,10 @@ class PdfiumEngine internal constructor(
                 }
             }
 
-        private fun unreadableText(pageIndex: Int) = PdfException(PdfException.Reason.OTHER, "Cannot read text on page ${pageIndex + 1}")
+        private fun unreadableText(pageIndex: Int): PdfException {
+            val message = "Cannot read text on page ${pageIndex + 1}"
+            return PdfException(PdfException.Reason.OTHER, message)
+        }
 
         override fun close() {
             background.launch {
