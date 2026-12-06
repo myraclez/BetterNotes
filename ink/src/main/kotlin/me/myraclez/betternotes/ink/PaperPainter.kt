@@ -12,7 +12,7 @@ class PaperPainter {
     private val paperPaint = Paint().apply { style = Paint.Style.FILL }
     private val rulePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 0.8f
+        strokeWidth = PaperGeometry.RULE_WIDTH
     }
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
 
