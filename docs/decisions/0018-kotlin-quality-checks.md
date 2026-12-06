@@ -14,6 +14,8 @@ in the app. CI already runs `check`, so the workflow can keep its existing JDK a
   the root and analyze the modules' source trees with the default rule set and the project's Compose
   naming convention. [Detekt changelog](https://detekt.dev/changelog-2.0.0/)
 
+Move to stable ktlint and Detekt releases once they support Kotlin 2.4.
+
 The checked-in baselines capture existing findings so the checks can start enforcing new code without a
 repository-wide reformat. Remove specific baseline entries when fixing their findings. A tool update can
 change rule IDs and findings. Review the baseline diff alongside any version change. ktlint keys its
