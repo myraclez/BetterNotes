@@ -12,3 +12,6 @@ action remains under M2-T19.
 Four JVM cases passed for sizing, encoding failure, retry and cancellation. `PagePngExportTest` covers paper and
 PDF backgrounds and failure while publishing. Its runtime check needs an Android device because the Ink renderer
 uses native libraries.
+
+On the Android 15 (API 35) x86_64 tablet emulator, all three PNG instrumentation tests passed. They
+cover output dimensions, a PDF background supplied by a test double, and failed-publication cleanup.
