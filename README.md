@@ -25,7 +25,7 @@ Black and dark green, small controls, no account, no server of ours. Free and op
   ChatGPT panel that uses your own account and only sends when you press Send.
 
 The product plan is in [docs/PLAN.md](docs/PLAN.md), the designs in [docs/design](docs/design/README.md), and the
-task list in [docs/TASKS.md](docs/TASKS.md).
+feature list in [docs/TASKS.md](docs/TASKS.md).
 
 ## Build it
 
@@ -45,12 +45,12 @@ All commands, including the device tests and benchmarks, are in [AGENTS.md](AGEN
 ## Work on it, with or without an AI agent
 
 Contributions from people and from AI coding agents are welcome. This repository is set up so an agent can pick up
-a task with no chat history:
+a feature with no chat history:
 
 1. Read [AGENTS.md](AGENTS.md). It is the single source of rules for every agent and every person. `CLAUDE.md`,
    `GEMINI.md`, `.github/copilot-instructions.md` and `.cursor/rules/agents.mdc` only point there.
-2. Read [docs/STATUS.md](docs/STATUS.md), then pick an open task in [docs/TASKS.md](docs/TASKS.md).
-3. Follow [CONTRIBUTING.md](CONTRIBUTING.md): claim the task, work on a branch in your fork, open a pull request.
+2. Read [docs/STATUS.md](docs/STATUS.md), then pick an open feature in [docs/TASKS.md](docs/TASKS.md).
+3. Follow [CONTRIBUTING.md](CONTRIBUTING.md): claim the feature, build it, try it on an emulator or a device, open a pull request.
 
 Please also read the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately, as described in
 [SECURITY.md](SECURITY.md).
