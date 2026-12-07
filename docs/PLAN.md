@@ -240,11 +240,12 @@ Still to design: Storage & Privacy screen, About screen, first-run screen, resto
 
 ## Building with AI agents
 
-See `AGENTS.md` sections 7 and 8. Instructions live only in `AGENTS.md`; state lives in `docs/STATUS.md` and `docs/TASKS.md`; decisions in `docs/decisions/`.
+See `AGENTS.md` sections 7 and 8. Instructions live only in `AGENTS.md`; state lives in `docs/STATUS.md`; the feature list in `docs/TASKS.md`; decisions in `docs/decisions/`.
 
 ## Roadmap
 
-Six phases. Each ends at a gate measured on the reference tablet. Durations are not set.
+Six phases. Each ends at a gate measured on the reference tablet. Durations are not set. Gates are tracked as
+hardware checks in `docs/TASKS.md` and do not block work on later features (decision 0020).
 
 | Phase | Content | Gate to pass before the next phase |
 | --- | --- | --- |

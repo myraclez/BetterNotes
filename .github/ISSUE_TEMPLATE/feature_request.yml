@@ -1,23 +1,28 @@
-name: Feature or task proposal
-description: Suggest an improvement, or claim a task from docs/TASKS.md
+name: Feature proposal or claim
+description: Suggest a feature, or claim one from docs/TASKS.md
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        To **claim** a task from `docs/TASKS.md`, put its ID (for example `M2-T14`) in the title and say you are taking it.
+        To **claim** a feature from `docs/TASKS.md`, put its ID (for example `EXP-2`) in the title and say you are taking it.
         Read `AGENTS.md` first: speed, local-first and no telemetry are binding rules.
   - type: input
-    id: task
+    id: feature
     attributes:
-      label: Task ID, if it is in docs/TASKS.md
-      placeholder: M2-T14
+      label: Feature ID, if it is in docs/TASKS.md
+      placeholder: EXP-2
   - type: textarea
     id: idea
     attributes:
-      label: What do you want to change or add, and why?
+      label: What do you want to build, and why?
     validations:
       required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: The steps you (or your agent) plan to take. Optional; you can also put it in the pull request.
   - type: textarea
     id: fit
     attributes:

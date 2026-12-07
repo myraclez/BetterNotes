@@ -4,7 +4,7 @@ This file is the single source of truth for every AI agent and every human worki
 `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` and `.cursor/rules/agents.mdc` only point here.
 If an instruction is not in this file or in a file it links to, it is not an instruction.
 
-Read this whole file before doing anything. Then read `docs/STATUS.md` and `docs/TASKS.md`.
+Read this whole file before doing anything. Then read `docs/STATUS.md` and `docs/TASKS.md` (the feature list).
 If `docs/LOCAL.md` exists, read it too: it holds notes for one machine or one maintainer and is never committed.
 
 This is an open source project (Apache-2.0, decision 0017). "The owner" or "the maintainer" in these files means
@@ -34,8 +34,11 @@ The full product plan is in `docs/PLAN.md`. The visual designs are described in 
 
 ## 2. Rule one: speed
 
-Every change is measured against this budget on the reference tablet (Galaxy Tab S9 FE class).
-**A change that misses a target does not get merged until it is fixed.**
+The targets are for the reference tablet (Galaxy Tab S9 FE class).
+**A change that measurably misses a target does not get merged until it is fixed.**
+You do not need the tablet to contribute: keep to the hard rules below, and the measurements are done on hardware
+when someone has it (see "Hardware checks" in `docs/TASKS.md`). When a hardware measurement finds a regression,
+fixing it comes before new features in that area.
 
 | Action | Target |
 | --- | --- |
@@ -55,7 +58,8 @@ Hard rules:
 - No allocations on the ink drawing path (see `ink/AGENTS.md`).
 - Optional parts (browser, ChatGPT, PDF engine) load on first use, never at start-up.
 - Animations never block input or add waiting time.
-- Macrobenchmarks run in CI; a regression over 10% fails the build.
+- Benchmarks catch regressions: once the benchmark module (DEV-2) exists, a regression over 10% measured on
+  hardware blocks the change until it is fixed.
 - APK target under 25 MB.
 
 ---
@@ -116,18 +120,25 @@ Details: `docs/PLAN.md` sections "Architecture and tech stack" and "Local storag
 
 ```bash
 ./gradlew assembleDebug                       # build
-./gradlew installDebug                        # install on a connected tablet
+./gradlew installDebug                        # install on a connected device or emulator
 ./gradlew test                                # unit tests, all modules
 ./gradlew lint                                # Android Lint
 ./gradlew ktlintCheck detekt                   # Kotlin style and static analysis (also in check)
 ./gradlew :app:verifyRoborazziDebug           # screenshot tests against app/src/test/screenshots
 ./gradlew :app:recordRoborazziDebug           # re-record screenshots, only for intended design changes
 ./gradlew assembleRelease                     # release build with R8 (unsigned without keystore.properties)
-./gradlew :pdf:connectedDebugAndroidTest       # PDFium device tests (real library), needs a device
-./gradlew :benchmark:connectedBenchmarkAndroidTest   # speed benchmarks, needs a device (planned: M0-T9)
+./gradlew :pdf:connectedDebugAndroidTest       # PDFium tests (real library), on a device or emulator
+./gradlew :benchmark:connectedBenchmarkAndroidTest   # speed benchmarks (planned: DEV-2)
 ./gradlew check                               # everything CI runs, except device benchmarks
 ./gradlew verifyModuleGraph                   # module dependency rules (section 3)
 ```
+
+**Emulator.** A real device is not required. Debug builds include `x86_64`, so the app and the PDFium tests run on
+a normal Android Emulator image (API 29 or newer, `x86_64`; a tablet profile such as "Pixel Tablet" for tablet
+layouts, a phone profile for the compact layout). Release builds are `arm64-v8a` only (decision 0012) and run only
+on real devices or ARM emulators. The mouse acts as a finger: writing works because Settings → Writing & Pages →
+"Draw with finger" is on by default; pinch zoom is Ctrl + drag. Stylus pressure and timings on an emulator mean
+nothing; those are hardware checks.
 
 ---
 
@@ -168,7 +179,9 @@ A task is done only when all of these are true. CI checks the first four.
 - [ ] Build and lint pass.
 - [ ] New code has unit tests; all tests pass.
 - [ ] Screenshot tests match the designs for every changed screen.
-- [ ] Speed benchmarks show no regression over 10%.
+- [ ] Speed benchmarks show no regression over 10% (once DEV-2 exists).
+- [ ] The change was tried by hand on an emulator or a device: the feature's "Done when" works and nothing else
+      broke. Say in the pull request which one you used. Real hardware is welcome but not required.
 - [ ] A new `docs/log/` entry and `docs/TASKS.md` are updated (`docs/STATUS.md` too, if the current state changed).
 - [ ] A decision file exists if a library, file format or architecture rule changed.
 
@@ -180,15 +193,23 @@ Any agent may be stopped at any moment. Another agent must be able to continue w
 
 **When you start**
 
-1. Read this file, then `docs/STATUS.md`, then the task you will work on in `docs/TASKS.md`.
+1. Read this file, then `docs/STATUS.md`, then `docs/TASKS.md`.
 2. Run the build and tests before changing anything. If they fail, fixing that is the first task.
-3. Pick a task in state `todo` (or continue your own branch). Several people and agents work here at once, so
-   **claim the task first** by opening or commenting on an issue titled with its ID (see `CONTRIBUTING.md`). Do not
-   take a task someone else claimed in the last 14 days. Do one task per branch and per pull request.
+3. Pick one feature in state `open` from `docs/TASKS.md` whose "Builds on" features are `done` (or continue your
+   own branch). If you were told "build a new feature" without a name, choose one yourself: prefer one that builds
+   on nothing open and that you can check on an emulator. Several people and agents work here at once, so **claim
+   the feature first**: open an issue titled with its ID (for example `EXP-2 Export dialog`), or comment on the
+   existing one, and set its state to `claimed #<issue>` in your first pull request. Do not take a feature someone
+   else claimed in the last 14 days.
+4. Read the parts of `docs/PLAN.md`, `docs/design/` and `docs/decisions/` that the feature's row points to.
 
 **While you work**
 
-- Work in small tasks (about one hour) with clear acceptance criteria. Split bigger ones in `docs/TASKS.md` first.
+- Plan the feature yourself. Write the plan (steps, open questions) in the issue or the pull request description,
+  not in `docs/TASKS.md`. If the feature turns out much bigger than it looks, split it into two features there.
+- A feature may land in several pull requests. Each one builds, passes the tests, keeps `main` usable (hide
+  unfinished UI rather than show broken buttons) and names the feature ID in its title.
+- Try the change by hand on an emulator or a device before you ask for review.
 - Work on a branch in your fork (the maintainer may use branches in this repository). Commit often with clear
   messages. `main` is protected: it only changes through reviewed pull requests with green CI.
 - Write a decision file in `docs/decisions/` the moment you make a non-obvious choice.
@@ -201,9 +222,11 @@ Any agent may be stopped at any moment. Another agent must be able to continue w
 1. Add one new file to `docs/log/` named `YYYY-MM-DD-short-name.md`: what you did, what is half done and where,
    how you checked it, known problems. One file per change keeps pull requests from colliding; never edit someone
    else's log file.
-2. Update the task's state in `docs/TASKS.md`. Update `docs/STATUS.md` only if the current state or the next step
-   changed; keep it short.
-3. Push your branch and open a pull request, even if unfinished (open it as a draft, title starting with `WIP:`).
+2. Update the feature's state in `docs/TASKS.md`: `done` when its "Done when" is met, otherwise leave it
+   `claimed #<issue>` and say in the log what is left. Update `docs/STATUS.md` only if the current state or the
+   next step changed; keep it short.
+3. Push your branch and open a pull request, even if unfinished (open it as a draft, title starting with `WIP:`),
+   unless the person running you said to wait for their review first; then leave the branch ready for them.
 4. Never keep important knowledge only in the chat. If the next agent needs it, it goes in the repository.
    Notes that only make sense for one machine or one person go in `docs/LOCAL.md`, which is ignored by Git.
 
