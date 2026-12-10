@@ -83,7 +83,7 @@ built already: check the code first and plan only what is missing.
 | ID | Feature | State | Done when | Builds on |
 | --- | --- | --- | --- | --- |
 | LIB-1 | Templates section | open | The library has Templates from the design: save a notebook as a template, start a notebook from one. | — |
-| LIB-2 | Change cover | open | Notebook menu → Change cover with the covers from New notebook. | — |
+| LIB-2 | Change cover | done | Notebook menu → Change cover with the covers from New notebook. | — |
 | LIB-3 | First-run screen | open | A short first-run screen (design it first in `docs/design/`, see the artboard list). | — |
 
 ## Backups

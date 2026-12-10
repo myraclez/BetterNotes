@@ -7,6 +7,7 @@ import me.myraclez.betternotes.core.model.AppSettings
 import me.myraclez.betternotes.core.model.BrushKind
 import me.myraclez.betternotes.core.model.CoverColors
 import me.myraclez.betternotes.core.model.EraserMode
+import me.myraclez.betternotes.core.model.NotebookId
 import me.myraclez.betternotes.core.model.PageLogEntry
 import me.myraclez.betternotes.core.model.PageMeta
 import me.myraclez.betternotes.core.model.PaperColors
@@ -117,6 +118,42 @@ class NotebookRepositoryTest {
         assertEquals(3_000L, renamed.modifiedAtMillis)
         assertEquals("Latein", renamed.title)
     }
+
+    @Test
+    fun changingAnImportedCoverPersistsWithoutChangingItsPagesOrAssets() =
+        runTest {
+            val dispatcher = StandardTestDispatcher(testScheduler)
+            val repository = repository(dispatcher)
+            val id = NotebookId.random()
+            val coverBytes = byteArrayOf(1, 2, 3)
+            val cover = repository.writeAsset(id, "png", coverBytes)
+            val pdf = repository.writeAsset(id, "pdf", byteArrayOf(4, 5, 6))
+            val page = PageMeta.fromPdf(pdf, 0, 595f, 842f)
+            val color = CoverColors.all[3]
+            val request = ImportedNotebook(id, "Lecture", color, listOf(page), coverImage = cover)
+            val notebook = repository.createImported(request)
+
+            now = 2_000L
+            assertTrue(repository.changeCover(id, color))
+
+            val expected = notebook.copy(coverImage = "", modifiedAtMillis = now)
+            assertEquals(expected, repository.find(id))
+            assertEquals(expected, repository(dispatcher).apply { load() }.find(id))
+            assertTrue(coverBytes.contentEquals(repository.assetFile(id, cover).readBytes()))
+            assertTrue(repository.assetFile(id, pdf).isFile)
+        }
+
+    @Test
+    fun changingTheCoverOfATrashedNotebookIsIgnored() =
+        runTest {
+            val repository = repository(StandardTestDispatcher(testScheduler))
+            val notebook = repository.create(request)
+            repository.moveToTrash(notebook.notebookId)
+
+            assertFalse(repository.changeCover(notebook.notebookId, CoverColors.all[3]))
+
+            assertEquals(notebook.coverColor, repository.find(notebook.notebookId)?.coverColor)
+        }
 
     @Test
     fun duplicateCopiesPagesWithNewIds() = runTest {
