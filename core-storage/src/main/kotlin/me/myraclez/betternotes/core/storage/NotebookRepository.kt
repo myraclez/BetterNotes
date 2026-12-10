@@ -228,6 +228,15 @@ class NotebookRepository(
 
     suspend fun rename(id: NotebookId, title: String) = update(id) { it.copy(title = title.trim().ifEmpty { it.title }) }
 
+    /** Replaces any picture cover with a solid color. */
+    suspend fun changeCover(
+        id: NotebookId,
+        color: Int,
+    ): Boolean =
+        update(id) { meta ->
+            if (meta.isTrashed) meta else meta.copy(coverColor = color, coverImage = "")
+        }?.isTrashed == false
+
     suspend fun setFavorite(id: NotebookId, favorite: Boolean) = update(id, touch = false) { it.copy(favorite = favorite) }
 
     suspend fun moveToTrash(id: NotebookId) = update(id, touch = false) { it.copy(trashedAtMillis = clock()) }

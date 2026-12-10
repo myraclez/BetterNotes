@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -107,6 +108,7 @@ fun LibraryScreen(
     var sortOpen by remember { mutableStateOf(false) }
     var menuFor by remember { mutableStateOf<NotebookMeta?>(null) }
     var renaming by remember { mutableStateOf<NotebookMeta?>(null) }
+    var changingCover by remember { mutableStateOf<NotebookMeta?>(null) }
     var deleting by remember { mutableStateOf<NotebookMeta?>(null) }
     var emptyingTrash by remember { mutableStateOf(false) }
     var searchOpen by rememberSaveable { mutableStateOf(false) }
@@ -348,6 +350,10 @@ fun LibraryScreen(
             onOpen = { menuFor = null; onOpen(notebook.notebookId) },
             onRename = { menuFor = null; renaming = notebook },
             onFavorite = { menuFor = null; scope.launch { repository.setFavorite(notebook.notebookId, !notebook.favorite) } },
+            onChangeCover = {
+                menuFor = null
+                changingCover = notebook
+            },
             onDuplicate = { menuFor = null; scope.launch { repository.duplicate(notebook.notebookId) } },
             onMove = { menuFor = null; moving = notebook },
             onTrash = { menuFor = null; scope.launch { repository.moveToTrash(notebook.notebookId) } },
@@ -363,6 +369,13 @@ fun LibraryScreen(
                 scope.launch { repository.rename(notebook.notebookId, title) }
             },
             onDismiss = { renaming = null },
+        )
+    }
+    changingCover?.let { notebook ->
+        ChangeCoverDialog(
+            currentColor = notebook.coverColor.takeIf { notebook.coverImage.isEmpty() },
+            onDismiss = { changingCover = null },
+            onSave = { color -> repository.changeCover(notebook.notebookId, color) },
         )
     }
     deleting?.let { notebook ->
@@ -503,8 +516,10 @@ internal fun IconAction(icon: ImageVector, description: String, onClick: () -> U
 @Composable
 private fun NotebookTile(notebook: NotebookMeta, covers: CoverImages, coverScale: Float, onOpen: () -> Unit, onMenu: () -> Unit) {
     val colors = Bn.colors
-    val coverImage by produceState(covers.cached(notebook), notebook.id, notebook.coverImage) {
-        if (value == null) value = covers.load(notebook)
+    val coverImage by key(notebook.id, notebook.coverImage) {
+        produceState(covers.cached(notebook)) {
+            if (value == null) value = covers.load(notebook)
+        }
     }
     Column(
         Modifier
@@ -613,6 +628,7 @@ private fun NotebookMenu(
     onOpen: () -> Unit,
     onRename: () -> Unit,
     onFavorite: () -> Unit,
+    onChangeCover: () -> Unit,
     onDuplicate: () -> Unit,
     onMove: () -> Unit,
     onTrash: () -> Unit,
@@ -637,6 +653,7 @@ private fun NotebookMenu(
                 MenuPanelItem("Open", onOpen, icon = BnIcons.Notebook)
                 MenuPanelItem("Rename", onRename, icon = BnIcons.Text)
                 MenuPanelItem(if (notebook.favorite) "Remove from favorites" else "Add to favorites", onFavorite, icon = BnIcons.Star)
+                MenuPanelItem(stringResource(R.string.change_cover), onChangeCover, icon = BnIcons.Palette)
                 MenuPanelItem("Duplicate", onDuplicate, icon = BnIcons.Copy)
                 MenuPanelItem("Move to folder", onMove, icon = BnIcons.Folder)
                 MenuPanelDivider()

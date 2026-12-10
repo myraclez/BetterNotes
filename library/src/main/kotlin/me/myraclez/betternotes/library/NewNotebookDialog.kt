@@ -85,13 +85,7 @@ fun NewNotebookDialog(settings: AppSettings, onDismiss: () -> Unit, onCreate: (N
                     )
                     Spacer(Modifier.height(22.dp))
                     GroupTitle("Cover")
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CoverColors.all.forEach { color ->
-                            Choice(selected = color == cover, description = "Cover color", onClick = { cover = color }) {
-                                NotebookCover(Color(color), width = 48.dp, height = 61.dp, showStar = false)
-                            }
-                        }
-                    }
+                    CoverChoices(cover, onSelect = { cover = it }, compact = true)
                     Spacer(Modifier.height(22.dp))
                     GroupTitle("Paper")
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -160,13 +154,7 @@ fun NewNotebookDialog(settings: AppSettings, onDismiss: () -> Unit, onCreate: (N
                         .padding(26.dp),
                 ) {
                     GroupTitle("Cover")
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        CoverColors.all.forEach { color ->
-                            Choice(selected = color == cover, description = "Cover color", onClick = { cover = color }) {
-                                NotebookCover(Color(color), width = 66.dp, height = 84.dp, showStar = false)
-                            }
-                        }
-                    }
+                    CoverChoices(cover, onSelect = { cover = it }, compact = false)
                     Spacer(Modifier.height(26.dp))
                     GroupTitle("Paper")
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -232,7 +220,12 @@ private fun PreviewBox(selected: Boolean, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun Choice(selected: Boolean, description: String, onClick: () -> Unit, content: @Composable () -> Unit) {
+internal fun Choice(
+    selected: Boolean,
+    description: String,
+    onClick: () -> Unit,
+    content: @Composable () -> Unit,
+) {
     val colors = Bn.colors
     Box(
         Modifier

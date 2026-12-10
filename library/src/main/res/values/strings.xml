@@ -6,4 +6,22 @@
     <string name="library_search_close">Close search</string>
     <string name="library_search_empty">No results</string>
     <string name="library_search_page">Page %1$d</string>
+    <string name="change_cover">Change cover</string>
+    <string name="cover_cancel">Cancel</string>
+    <string name="cover_save">Save</string>
+    <string name="cover_save_failed">Couldn’t save the cover. Try again.</string>
+    <string-array name="cover_color_names">
+        <item>Green</item>
+        <item>Forest green</item>
+        <item>Charcoal</item>
+        <item>Blue</item>
+        <item>Navy</item>
+        <item>Mint</item>
+        <item>Yellow</item>
+        <item>Coral</item>
+        <item>Orange</item>
+        <item>Sage</item>
+        <item>Tan</item>
+        <item>White</item>
+    </string-array>
 </resources>

@@ -9,7 +9,7 @@ What changed and when is in `docs/log/`: one file per change, so pull requests d
 - **How work is planned:** since 2026-12-06 `docs/TASKS.md` is a list of features (decision 0020). The old
   numbered tasks are in `docs/archive/TASKS-M0-M2.md`. Checking on an emulator is enough to finish a feature;
   reference-tablet measurements are a separate list of hardware checks.
-- **Built so far:** the notebook app (library, folders, tabs, editor with pen, highlighter, eraser, lasso, text,
+- **Built so far:** the notebook app (library, folders, cover changes, tabs, editor with pen, highlighter, eraser, lasso, text,
   pictures, shapes, pages, undo), PDF import with links and outline, search over titles, typed text and PDF text,
   and most building blocks of PDF export. Handwriting recognition is not chosen yet (decision 0015, HW-1).
 - **Features in progress:** see the `claimed` rows in `docs/TASKS.md`.
